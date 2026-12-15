@@ -25,13 +25,9 @@ final class VoyagerStore {
     var productName: String? { product?.displayName }
 
 
+    // This build has no in-app purchases: every feature is unlocked.
     init() {
-        isMember = AWCore.getVoyagerMembership()
-        listenForTransactions()
-        Task {
-            await loadProduct()
-            await refreshEntitlement()
-        }
+        isMember = true
     }
 
     // MARK: - Loading
@@ -59,11 +55,7 @@ final class VoyagerStore {
         AWCore.setVoyagerMembership(value)
     }
 
-    func reverifyMembership() async {
-        AWCore.clearVoyagerMembership()
-        isMember = false
-        await refreshEntitlement()
-    }
+    func reverifyMembership() async {}
     
     func verificationToken() async -> String? {
         for await result in Transaction.currentEntitlements {

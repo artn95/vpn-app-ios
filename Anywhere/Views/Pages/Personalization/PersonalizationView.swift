@@ -17,19 +17,8 @@ struct PersonalizationView: View {
         @Bindable var settings = settings
         NavigationStack {
             List {
+                // The app icon follows the subscription's service (see ProviderBranding).
                 Section {
-                    Toggle(isOn: $settings.showVoyagerCard) {
-                        TextWithColorfulIcon(title: "Voyager Member Card", systemName: "creditcard.rewards.fill", foregroundStyle: .white, backgroundStyle: .indigo.gradient)
-                    }
-                    .disabled(!voyagerStore.isMember)
-                }
-
-                Section {
-                    NavigationLink {
-                        CustomizeAppIconView()
-                    } label: {
-                        TextWithColorfulIcon(title: "App Icon", systemName: "app.fill", foregroundStyle: .white, backgroundStyle: .blue.gradient)
-                    }
                     NavigationLink {
                         CustomizeThemeView()
                     } label: {

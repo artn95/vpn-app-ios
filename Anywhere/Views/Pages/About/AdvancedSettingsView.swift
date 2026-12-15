@@ -19,9 +19,6 @@ struct AdvancedSettingsView: View {
         List {
             Section {
                 Toggle("Experimental Features", isOn: $settings.experimentalEnabled)
-                NavigationLink("Public Beta") {
-                    JoinBetaView()
-                }
             }
 
             Section {

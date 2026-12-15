@@ -324,7 +324,7 @@ final class AppSettings {
         homeBackgroundDarkStartData = AWCore.getThemeColorData(.homeBackgroundDarkStart)
         homeBackgroundDarkEndData = AWCore.getThemeColorData(.homeBackgroundDarkEnd)
         remnawaveHWIDEnabled = AWCore.getRemnawaveHWIDEnabled()
-        showVoyagerCard = AWCore.getShowVoyagerCard()
+        showVoyagerCard = false
         statCardBackgroundLightData = AWCore.getThemeColorData(.statCardBackgroundLight)
         statCardBackgroundDarkData = AWCore.getThemeColorData(.statCardBackgroundDark)
         subscriptionDNSMode = AWCore.getSubscriptionDNSMode()
