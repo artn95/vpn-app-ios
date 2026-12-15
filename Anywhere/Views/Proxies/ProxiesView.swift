@@ -499,6 +499,9 @@ struct ProxiesView: View {
                         }
                         if isExpanded {
                             SubscriptionUsageView(subscription: subscription)
+                            if let provider = subscription.provider {
+                                SubscriptionRenewView(provider: provider)
+                            }
                         }
                     }
                 }
@@ -529,6 +532,16 @@ struct ProxiesView: View {
                     .tint(.orange)
                 }
                 .contextMenu {
+                    if let provider = subscription.provider {
+                        Section {
+                            Link(destination: provider.telegramBotURL) {
+                                Label("Renew in Telegram", systemImage: "paperplane")
+                            }
+                            Link(destination: provider.websiteURL) {
+                                Label("Personal Account", systemImage: "person.crop.circle")
+                            }
+                        }
+                    }
                     Section {
                         Button {
                             UIPasteboard.general.string = subscription.url
@@ -886,6 +899,33 @@ private enum SubscriptionIconCache {
         guard let image = UIImage(data: data) else { return nil }
         cache.setObject(image, forKey: key)
         return image
+    }
+}
+
+/// Buttons that open the provider's Telegram bot and website, where the
+/// subscription is paid for and renewed.
+private struct SubscriptionRenewView: View {
+    let provider: ServiceProvider
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Link(destination: provider.telegramBotURL) {
+                Label("Renew", systemImage: "paperplane.fill")
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(provider.tintColor, in: .capsule)
+                    .foregroundStyle(.white)
+            }
+            Link(destination: provider.websiteURL) {
+                Label("Account", systemImage: "person.crop.circle")
+                    .font(.caption.weight(.semibold))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(.quaternary, in: .capsule)
+            }
+        }
+        .padding(.top, 4)
     }
 }
 

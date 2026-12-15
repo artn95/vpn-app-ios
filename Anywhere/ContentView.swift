@@ -36,6 +36,7 @@ struct ContentView: View {
     
     var body: some View {
         HomeView()
+            .providerBranding()
             .sheet(isPresented: $showingOnboarding) {
                 OnboardingView()
                     .environment(settings)
