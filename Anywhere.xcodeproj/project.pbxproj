@@ -1,0 +1,1150 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1A1C0DE0000000000000111 /* AnywhereCore in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1C0DE0000000000000011 /* AnywhereCore */; };
+		A1A1C0DE0000000000000112 /* AnywhereData in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1C0DE0000000000000012 /* AnywhereData */; };
+		A1A1C0DE0000000000000113 /* AnywhereCore in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1C0DE0000000000000013 /* AnywhereCore */; };
+		A1A1C0DE0000000000000114 /* AnywhereData in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1C0DE0000000000000014 /* AnywhereData */; };
+		A1A1C0DE0000000000000115 /* AnywhereCore in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1C0DE0000000000000015 /* AnywhereCore */; };
+		A1A1C0DE0000000000000116 /* AnywhereEngine in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1C0DE0000000000000016 /* AnywhereEngine */; };
+		A1A1C0DE0000000000000117 /* AnywhereCore in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1C0DE0000000000000017 /* AnywhereCore */; };
+		A1A1C0DE0000000000000118 /* AnywhereCore in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1C0DE0000000000000018 /* AnywhereCore */; };
+		A1A1C0DE0000000000000119 /* AnywhereData in Frameworks */ = {isa = PBXBuildFile; productRef = A1A1C0DE0000000000000019 /* AnywhereData */; };
+		CB1C107A2F23B82F00B74CD8 /* NetworkExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CB1C10792F23B82F00B74CD8 /* NetworkExtension.framework */; };
+		CB1C10822F23B82F00B74CD8 /* Anywhere Network Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CB1C10772F23B82F00B74CD8 /* Anywhere Network Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CB2B54B22F6C3E2800F24AC2 /* Anywhere Network Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CB1C10772F23B82F00B74CD8 /* Anywhere Network Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CB71CDC52F837D11002B9E1D /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CB71CDC42F837D11002B9E1D /* WidgetKit.framework */; };
+		CB71CDC72F837D11002B9E1D /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CB71CDC62F837D11002B9E1D /* SwiftUI.framework */; };
+		CB71CDD42F837D11002B9E1D /* Anywhere Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CB71CDC32F837D11002B9E1D /* Anywhere Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		78B6DF9E2FE7B70D0084897A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CB1C105D2F23B81500B74CD8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CB1C10642F23B81500B74CD8;
+			remoteInfo = Anywhere;
+		};
+		CB1C10802F23B82F00B74CD8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CB1C105D2F23B81500B74CD8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CB1C10762F23B82F00B74CD8;
+			remoteInfo = "Network Extension";
+		};
+		CB2B54B02F6C3E2800F24AC2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CB1C105D2F23B81500B74CD8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CB1C10762F23B82F00B74CD8;
+			remoteInfo = "Network Extension";
+		};
+		CB71CDD22F837D11002B9E1D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CB1C105D2F23B81500B74CD8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CB71CDC22F837D11002B9E1D;
+			remoteInfo = WidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CB1C10872F23B82F00B74CD8 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CB71CDD42F837D11002B9E1D /* Anywhere Widget.appex in Embed Foundation Extensions */,
+				CB1C10822F23B82F00B74CD8 /* Anywhere Network Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB2B54B32F6C3E2800F24AC2 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CB2B54B22F6C3E2800F24AC2 /* Anywhere Network Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		78B6DF9A2FE7B70D0084897A /* Anywhere Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Anywhere Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB1C10652F23B81500B74CD8 /* Anywhere.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Anywhere.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB1C10772F23B82F00B74CD8 /* Anywhere Network Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Anywhere Network Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB1C10792F23B82F00B74CD8 /* NetworkExtension.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = NetworkExtension.framework; path = System/Library/Frameworks/NetworkExtension.framework; sourceTree = SDKROOT; };
+		CB2B549C2F6C3E2700F24AC2 /* Anywhere TV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Anywhere TV.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB71CDC32F837D11002B9E1D /* Anywhere Widget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Anywhere Widget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB71CDC42F837D11002B9E1D /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		CB71CDC62F837D11002B9E1D /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		CB1C10832F23B82F00B74CD8 /* Exceptions for "Anywhere Network Extension" folder in "Anywhere Network Extension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CB1C10762F23B82F00B74CD8 /* Anywhere Network Extension */;
+		};
+		CB71CDD82F837D11002B9E1D /* Exceptions for "Anywhere Widget" folder in "Anywhere Widget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CB71CDC22F837D11002B9E1D /* Anywhere Widget */;
+		};
+		CB71D2EE2F838FF3002B9E1D /* Exceptions for "Shared" folder in "Anywhere Widget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Localizable.xcstrings,
+			);
+			target = CB71CDC22F837D11002B9E1D /* Anywhere Widget */;
+		};
+		CB8632442FB83C1600059EFE /* Exceptions for "Anywhere" folder in "Anywhere TV" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				DeepLinkManager.swift,
+			);
+			target = CB2B549B2F6C3E2700F24AC2 /* Anywhere TV */;
+		};
+		CBE5B8662F62E736003CECEF /* Exceptions for "Anywhere" folder in "Anywhere" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CB1C10642F23B81500B74CD8 /* Anywhere */;
+		};
+		CBE5F58E2F6D0A74003CECEF /* Exceptions for "Anywhere TV" folder in "Anywhere TV" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CB2B549B2F6C3E2700F24AC2 /* Anywhere TV */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		78B6DF9B2FE7B70D0084897A /* Anywhere Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Anywhere Tests";
+			sourceTree = "<group>";
+		};
+		CB1C10672F23B81500B74CD8 /* Anywhere */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CBE5B8662F62E736003CECEF /* Exceptions for "Anywhere" folder in "Anywhere" target */,
+				CB8632442FB83C1600059EFE /* Exceptions for "Anywhere" folder in "Anywhere TV" target */,
+			);
+			path = Anywhere;
+			sourceTree = "<group>";
+		};
+		CB1C107B2F23B82F00B74CD8 /* Anywhere Network Extension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CB1C10832F23B82F00B74CD8 /* Exceptions for "Anywhere Network Extension" folder in "Anywhere Network Extension" target */,
+			);
+			path = "Anywhere Network Extension";
+			sourceTree = "<group>";
+		};
+		CB2B549D2F6C3E2700F24AC2 /* Anywhere TV */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CBE5F58E2F6D0A74003CECEF /* Exceptions for "Anywhere TV" folder in "Anywhere TV" target */,
+			);
+			path = "Anywhere TV";
+			sourceTree = "<group>";
+		};
+		CB71CDC82F837D11002B9E1D /* Anywhere Widget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CB71CDD82F837D11002B9E1D /* Exceptions for "Anywhere Widget" folder in "Anywhere Widget" target */,
+			);
+			path = "Anywhere Widget";
+			sourceTree = "<group>";
+		};
+		CB7A00022F65700100C85E4A /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CB71D2EE2F838FF3002B9E1D /* Exceptions for "Shared" folder in "Anywhere Widget" target */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		78B6DF972FE7B70D0084897A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1A1C0DE0000000000000118 /* AnywhereCore in Frameworks */,
+				A1A1C0DE0000000000000119 /* AnywhereData in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB1C10622F23B81500B74CD8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1A1C0DE0000000000000111 /* AnywhereCore in Frameworks */,
+				A1A1C0DE0000000000000112 /* AnywhereData in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB1C10742F23B82F00B74CD8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB1C107A2F23B82F00B74CD8 /* NetworkExtension.framework in Frameworks */,
+				A1A1C0DE0000000000000115 /* AnywhereCore in Frameworks */,
+				A1A1C0DE0000000000000116 /* AnywhereEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB2B54992F6C3E2700F24AC2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1A1C0DE0000000000000113 /* AnywhereCore in Frameworks */,
+				A1A1C0DE0000000000000114 /* AnywhereData in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB71CDC02F837D11002B9E1D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB71CDC72F837D11002B9E1D /* SwiftUI.framework in Frameworks */,
+				CB71CDC52F837D11002B9E1D /* WidgetKit.framework in Frameworks */,
+				A1A1C0DE0000000000000117 /* AnywhereCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CB1C105C2F23B81500B74CD8 = {
+			isa = PBXGroup;
+			children = (
+				CB7A00022F65700100C85E4A /* Shared */,
+				CB1C10672F23B81500B74CD8 /* Anywhere */,
+				CB2B549D2F6C3E2700F24AC2 /* Anywhere TV */,
+				CB1C107B2F23B82F00B74CD8 /* Anywhere Network Extension */,
+				CB71CDC82F837D11002B9E1D /* Anywhere Widget */,
+				78B6DF9B2FE7B70D0084897A /* Anywhere Tests */,
+				CB1C10782F23B82F00B74CD8 /* Frameworks */,
+				CB1C10662F23B81500B74CD8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CB1C10662F23B81500B74CD8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CB1C10652F23B81500B74CD8 /* Anywhere.app */,
+				CB1C10772F23B82F00B74CD8 /* Anywhere Network Extension.appex */,
+				CB2B549C2F6C3E2700F24AC2 /* Anywhere TV.app */,
+				CB71CDC32F837D11002B9E1D /* Anywhere Widget.appex */,
+				78B6DF9A2FE7B70D0084897A /* Anywhere Tests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CB1C10782F23B82F00B74CD8 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CB1C10792F23B82F00B74CD8 /* NetworkExtension.framework */,
+				CB71CDC42F837D11002B9E1D /* WidgetKit.framework */,
+				CB71CDC62F837D11002B9E1D /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		78B6DF992FE7B70D0084897A /* Anywhere Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 78B6DFA22FE7B70D0084897A /* Build configuration list for PBXNativeTarget "Anywhere Tests" */;
+			buildPhases = (
+				78B6DF962FE7B70D0084897A /* Sources */,
+				78B6DF972FE7B70D0084897A /* Frameworks */,
+				78B6DF982FE7B70D0084897A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				78B6DF9F2FE7B70D0084897A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				78B6DF9B2FE7B70D0084897A /* Anywhere Tests */,
+			);
+			name = "Anywhere Tests";
+			packageProductDependencies = (
+				A1A1C0DE0000000000000018 /* AnywhereCore */,
+				A1A1C0DE0000000000000019 /* AnywhereData */,
+			);
+			productName = "Anywhere Tests";
+			productReference = 78B6DF9A2FE7B70D0084897A /* Anywhere Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CB1C10642F23B81500B74CD8 /* Anywhere */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB1C10702F23B81600B74CD8 /* Build configuration list for PBXNativeTarget "Anywhere" */;
+			buildPhases = (
+				CB1C10612F23B81500B74CD8 /* Sources */,
+				CB1C10622F23B81500B74CD8 /* Frameworks */,
+				CB1C10632F23B81500B74CD8 /* Resources */,
+				CB1C10872F23B82F00B74CD8 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CB1C10812F23B82F00B74CD8 /* PBXTargetDependency */,
+				CB71CDD32F837D11002B9E1D /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CB1C10672F23B81500B74CD8 /* Anywhere */,
+				CB7A00022F65700100C85E4A /* Shared */,
+			);
+			name = Anywhere;
+			packageProductDependencies = (
+				A1A1C0DE0000000000000011 /* AnywhereCore */,
+				A1A1C0DE0000000000000012 /* AnywhereData */,
+			);
+			productName = Anywhere;
+			productReference = CB1C10652F23B81500B74CD8 /* Anywhere.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CB1C10762F23B82F00B74CD8 /* Anywhere Network Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB1C10842F23B82F00B74CD8 /* Build configuration list for PBXNativeTarget "Anywhere Network Extension" */;
+			buildPhases = (
+				CB1C10732F23B82F00B74CD8 /* Sources */,
+				CB1C10742F23B82F00B74CD8 /* Frameworks */,
+				CB1C10752F23B82F00B74CD8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CB1C107B2F23B82F00B74CD8 /* Anywhere Network Extension */,
+			);
+			name = "Anywhere Network Extension";
+			packageProductDependencies = (
+				A1A1C0DE0000000000000015 /* AnywhereCore */,
+				A1A1C0DE0000000000000016 /* AnywhereEngine */,
+			);
+			productName = "Network Extension";
+			productReference = CB1C10772F23B82F00B74CD8 /* Anywhere Network Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CB2B549B2F6C3E2700F24AC2 /* Anywhere TV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB2B54AA2F6C3E2800F24AC2 /* Build configuration list for PBXNativeTarget "Anywhere TV" */;
+			buildPhases = (
+				CB2B54982F6C3E2700F24AC2 /* Sources */,
+				CB2B54992F6C3E2700F24AC2 /* Frameworks */,
+				CB2B549A2F6C3E2700F24AC2 /* Resources */,
+				CB2B54B32F6C3E2800F24AC2 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CB2B54B12F6C3E2800F24AC2 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CB2B549D2F6C3E2700F24AC2 /* Anywhere TV */,
+				CB7A00022F65700100C85E4A /* Shared */,
+			);
+			name = "Anywhere TV";
+			packageProductDependencies = (
+				A1A1C0DE0000000000000013 /* AnywhereCore */,
+				A1A1C0DE0000000000000014 /* AnywhereData */,
+			);
+			productName = Anywhere;
+			productReference = CB2B549C2F6C3E2700F24AC2 /* Anywhere TV.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CB71CDC22F837D11002B9E1D /* Anywhere Widget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB71CDD72F837D11002B9E1D /* Build configuration list for PBXNativeTarget "Anywhere Widget" */;
+			buildPhases = (
+				CB71CDBF2F837D11002B9E1D /* Sources */,
+				CB71CDC02F837D11002B9E1D /* Frameworks */,
+				CB71CDC12F837D11002B9E1D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				CB71CDC82F837D11002B9E1D /* Anywhere Widget */,
+			);
+			name = "Anywhere Widget";
+			packageProductDependencies = (
+				A1A1C0DE0000000000000017 /* AnywhereCore */,
+			);
+			productName = WidgetExtension;
+			productReference = CB71CDC32F837D11002B9E1D /* Anywhere Widget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CB1C105D2F23B81500B74CD8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					78B6DF992FE7B70D0084897A = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = CB1C10642F23B81500B74CD8;
+					};
+					CB1C10642F23B81500B74CD8 = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
+					CB1C10762F23B82F00B74CD8 = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
+					CB2B549B2F6C3E2700F24AC2 = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
+					CB71CDC22F837D11002B9E1D = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
+				};
+			};
+			buildConfigurationList = CB1C10602F23B81500B74CD8 /* Build configuration list for PBXProject "Anywhere" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+				ar,
+				ru,
+				es,
+				fa,
+				vi,
+				tr,
+				"zh-HK",
+			);
+			mainGroup = CB1C105C2F23B81500B74CD8;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A1A1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "AnywhereKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CB1C10662F23B81500B74CD8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CB1C10642F23B81500B74CD8 /* Anywhere */,
+				CB2B549B2F6C3E2700F24AC2 /* Anywhere TV */,
+				CB1C10762F23B82F00B74CD8 /* Anywhere Network Extension */,
+				CB71CDC22F837D11002B9E1D /* Anywhere Widget */,
+				78B6DF992FE7B70D0084897A /* Anywhere Tests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		78B6DF982FE7B70D0084897A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB1C10632F23B81500B74CD8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB1C10752F23B82F00B74CD8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB2B549A2F6C3E2700F24AC2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB71CDC12F837D11002B9E1D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		78B6DF962FE7B70D0084897A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB1C10612F23B81500B74CD8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB1C10732F23B82F00B74CD8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB2B54982F6C3E2700F24AC2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB71CDBF2F837D11002B9E1D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		78B6DF9F2FE7B70D0084897A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CB1C10642F23B81500B74CD8 /* Anywhere */;
+			targetProxy = 78B6DF9E2FE7B70D0084897A /* PBXContainerItemProxy */;
+		};
+		CB1C10812F23B82F00B74CD8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CB1C10762F23B82F00B74CD8 /* Anywhere Network Extension */;
+			targetProxy = CB1C10802F23B82F00B74CD8 /* PBXContainerItemProxy */;
+		};
+		CB2B54B12F6C3E2800F24AC2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CB1C10762F23B82F00B74CD8 /* Anywhere Network Extension */;
+			targetProxy = CB2B54B02F6C3E2800F24AC2 /* PBXContainerItemProxy */;
+		};
+		CB71CDD32F837D11002B9E1D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CB71CDC22F837D11002B9E1D /* Anywhere Widget */;
+			targetProxy = CB71CDD22F837D11002B9E1D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		78B6DFA02FE7B70D0084897A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Anywhere.Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_PACKAGE_NAME = anywherekit;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Anywhere.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Anywhere";
+			};
+			name = Debug;
+		};
+		78B6DFA12FE7B70D0084897A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Anywhere.Tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_PACKAGE_NAME = anywherekit;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Anywhere.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Anywhere";
+			};
+			name = Release;
+		};
+		CB1C106E2F23B81600B74CD8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 444;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 3.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_PACKAGE_NAME = anywherekit;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		CB1C106F2F23B81600B74CD8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 444;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 3.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_PACKAGE_NAME = anywherekit;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CB1C10712F23B81600B74CD8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Classic AppIcon-Muted";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Anywhere/Anywhere.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Anywhere/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Anywhere;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Anywhere need your camera permission to scan QR Code.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Anywhere;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_PACKAGE_NAME = anywherekit;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CB1C10722F23B81600B74CD8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-Classic AppIcon-Muted";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Anywhere/Anywhere.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Anywhere/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Anywhere;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Anywhere need your camera permission to scan QR Code.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Anywhere;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_PACKAGE_NAME = anywherekit;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		CB1C10852F23B82F00B74CD8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = NO;
+				CODE_SIGN_ENTITLEMENTS = "Anywhere Network Extension/Anywhere Network Extension.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Anywhere Network Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Anywhere Network Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.argsment.Anywhere.Network-Extension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) NETWORK_EXTENSION";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_PACKAGE_NAME = anywherekit;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TVOS_DEPLOYMENT_TARGET = 18.0;
+			};
+			name = Debug;
+		};
+		CB1C10862F23B82F00B74CD8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = NO;
+				CODE_SIGN_ENTITLEMENTS = "Anywhere Network Extension/Anywhere Network Extension.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Anywhere Network Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Anywhere Network Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.argsment.Anywhere.Network-Extension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) NETWORK_EXTENSION";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_PACKAGE_NAME = anywherekit;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TVOS_DEPLOYMENT_TARGET = 18.0;
+			};
+			name = Release;
+		};
+		CB2B54AB2F6C3E2800F24AC2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Anywhere TV/Anywhere TV.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Anywhere TV/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Anywhere;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Anywhere;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_PACKAGE_NAME = anywherekit;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		CB2B54AC2F6C3E2800F24AC2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Anywhere TV/Anywhere TV.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Anywhere TV/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Anywhere;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Automatic;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Anywhere;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_PACKAGE_NAME = anywherekit;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		CB71CDD52F837D11002B9E1D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = "Anywhere Widget/Anywhere Widget.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Anywhere Widget/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Anywhere Widget";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Anywhere.Widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_PACKAGE_NAME = anywherekit;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CB71CDD62F837D11002B9E1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = "Anywhere Widget/Anywhere Widget.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Anywhere Widget/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Anywhere Widget";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Anywhere.Widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_PACKAGE_NAME = anywherekit;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		78B6DFA22FE7B70D0084897A /* Build configuration list for PBXNativeTarget "Anywhere Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				78B6DFA02FE7B70D0084897A /* Debug */,
+				78B6DFA12FE7B70D0084897A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CB1C10602F23B81500B74CD8 /* Build configuration list for PBXProject "Anywhere" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB1C106E2F23B81600B74CD8 /* Debug */,
+				CB1C106F2F23B81600B74CD8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CB1C10702F23B81600B74CD8 /* Build configuration list for PBXNativeTarget "Anywhere" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB1C10712F23B81600B74CD8 /* Debug */,
+				CB1C10722F23B81600B74CD8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CB1C10842F23B82F00B74CD8 /* Build configuration list for PBXNativeTarget "Anywhere Network Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB1C10852F23B82F00B74CD8 /* Debug */,
+				CB1C10862F23B82F00B74CD8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CB2B54AA2F6C3E2800F24AC2 /* Build configuration list for PBXNativeTarget "Anywhere TV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB2B54AB2F6C3E2800F24AC2 /* Debug */,
+				CB2B54AC2F6C3E2800F24AC2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CB71CDD72F837D11002B9E1D /* Build configuration list for PBXNativeTarget "Anywhere Widget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB71CDD52F837D11002B9E1D /* Debug */,
+				CB71CDD62F837D11002B9E1D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A1A1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "AnywhereKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/NodePassProject/AnywhereKit.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 2.8.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A1A1C0DE0000000000000011 /* AnywhereCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1A1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "AnywhereKit" */;
+			productName = AnywhereCore;
+		};
+		A1A1C0DE0000000000000012 /* AnywhereData */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1A1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "AnywhereKit" */;
+			productName = AnywhereData;
+		};
+		A1A1C0DE0000000000000013 /* AnywhereCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1A1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "AnywhereKit" */;
+			productName = AnywhereCore;
+		};
+		A1A1C0DE0000000000000014 /* AnywhereData */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1A1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "AnywhereKit" */;
+			productName = AnywhereData;
+		};
+		A1A1C0DE0000000000000015 /* AnywhereCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1A1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "AnywhereKit" */;
+			productName = AnywhereCore;
+		};
+		A1A1C0DE0000000000000016 /* AnywhereEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1A1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "AnywhereKit" */;
+			productName = AnywhereEngine;
+		};
+		A1A1C0DE0000000000000017 /* AnywhereCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1A1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "AnywhereKit" */;
+			productName = AnywhereCore;
+		};
+		A1A1C0DE0000000000000018 /* AnywhereCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1A1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "AnywhereKit" */;
+			productName = AnywhereCore;
+		};
+		A1A1C0DE0000000000000019 /* AnywhereData */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1A1C0DE0000000000000001 /* XCRemoteSwiftPackageReference "AnywhereKit" */;
+			productName = AnywhereData;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = CB1C105D2F23B81500B74CD8 /* Project object */;
+}
