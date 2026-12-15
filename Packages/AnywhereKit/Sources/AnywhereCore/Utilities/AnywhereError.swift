@@ -190,6 +190,7 @@ package nonisolated enum AnywhereError: Error {
 
     package enum Subscription: Sendable {
         case invalidURL
+        case unsupportedProvider
         case noConfigurations
         case fetchFailed(underlying: any Error)
     }
@@ -622,6 +623,8 @@ nonisolated extension AnywhereError.Subscription {
         switch self {
         case .invalidURL:
             String(localized: "Invalid subscription URL.", bundle: .module)
+        case .unsupportedProvider:
+            String(localized: "Only CrackVPN and VPN-X3 subscriptions are supported.", bundle: .module)
         case .noConfigurations:
             String(localized: "No valid configurations found in subscription.", bundle: .module)
         case .fetchFailed(let underlying):

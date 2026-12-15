@@ -17,15 +17,11 @@ fileprivate enum Method: String, CaseIterable, Identifiable {
 
     case qrCode = "qrCode"
     case link = "link"
-    case file = "file"
-    case manual = "manual"
 
     var image: String {
         switch self {
         case .qrCode: "qrcode.viewfinder"
         case .link: "link"
-        case .file: "folder"
-        case .manual: "hand.point.up.left"
         }
     }
 
@@ -33,8 +29,6 @@ fileprivate enum Method: String, CaseIterable, Identifiable {
         switch self {
         case .qrCode: String(localized: "QR Code")
         case .link: String(localized: "Link")
-        case .file: String(localized: "File")
-        case .manual: String(localized: "Manual")
         }
     }
 }
@@ -194,7 +188,7 @@ struct AddProxyView: View {
                 .textInputAutocapitalization(.never)
                 .keyboardType(.URL)
                 .autocorrectionDisabled()
-            Text("Supports proxy, subscription and Clash links")
+            Text("CrackVPN and VPN-X3 subscription links only")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -247,7 +241,8 @@ struct AddProxyView: View {
 
     private func checkClipboard() {
         guard let clip = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
-        if ProxyConfiguration.canParseURL(clip) || clip.hasPrefix("anywhere://add-proxy") || clip.hasPrefix("http://") || clip.hasPrefix("https://") {
+        let candidate = DeepLinkManager.extractAddProxyLink(from: clip) ?? clip
+        if ServiceProvider.match(subscriptionURL: candidate) != nil {
             linkURL = clip
         }
     }
@@ -258,11 +253,6 @@ struct AddProxyView: View {
             showingQRScanner = true
         case .link:
             importFromString(linkURL)
-        case .file:
-            showingFileImporter = true
-        case .manual:
-            showingManualAddSheet = true
-            dismiss()
         case .none:
             break
         }
@@ -275,24 +265,14 @@ struct AddProxyView: View {
             trimmedURL = embedded
         }
         
-        if ProxyConfiguration.canParseURL(trimmedURL) {
-            do {
-                let configuration = try ProxyConfiguration.parse(url: trimmedURL)
-                operations.configurations.add(configuration); operations.selection.selectIfNone(configuration)
-                dismiss()
-            } catch {
-                errorMessage = error.localizedDescription
-                showingError = true
-            }
-        } else {
-            let requiresRemnawaveHWID = false
-            if requiresRemnawaveHWID && !AWCore.getRemnawaveHWIDEnabled() {
-                pendingSubscriptionURL = trimmedURL
-                showingRemnawaveHWIDAlert = true
-                return
-            }
-            fetchSubscription(url: trimmedURL)
+        // Single proxy links (vless://, ss://, ...) and foreign subscriptions are rejected:
+        // only CrackVPN and VPN-X3 subscriptions can be added.
+        guard ServiceProvider.match(subscriptionURL: trimmedURL) != nil else {
+            errorMessage = AnywhereError.subscription(.unsupportedProvider).localizedDescription
+            showingError = true
+            return
         }
+        fetchSubscription(url: trimmedURL)
     }
 
     private func importFromFile(_ result: Result<URL, Error>) {

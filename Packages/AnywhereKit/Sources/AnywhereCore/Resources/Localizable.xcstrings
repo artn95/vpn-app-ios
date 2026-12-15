@@ -2899,6 +2899,22 @@
           }
         }
       }
+    },
+    "Only CrackVPN and VPN-X3 subscriptions are supported." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only CrackVPN and VPN-X3 subscriptions are supported."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поддерживаются только подписки CrackVPN и VPN-X3."
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

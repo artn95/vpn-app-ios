@@ -25,14 +25,17 @@ package nonisolated struct SubscriptionFetcher {
         guard let url = URL(string: urlString) else {
             throw AnywhereError.subscription(.invalidURL)
         }
+        // Only subscriptions of our own services are accepted.
+        guard ServiceProvider.match(subscriptionURL: urlString) != nil else {
+            throw AnywhereError.subscription(.unsupportedProvider)
+        }
 
         var request = URLRequest(url: url)
         request.cachePolicy = .reloadIgnoringLocalCacheData
         request.setValue("Anywhere/3.0 clash-verge/v2.6.0", forHTTPHeaderField: "User-Agent")
         request.setValue(AJSONParser.formatHeaderValue, forHTTPHeaderField: "X-Anywhere-Format")
-        if AWCore.getRemnawaveHWIDEnabled() {
-            request.setValue(AWCore.getRemnawaveHWID(), forHTTPHeaderField: "x-hwid")
-        }
+        // Our panels are Remnawave with a device limit, so the HWID is always sent.
+        request.setValue(AWCore.getRemnawaveHWID(), forHTTPHeaderField: "x-hwid")
 
         let allowInsecure = AWCore.getAllowInsecure()
         let (data, response): (Data, URLResponse)
