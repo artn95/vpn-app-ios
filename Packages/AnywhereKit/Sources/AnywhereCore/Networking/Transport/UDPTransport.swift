@@ -187,7 +187,7 @@ package nonisolated final class UDPTransportEngine: Sendable {
     private static let coalescingBudget: UInt64 = 250_000
 
     private let state: Mutex<State>
-    private let queue = DispatchQueue(label: "com.argsment.Anywhere.UDPTransport", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "ru.cracknet.vpnapp.UDPTransport", qos: .userInitiated)
 
     package init(candidates: [SocketAddress], sourcePort: UDPSourcePort? = nil) {
         state = Mutex(State(phase: .failed(EHOSTUNREACH)))

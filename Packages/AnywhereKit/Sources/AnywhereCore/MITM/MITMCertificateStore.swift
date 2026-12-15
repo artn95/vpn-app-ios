@@ -18,7 +18,7 @@ package nonisolated final class MITMCertificateStore: Sendable {
 
     private static let accessGroup = AWCore.Identifier.appGroupSuite
 
-    private static let service = "com.argsment.Anywhere.MITM"
+    private static let service = "ru.cracknet.vpnapp.MITM"
 
     private static let privateKeyTag = "\(service).caPrivateKey".data(using: .utf8)!
     private static let certificateAccount = "\(service).caCertificate"
@@ -197,7 +197,7 @@ package nonisolated final class MITMCertificateStore: Sendable {
         guard let (caPrivateKey, certificateDER) = loadCA() else { return nil }
 
         let fingerprint = SHA256.hash(data: certificateDER).prefix(8).map { String(format: "%02x", $0) }.joined()
-        let identifier = "com.argsment.Anywhere.mitm.root.\(fingerprint)"
+        let identifier = "ru.cracknet.vpnapp.mitm.root.\(fingerprint)"
         let payloadIdentifier = "\(identifier).payload"
         let payloadUUID = UUID().uuidString
         let outerUUID = UUID().uuidString

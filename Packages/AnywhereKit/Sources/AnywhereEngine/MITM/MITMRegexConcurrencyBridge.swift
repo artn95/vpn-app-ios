@@ -13,13 +13,13 @@ package nonisolated final class MITMRegexConcurrencyBridge: Sendable {
     package static let shared = MITMRegexConcurrencyBridge()
 
     private let queue = DispatchQueue(
-        label: "com.argsment.Anywhere.MITMRegexConcurrencyBridge",
+        label: "ru.cracknet.vpnapp.MITMRegexConcurrencyBridge",
         qos: .userInitiated,
         attributes: .concurrent
     )
 
     private let deadlineQueue = DispatchQueue(
-        label: "com.argsment.Anywhere.MITMRegexConcurrencyBridge.Deadline",
+        label: "ru.cracknet.vpnapp.MITMRegexConcurrencyBridge.Deadline",
         qos: .userInitiated
     )
 

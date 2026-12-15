@@ -72,7 +72,7 @@
       launchAutomaticallySubstyle = "2">
       <RemoteRunnable
          runnableDebuggingMode = "0"
-         BundleIdentifier = "com.argsment.Anywhere"
+         BundleIdentifier = "ru.cracknet.vpnapp"
          RemotePath = "/var/containers/Bundle/Application/67DE49ED-C4A8-48AB-B1B4-F554C500182A/Anywhere.app">
       </RemoteRunnable>
       <MacroExpansion>
@@ -95,7 +95,7 @@
       launchAutomaticallySubstyle = "2">
       <RemoteRunnable
          runnableDebuggingMode = "0"
-         BundleIdentifier = "com.argsment.Anywhere"
+         BundleIdentifier = "ru.cracknet.vpnapp"
          RemotePath = "/var/containers/Bundle/Application/66710054-06CE-452D-9201-BBF15B693088/Anywhere.app">
       </RemoteRunnable>
    </ProfileAction>

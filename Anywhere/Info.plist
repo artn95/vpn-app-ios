@@ -11,7 +11,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>com.argsment.Anywhere-JSON</string>
+				<string>ru.cracknet.vpnapp-JSON</string>
 			</array>
 		</dict>
 		<dict>
@@ -21,7 +21,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>com.argsment.Anywhere-Routing-Rule-Set</string>
+				<string>ru.cracknet.vpnapp-Routing-Rule-Set</string>
 			</array>
 		</dict>
 		<dict>
@@ -31,7 +31,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>com.argsment.Anywhere-MITM-Rule-Set</string>
+				<string>ru.cracknet.vpnapp-MITM-Rule-Set</string>
 			</array>
 		</dict>
 		<dict>
@@ -41,7 +41,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>com.argsment.Anywhere-Module</string>
+				<string>ru.cracknet.vpnapp-Module</string>
 			</array>
 		</dict>
 	</array>
@@ -51,7 +51,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.argsment.Anywhere.scheme.anywhere</string>
+			<string>ru.cracknet.vpnapp.scheme.anywhere</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>anywhere</string>
@@ -61,7 +61,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.argsment.Anywhere.scheme.ajson</string>
+			<string>ru.cracknet.vpnapp.scheme.ajson</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>ajson</string>
@@ -71,7 +71,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.argsment.Anywhere.scheme.nowhere</string>
+			<string>ru.cracknet.vpnapp.scheme.nowhere</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>nowhere</string>
@@ -81,7 +81,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.argsment.Anywhere.scheme.vless</string>
+			<string>ru.cracknet.vpnapp.scheme.vless</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>vless</string>
@@ -91,7 +91,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.argsment.Anywhere.scheme.hysteria2</string>
+			<string>ru.cracknet.vpnapp.scheme.hysteria2</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>hysteria2</string>
@@ -101,7 +101,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.argsment.Anywhere.scheme.hy2</string>
+			<string>ru.cracknet.vpnapp.scheme.hy2</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>hy2</string>
@@ -111,7 +111,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.argsment.Anywhere.scheme.sudoku</string>
+			<string>ru.cracknet.vpnapp.scheme.sudoku</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>sudoku</string>
@@ -121,7 +121,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.argsment.Anywhere.scheme.trojan</string>
+			<string>ru.cracknet.vpnapp.scheme.trojan</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>trojan</string>
@@ -131,7 +131,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.argsment.Anywhere.scheme.anytls</string>
+			<string>ru.cracknet.vpnapp.scheme.anytls</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>anytls</string>
@@ -141,7 +141,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.argsment.Anywhere.scheme.ss</string>
+			<string>ru.cracknet.vpnapp.scheme.ss</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>ss</string>
@@ -151,7 +151,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>com.argsment.Anywhere.scheme.rfc</string>
+			<string>ru.cracknet.vpnapp.scheme.rfc</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>rfc</string>

@@ -35,7 +35,7 @@ package nonisolated final class MITMLeafCertificateCache: Sendable {
     }
     private let state = Mutex(State())
 
-    private let mintQueue = DispatchQueue(label: "com.argsment.Anywhere.MITMLeafCertificateCache", qos: .userInitiated)
+    private let mintQueue = DispatchQueue(label: "ru.cracknet.vpnapp.MITMLeafCertificateCache", qos: .userInitiated)
 
     private struct CacheEntry {
         let leaf: Leaf

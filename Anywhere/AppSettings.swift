@@ -88,8 +88,8 @@ final class AppSettings {
         didSet {
             AWCore.setProxyMode(proxyMode)
             AWNotificationCenter.post(.tunnelSettings)
-            ControlCenter.shared.reloadControls(ofKind: "com.argsment.Anywhere.Widget.GlobalModeToggle")
-            ControlCenter.shared.reloadControls(ofKind: "com.argsment.Anywhere.Widget.DirectModeToggle")
+            ControlCenter.shared.reloadControls(ofKind: "ru.cracknet.vpnapp.Widget.GlobalModeToggle")
+            ControlCenter.shared.reloadControls(ofKind: "ru.cracknet.vpnapp.Widget.DirectModeToggle")
         }
     }
     

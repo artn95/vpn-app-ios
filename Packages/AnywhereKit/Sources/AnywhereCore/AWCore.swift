@@ -16,12 +16,12 @@ package nonisolated enum AWCore {
 
     package enum Identifier {
         #if os(macOS)
-        package static let bundle = "com.argsment.Anywhere-Desktop"
+        package static let bundle = "ru.cracknet.vpnapp-Desktop"
         package static let providerBundle = "\(bundle).Extension"
         package static let appGroupSuite = "group.\(bundle)"
-        package static let iCloudContainer = "iCloud.com.argsment.Anywhere"
+        package static let iCloudContainer = "iCloud.ru.cracknet.vpnapp"
         #else
-        package static let bundle = "com.argsment.Anywhere"
+        package static let bundle = "ru.cracknet.vpnapp"
         package static let providerBundle = "\(bundle).Network-Extension"
         package static let appGroupSuite = "group.\(bundle)"
         package static let iCloudContainer = "iCloud.\(bundle)"

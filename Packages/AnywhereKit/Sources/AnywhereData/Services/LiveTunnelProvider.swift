@@ -11,7 +11,7 @@ import AnywhereCore
 
 @MainActor
 package final class LiveTunnelProvider: TunnelProviding {
-    package static let providerBundleIdentifier = "com.argsment.Anywhere.Network-Extension"
+    package static let providerBundleIdentifier = "ru.cracknet.vpnapp.Network-Extension"
 
     private var manager: NETunnelProviderManager?
     private var loadedFromPreferences = false

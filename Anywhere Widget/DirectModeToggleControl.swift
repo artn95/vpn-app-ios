@@ -11,7 +11,7 @@ import WidgetKit
 import AnywhereCore
 
 struct DirectModeToggleControl: ControlWidget {
-    nonisolated static let kind = "com.argsment.Anywhere.Widget.DirectModeToggle"
+    nonisolated static let kind = "ru.cracknet.vpnapp.Widget.DirectModeToggle"
 
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(

@@ -45,7 +45,7 @@ package nonisolated final class QUICConnection: Sendable, DeadlineSource {
         usesTransport = transport != nil
         let handlers = QUICHandlerStore()
         self.handlers = handlers
-        let executor = BridgeExecutor(label: "com.argsment.Anywhere.QUICConnection")
+        let executor = BridgeExecutor(label: "ru.cracknet.vpnapp.QUICConnection")
         state = QUICState(
             QUICConnectionCore(
                 host: host,

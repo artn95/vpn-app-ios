@@ -14,7 +14,7 @@ import AnywhereCore
 struct VPNToggleControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(
-            kind: "com.argsment.Anywhere.Widget.VPNToggle",
+            kind: "ru.cracknet.vpnapp.Widget.VPNToggle",
             provider: VPNStatusProvider()
         ) { isOn in
             ControlWidgetToggle(
@@ -33,7 +33,7 @@ struct VPNToggleControl: ControlWidget {
     }
 }
 
-private let anywhereNEBundleIdentifier = "com.argsment.Anywhere.Network-Extension"
+private let anywhereNEBundleIdentifier = "ru.cracknet.vpnapp.Network-Extension"
 
 private func loadManager() async throws -> NETunnelProviderManager? {
     let managers = try await NETunnelProviderManager.loadAllFromPreferences()

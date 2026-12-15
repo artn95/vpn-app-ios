@@ -108,7 +108,7 @@ open nonisolated class PacketTunnelProvider: NEPacketTunnelProvider, @unchecked 
         }
 
 #if os(iOS)
-        ControlCenter.shared.reloadControls(ofKind: "com.argsment.Anywhere.Widget.VPNToggle")
+        ControlCenter.shared.reloadControls(ofKind: "ru.cracknet.vpnapp.Widget.VPNToggle")
 #endif
 
         let stackStarted = await tunnelStack.start(packetFlow: packetFlow, configuration: configuration)
@@ -283,7 +283,7 @@ open nonisolated class PacketTunnelProvider: NEPacketTunnelProvider, @unchecked 
 
     open override func stopTunnel(with reason: NEProviderStopReason) async {
 #if os(iOS)
-        ControlCenter.shared.reloadControls(ofKind: "com.argsment.Anywhere.Widget.VPNToggle")
+        ControlCenter.shared.reloadControls(ofKind: "ru.cracknet.vpnapp.Widget.VPNToggle")
 #endif
 
         let task: Task<Void, Never>? = providerState.withLock { state in

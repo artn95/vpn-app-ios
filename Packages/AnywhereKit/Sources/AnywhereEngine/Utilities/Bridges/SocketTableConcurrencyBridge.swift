@@ -18,7 +18,7 @@ package nonisolated final class SocketTableConcurrencyBridge: Sendable {
     }
 
     private let queue = DispatchQueue(
-        label: "com.argsment.Anywhere.SocketTableConcurrencyBridge",
+        label: "ru.cracknet.vpnapp.SocketTableConcurrencyBridge",
         qos: .userInitiated
     )
 

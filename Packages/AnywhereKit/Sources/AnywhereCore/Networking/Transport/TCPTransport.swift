@@ -310,7 +310,7 @@ package nonisolated final class TCPTransportEngine: Sendable {
     }()
 
     private let state: Mutex<State>
-    private let queue = DispatchQueue(label: "com.argsment.Anywhere.TCPTransport", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "ru.cracknet.vpnapp.TCPTransport", qos: .userInitiated)
     private let connectTimeout: UInt32
 
     package init(candidates: [SocketAddress], connectTimeout: UInt32) {

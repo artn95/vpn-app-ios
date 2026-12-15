@@ -11,7 +11,7 @@ import WidgetKit
 import AnywhereCore
 
 struct GlobalModeToggleControl: ControlWidget {
-    nonisolated static let kind = "com.argsment.Anywhere.Widget.GlobalModeToggle"
+    nonisolated static let kind = "ru.cracknet.vpnapp.Widget.GlobalModeToggle"
 
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(

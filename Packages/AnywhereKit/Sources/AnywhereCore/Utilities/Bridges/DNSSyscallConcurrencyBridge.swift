@@ -13,7 +13,7 @@ package nonisolated final class DNSSyscallConcurrencyBridge: Sendable {
     private static let maxConcurrentCalls = 16
 
     private let queue: DispatchQueue = DispatchQueue(
-        label: "com.argsment.Anywhere.DNSSyscallConcurrencyBridge",
+        label: "ru.cracknet.vpnapp.DNSSyscallConcurrencyBridge",
         qos: .userInitiated,
         attributes: .concurrent
     )

@@ -75,7 +75,7 @@ package nonisolated enum CertificatePolicy {
     }
 
     private static let evaluationQueue = DispatchQueue(
-        label: "com.argsment.Anywhere.CertificatePolicy",
+        label: "ru.cracknet.vpnapp.CertificatePolicy",
         qos: .userInitiated
     )
     

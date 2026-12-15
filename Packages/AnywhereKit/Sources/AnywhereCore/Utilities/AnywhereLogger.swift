@@ -93,7 +93,7 @@ package nonisolated struct AnywhereLogger {
     }
 
     package init(category: String) {
-        self.logger = Logger(subsystem: "com.argsment.Anywhere", category: category)
+        self.logger = Logger(subsystem: "ru.cracknet.vpnapp", category: category)
     }
 
     package func debug(_ scope: LogScope, _ message: @autoclosure () -> String, subject: @autoclosure () -> String? = nil) {

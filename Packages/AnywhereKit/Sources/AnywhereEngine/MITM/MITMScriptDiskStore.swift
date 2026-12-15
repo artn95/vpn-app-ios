@@ -33,7 +33,7 @@ package nonisolated final class MITMScriptDiskStore: Sendable {
 
     private let directory = AWCore.Environment.appGroupDataDirectory.appendingPathComponent("MITMScriptStore", isDirectory: true)
 
-    private let writeQueue = DispatchQueue(label: "com.argsment.Anywhere.MITMScriptDiskStore", qos: .utility)
+    private let writeQueue = DispatchQueue(label: "ru.cracknet.vpnapp.MITMScriptDiskStore", qos: .utility)
 
     // MARK: - API
 
