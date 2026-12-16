@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   ipa:
     runs-on: xcode-27
@@ -40,3 +43,12 @@ jobs:
         with:
           name: AirX3-unsigned-ipa
           path: AirX3-unsigned.ipa
+
+      - name: Publish as release "latest-unsigned"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest-unsigned --yes --cleanup-tag || true
+          gh release create latest-unsigned AirX3-unsigned.ipa --prerelease \
+            --title "AirX3 unsigned IPA (${GITHUB_SHA::7})" \
+            --notes "Unsigned build for sideloading. Sign with a profile that has Network Extension (packet tunnel) and App Groups."
