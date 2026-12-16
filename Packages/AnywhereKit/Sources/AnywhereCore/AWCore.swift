@@ -221,7 +221,7 @@ package nonisolated enum AWCore {
     }
     
     package static func getICloudSyncEnabled() -> Bool {
-        // iCloud sync is turned off in AirX3: re-signed copies have no
+        // iCloud sync is turned off in CrackX3: re-signed copies have no
         // iCloud container, and CloudKit then stops the app at launch.
         false
     }

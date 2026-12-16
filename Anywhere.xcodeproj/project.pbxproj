@@ -762,7 +762,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Anywhere/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirX3;
+				INFOPLIST_KEY_CFBundleDisplayName = CrackX3;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = NO;
@@ -802,7 +802,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Anywhere/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AirX3;
+				INFOPLIST_KEY_CFBundleDisplayName = CrackX3;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = NO;
@@ -839,7 +839,7 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Anywhere Network Extension/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "AirX3 Network Extension";
+				INFOPLIST_KEY_CFBundleDisplayName = "CrackX3 Network Extension";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -873,7 +873,7 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Anywhere Network Extension/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "AirX3 Network Extension";
+				INFOPLIST_KEY_CFBundleDisplayName = "CrackX3 Network Extension";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -908,7 +908,7 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Anywhere TV/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = AirX3;
+				INFOPLIST_KEY_CFBundleDisplayName = CrackX3;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -942,7 +942,7 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Anywhere TV/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = AirX3;
+				INFOPLIST_KEY_CFBundleDisplayName = CrackX3;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -976,7 +976,7 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Anywhere Widget/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "AirX3 Widget";
+				INFOPLIST_KEY_CFBundleDisplayName = "CrackX3 Widget";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1007,7 +1007,7 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Anywhere Widget/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "AirX3 Widget";
+				INFOPLIST_KEY_CFBundleDisplayName = "CrackX3 Widget";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (

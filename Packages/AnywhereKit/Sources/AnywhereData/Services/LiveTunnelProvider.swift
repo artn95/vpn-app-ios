@@ -54,7 +54,7 @@ package final class LiveTunnelProvider: TunnelProviding {
 
         let tunnelProtocol = NETunnelProviderProtocol()
         tunnelProtocol.providerBundleIdentifier = Self.providerBundleIdentifier
-        tunnelProtocol.serverAddress = "AirX3"
+        tunnelProtocol.serverAddress = "CrackX3"
         #if !os(tvOS)
         tunnelProtocol.includeAllNetworks = request.includeAllNetworks
         tunnelProtocol.excludeLocalNetworks = request.excludeLocalNetworks
@@ -64,7 +64,7 @@ package final class LiveTunnelProvider: TunnelProviding {
         #endif
 
         manager.protocolConfiguration = tunnelProtocol
-        manager.localizedDescription = "AirX3"
+        manager.localizedDescription = "CrackX3"
         manager.isEnabled = true
 
         if request.alwaysOn {

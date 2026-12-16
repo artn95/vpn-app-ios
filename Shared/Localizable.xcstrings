@@ -3148,7 +3148,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3"
+            "value" : "CrackX3"
           }
         }
       }
@@ -3158,55 +3158,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعذر على AirX3 الاتصال: %@"
+            "value" : "تعذر على CrackX3 الاتصال: %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 couldn't connect: %@"
+            "value" : "CrackX3 couldn't connect: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 no pudo conectarse: %@"
+            "value" : "CrackX3 no pudo conectarse: %@"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 نتوانست متصل شود: %@"
+            "value" : "CrackX3 نتوانست متصل شود: %@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 не удалось подключиться: %@"
+            "value" : "CrackX3 не удалось подключиться: %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 bağlanamadı: %@"
+            "value" : "CrackX3 bağlanamadı: %@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 không thể kết nối: %@"
+            "value" : "CrackX3 không thể kết nối: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 无法连接：%@"
+            "value" : "CrackX3 无法连接：%@"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 無法連接：%@"
+            "value" : "CrackX3 無法連接：%@"
           }
         }
       }
@@ -3216,55 +3216,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يستجب AirX3 في الوقت المحدد."
+            "value" : "لم يستجب CrackX3 في الوقت المحدد."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 didn't respond in time."
+            "value" : "CrackX3 didn't respond in time."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 no respondió a tiempo."
+            "value" : "CrackX3 no respondió a tiempo."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 به‌موقع پاسخ نداد."
+            "value" : "CrackX3 به‌موقع پاسخ نداد."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 не ответил вовремя."
+            "value" : "CrackX3 не ответил вовремя."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 zamanında yanıt vermedi."
+            "value" : "CrackX3 zamanında yanıt vermedi."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 không phản hồi kịp thời."
+            "value" : "CrackX3 không phản hồi kịp thời."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 未在规定时间内响应。"
+            "value" : "CrackX3 未在规定时间内响应。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 未能及時回應。"
+            "value" : "CrackX3 未能及時回應。"
           }
         }
       }
@@ -3274,55 +3274,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اكتشاف بوابة AirX3"
+            "value" : "اكتشاف بوابة CrackX3"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Gateway Detection"
+            "value" : "CrackX3 Gateway Detection"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detección de puerta de enlace AirX3"
+            "value" : "Detección de puerta de enlace CrackX3"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تشخیص دروازه AirX3"
+            "value" : "تشخیص دروازه CrackX3"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Обнаружение шлюза AirX3"
+            "value" : "Обнаружение шлюза CrackX3"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Ağ Geçidi Algılama"
+            "value" : "CrackX3 Ağ Geçidi Algılama"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Phát hiện cổng mạng AirX3"
+            "value" : "Phát hiện cổng mạng CrackX3"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 网关检测"
+            "value" : "CrackX3 网关检测"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 閘道偵測"
+            "value" : "CrackX3 閘道偵測"
           }
         }
       }
@@ -3332,55 +3332,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 هو مشروع مستقل وليس تابعًا لأي من الشركات المذكورة أدناه أو معتمدًا أو مدعومًا منها."
+            "value" : "CrackX3 هو مشروع مستقل وليس تابعًا لأي من الشركات المذكورة أدناه أو معتمدًا أو مدعومًا منها."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 is an independent project and is not affiliated with, endorsed by, or sponsored by any of the companies listed below."
+            "value" : "CrackX3 is an independent project and is not affiliated with, endorsed by, or sponsored by any of the companies listed below."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 es un proyecto independiente y no está afiliado, respaldado ni patrocinado por ninguna de las empresas que se indican a continuación."
+            "value" : "CrackX3 es un proyecto independiente y no está afiliado, respaldado ni patrocinado por ninguna de las empresas que se indican a continuación."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 یک پروژه مستقل است و هیچ‌گونه وابستگی، تأیید یا حمایت مالی از سوی شرکت‌های ذکر شده در زیر ندارد."
+            "value" : "CrackX3 یک پروژه مستقل است و هیچ‌گونه وابستگی، تأیید یا حمایت مالی از سوی شرکت‌های ذکر شده در زیر ندارد."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 — независимый проект, не связанный ни с одной из перечисленных ниже компаний и не одобренный или спонсируемый ими."
+            "value" : "CrackX3 — независимый проект, не связанный ни с одной из перечисленных ниже компаний и не одобренный или спонсируемый ими."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 bağımsız bir projedir ve aşağıda listelenen şirketlerin hiçbiriyle ilişkili değildir, onlar tarafından onaylanmaz veya desteklenmez."
+            "value" : "CrackX3 bağımsız bir projedir ve aşağıda listelenen şirketlerin hiçbiriyle ilişkili değildir, onlar tarafından onaylanmaz veya desteklenmez."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 là một dự án độc lập, không liên kết, được xác nhận hay tài trợ bởi bất kỳ công ty nào được liệt kê dưới đây."
+            "value" : "CrackX3 là một dự án độc lập, không liên kết, được xác nhận hay tài trợ bởi bất kỳ công ty nào được liệt kê dưới đây."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 是一个独立项目，与以下列出的任何公司无关，未获其认可或赞助。"
+            "value" : "CrackX3 是一个独立项目，与以下列出的任何公司无关，未获其认可或赞助。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 是一個獨立項目，與下列任何公司概無關係，亦未獲其認可或贊助。"
+            "value" : "CrackX3 是一個獨立項目，與下列任何公司概無關係，亦未獲其認可或贊助。"
           }
         }
       }
@@ -3390,55 +3390,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 غير متصل."
+            "value" : "CrackX3 غير متصل."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 is not connected."
+            "value" : "CrackX3 is not connected."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 no está conectado."
+            "value" : "CrackX3 no está conectado."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 متصل نیست."
+            "value" : "CrackX3 متصل نیست."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 не подключён."
+            "value" : "CrackX3 не подключён."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 bağlı değil."
+            "value" : "CrackX3 bağlı değil."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 chưa kết nối."
+            "value" : "CrackX3 chưa kết nối."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 未连接。"
+            "value" : "CrackX3 未连接。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 未連接。"
+            "value" : "CrackX3 未連接。"
           }
         }
       }
@@ -3448,55 +3448,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يزال AirX3 قيد التحميل. يرجى المحاولة مرة أخرى."
+            "value" : "لا يزال CrackX3 قيد التحميل. يرجى المحاولة مرة أخرى."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 is still loading. Please try again."
+            "value" : "CrackX3 is still loading. Please try again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 todavía se está cargando. Inténtalo de nuevo."
+            "value" : "CrackX3 todavía se está cargando. Inténtalo de nuevo."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 هنوز در حال بارگذاری است. لطفاً دوباره تلاش کنید."
+            "value" : "CrackX3 هنوز در حال بارگذاری است. لطفاً دوباره تلاش کنید."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 ещё загружается. Попробуйте снова."
+            "value" : "CrackX3 ещё загружается. Попробуйте снова."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 hâlâ yükleniyor. Lütfen tekrar deneyin."
+            "value" : "CrackX3 hâlâ yükleniyor. Lütfen tekrar deneyin."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 vẫn đang tải. Vui lòng thử lại."
+            "value" : "CrackX3 vẫn đang tải. Vui lòng thử lại."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 仍在加载，请稍后再试。"
+            "value" : "CrackX3 仍在加载，请稍后再试。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 仍在載入中，請再試一次。"
+            "value" : "CrackX3 仍在載入中，請再試一次。"
           }
         }
       }
@@ -3506,55 +3506,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابط مجموعة قواعد AirX3 MITM"
+            "value" : "رابط مجموعة قواعد CrackX3 MITM"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 MITM Rule Set URL"
+            "value" : "CrackX3 MITM Rule Set URL"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL del conjunto de reglas AirX3 MITM"
+            "value" : "URL del conjunto de reglas CrackX3 MITM"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشانی مجموعه قانون AirX3 MITM"
+            "value" : "نشانی مجموعه قانون CrackX3 MITM"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL набора правил AirX3 MITM"
+            "value" : "URL набора правил CrackX3 MITM"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 MITM Kural Seti URL'si"
+            "value" : "CrackX3 MITM Kural Seti URL'si"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL bộ quy tắc AirX3 MITM"
+            "value" : "URL bộ quy tắc CrackX3 MITM"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 MITM 规则列表 URL"
+            "value" : "CrackX3 MITM 规则列表 URL"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 MITM 規則集 URL"
+            "value" : "CrackX3 MITM 規則集 URL"
           }
         }
       }
@@ -3564,55 +3564,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابط وحدة AirX3"
+            "value" : "رابط وحدة CrackX3"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Module URL"
+            "value" : "CrackX3 Module URL"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL del módulo AirX3"
+            "value" : "URL del módulo CrackX3"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشانی ماژول AirX3"
+            "value" : "نشانی ماژول CrackX3"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL модуля AirX3"
+            "value" : "URL модуля CrackX3"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Modül URL'si"
+            "value" : "CrackX3 Modül URL'si"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL mô-đun AirX3"
+            "value" : "URL mô-đun CrackX3"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 模块 URL"
+            "value" : "CrackX3 模块 URL"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 模組 URL"
+            "value" : "CrackX3 模組 URL"
           }
         }
       }
@@ -3622,55 +3622,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابط مجموعة قواعد التوجيه AirX3"
+            "value" : "رابط مجموعة قواعد التوجيه CrackX3"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Routing Rule Set URL"
+            "value" : "CrackX3 Routing Rule Set URL"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL del conjunto de reglas de enrutamiento AirX3"
+            "value" : "URL del conjunto de reglas de enrutamiento CrackX3"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشانی مجموعه قانون مسیریابی AirX3"
+            "value" : "نشانی مجموعه قانون مسیریابی CrackX3"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL набора правил маршрутизации AirX3"
+            "value" : "URL набора правил маршрутизации CrackX3"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Yönlendirme Kural Seti URL'si"
+            "value" : "CrackX3 Yönlendirme Kural Seti URL'si"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL bộ quy tắc định tuyến AirX3"
+            "value" : "URL bộ quy tắc định tuyến CrackX3"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 路由规则列表 URL"
+            "value" : "CrackX3 路由规则列表 URL"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 路由規則集 URL"
+            "value" : "CrackX3 路由規則集 URL"
           }
         }
       }
@@ -3680,55 +3680,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager غير متوفر حاليًا."
+            "value" : "CrackX3 Voyager غير متوفر حاليًا."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager is currently unavailable."
+            "value" : "CrackX3 Voyager is currently unavailable."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager no está disponible en este momento."
+            "value" : "CrackX3 Voyager no está disponible en este momento."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager در حال حاضر در دسترس نیست."
+            "value" : "CrackX3 Voyager در حال حاضر در دسترس نیست."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager сейчас недоступен."
+            "value" : "CrackX3 Voyager сейчас недоступен."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager şu anda kullanılamıyor."
+            "value" : "CrackX3 Voyager şu anda kullanılamıyor."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager hiện không khả dụng."
+            "value" : "CrackX3 Voyager hiện không khả dụng."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager 暂不可用。"
+            "value" : "CrackX3 Voyager 暂不可用。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager 暫時無法使用。"
+            "value" : "CrackX3 Voyager 暫時無法使用。"
           }
         }
       }
@@ -3738,55 +3738,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager غير متوفر حاليًا. يُرجى المحاولة مرة أخرى لاحقًا."
+            "value" : "CrackX3 Voyager غير متوفر حاليًا. يُرجى المحاولة مرة أخرى لاحقًا."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager is currently unavailable. Please try again later."
+            "value" : "CrackX3 Voyager is currently unavailable. Please try again later."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager no está disponible en este momento. Inténtalo de nuevo más tarde."
+            "value" : "CrackX3 Voyager no está disponible en este momento. Inténtalo de nuevo más tarde."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید."
+            "value" : "CrackX3 Voyager در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager сейчас недоступен. Повторите попытку позже."
+            "value" : "CrackX3 Voyager сейчас недоступен. Повторите попытку позже."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."
+            "value" : "CrackX3 Voyager şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager hiện không khả dụng. Vui lòng thử lại sau."
+            "value" : "CrackX3 Voyager hiện không khả dụng. Vui lòng thử lại sau."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager 暂不可用，请稍后重试。"
+            "value" : "CrackX3 Voyager 暂不可用，请稍后重试。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 Voyager 暫時無法使用，請稍後再試。"
+            "value" : "CrackX3 Voyager 暫時無法使用，請稍後再試。"
           }
         }
       }
@@ -6520,55 +6520,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أيقونات التطبيق المخصّصة متاحة لأعضاء AirX3 Voyager."
+            "value" : "أيقونات التطبيق المخصّصة متاحة لأعضاء CrackX3 Voyager."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Custom app icons are available to AirX3 Voyager members."
+            "value" : "Custom app icons are available to CrackX3 Voyager members."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los iconos de app personalizados están disponibles para los miembros de AirX3 Voyager."
+            "value" : "Los iconos de app personalizados están disponibles para los miembros de CrackX3 Voyager."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نمادهای سفارشی برنامه برای اعضای AirX3 Voyager در دسترس است."
+            "value" : "نمادهای سفارشی برنامه برای اعضای CrackX3 Voyager در دسترس است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пользовательские значки приложения доступны участникам AirX3 Voyager."
+            "value" : "Пользовательские значки приложения доступны участникам CrackX3 Voyager."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Özel uygulama simgeleri, AirX3 Voyager üyelerine açıktır."
+            "value" : "Özel uygulama simgeleri, CrackX3 Voyager üyelerine açıktır."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Biểu tượng ứng dụng tùy chỉnh dành cho thành viên AirX3 Voyager."
+            "value" : "Biểu tượng ứng dụng tùy chỉnh dành cho thành viên CrackX3 Voyager."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自定义 app 图标对 AirX3 Voyager 成员开放。"
+            "value" : "自定义 app 图标对 CrackX3 Voyager 成员开放。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自訂 App 圖示只供 AirX3 Voyager 會員使用。"
+            "value" : "自訂 App 圖示只供 CrackX3 Voyager 會員使用。"
           }
         }
       }
@@ -6582,55 +6582,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "السمات المخصّصة متاحة لأعضاء AirX3 Voyager."
+            "value" : "السمات المخصّصة متاحة لأعضاء CrackX3 Voyager."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Custom themes are available to AirX3 Voyager members."
+            "value" : "Custom themes are available to CrackX3 Voyager members."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los temas personalizados están disponibles para los miembros de AirX3 Voyager."
+            "value" : "Los temas personalizados están disponibles para los miembros de CrackX3 Voyager."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "پوسته‌های سفارشی برای اعضای AirX3 Voyager در دسترس است."
+            "value" : "پوسته‌های سفارشی برای اعضای CrackX3 Voyager در دسترس است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пользовательские темы доступны участникам AirX3 Voyager."
+            "value" : "Пользовательские темы доступны участникам CrackX3 Voyager."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Özel temalar, AirX3 Voyager üyelerine açıktır."
+            "value" : "Özel temalar, CrackX3 Voyager üyelerine açıktır."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chủ đề tùy chỉnh dành cho thành viên AirX3 Voyager."
+            "value" : "Chủ đề tùy chỉnh dành cho thành viên CrackX3 Voyager."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自定义主题对 AirX3 Voyager 成员开放。"
+            "value" : "自定义主题对 CrackX3 Voyager 成员开放。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自訂主題只供 AirX3 Voyager 會員使用。"
+            "value" : "自訂主題只供 CrackX3 Voyager 會員使用。"
           }
         }
       }
@@ -9029,55 +9029,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "استمتع بميزات AirX3 دون أي قيود."
+            "value" : "استمتع بميزات CrackX3 دون أي قيود."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enjoy AirX3 features with no restrictions."
+            "value" : "Enjoy CrackX3 features with no restrictions."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Disfruta de las funciones de AirX3 sin restricciones."
+            "value" : "Disfruta de las funciones de CrackX3 sin restricciones."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "از ویژگی‌های AirX3 بدون هیچ محدودیتی لذت ببرید."
+            "value" : "از ویژگی‌های CrackX3 بدون هیچ محدودیتی لذت ببرید."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пользуйтесь возможностями AirX3 без ограничений."
+            "value" : "Пользуйтесь возможностями CrackX3 без ограничений."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 özelliklerini kısıtlama olmadan kullanın."
+            "value" : "CrackX3 özelliklerini kısıtlama olmadan kullanın."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tận hưởng các tính năng của AirX3 mà không bị giới hạn."
+            "value" : "Tận hưởng các tính năng của CrackX3 mà không bị giới hạn."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "享受无限制的 AirX3 特色功能。"
+            "value" : "享受无限制的 CrackX3 特色功能。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無限制盡享 AirX3 的所有功能。"
+            "value" : "無限制盡享 CrackX3 的所有功能。"
           }
         }
       }
@@ -12682,55 +12682,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ملف مجموعة قواعد AirX3 MITM غير صالح."
+            "value" : "ملف مجموعة قواعد CrackX3 MITM غير صالح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid AirX3 MITM Rule Set File."
+            "value" : "Invalid CrackX3 MITM Rule Set File."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archivo del conjunto de reglas AirX3 MITM no válido."
+            "value" : "Archivo del conjunto de reglas CrackX3 MITM no válido."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فایل مجموعه قانون AirX3 MITM نامعتبر است."
+            "value" : "فایل مجموعه قانون CrackX3 MITM نامعتبر است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недействительный файл набора правил AirX3 MITM."
+            "value" : "Недействительный файл набора правил CrackX3 MITM."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz AirX3 MITM Kural Seti Dosyası."
+            "value" : "Geçersiz CrackX3 MITM Kural Seti Dosyası."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tệp bộ quy tắc AirX3 MITM không hợp lệ."
+            "value" : "Tệp bộ quy tắc CrackX3 MITM không hợp lệ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无效 AirX3 MITM 规则列表文件。"
+            "value" : "无效 CrackX3 MITM 规则列表文件。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 MITM 規則集檔案無效。"
+            "value" : "CrackX3 MITM 規則集檔案無效。"
           }
         }
       }
@@ -12740,55 +12740,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابط مجموعة قواعد AirX3 MITM غير صالح."
+            "value" : "رابط مجموعة قواعد CrackX3 MITM غير صالح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid AirX3 MITM Rule Set URL."
+            "value" : "Invalid CrackX3 MITM Rule Set URL."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL del conjunto de reglas AirX3 MITM no válida."
+            "value" : "URL del conjunto de reglas CrackX3 MITM no válida."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشانی مجموعه قانون AirX3 MITM نامعتبر است."
+            "value" : "نشانی مجموعه قانون CrackX3 MITM نامعتبر است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недействительный URL набора правил AirX3 MITM."
+            "value" : "Недействительный URL набора правил CrackX3 MITM."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz AirX3 MITM Kural Seti URL'si."
+            "value" : "Geçersiz CrackX3 MITM Kural Seti URL'si."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL bộ quy tắc AirX3 MITM không hợp lệ."
+            "value" : "URL bộ quy tắc CrackX3 MITM không hợp lệ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无效 AirX3 MITM 规则列表 URL。"
+            "value" : "无效 CrackX3 MITM 规则列表 URL。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 MITM 規則集 URL 無效。"
+            "value" : "CrackX3 MITM 規則集 URL 無效。"
           }
         }
       }
@@ -12798,55 +12798,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ملف وحدة AirX3 غير صالح."
+            "value" : "ملف وحدة CrackX3 غير صالح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid AirX3 Module File."
+            "value" : "Invalid CrackX3 Module File."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archivo de módulo AirX3 no válido."
+            "value" : "Archivo de módulo CrackX3 no válido."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فایل ماژول AirX3 نامعتبر است."
+            "value" : "فایل ماژول CrackX3 نامعتبر است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недействительный файл модуля AirX3."
+            "value" : "Недействительный файл модуля CrackX3."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz AirX3 Modül Dosyası."
+            "value" : "Geçersiz CrackX3 Modül Dosyası."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tệp mô-đun AirX3 không hợp lệ."
+            "value" : "Tệp mô-đun CrackX3 không hợp lệ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无效 AirX3 模块文件。"
+            "value" : "无效 CrackX3 模块文件。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 模組檔案無效。"
+            "value" : "CrackX3 模組檔案無效。"
           }
         }
       }
@@ -12856,55 +12856,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابط وحدة AirX3 غير صالح."
+            "value" : "رابط وحدة CrackX3 غير صالح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid AirX3 Module URL."
+            "value" : "Invalid CrackX3 Module URL."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL del módulo AirX3 no válida."
+            "value" : "URL del módulo CrackX3 no válida."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشانی ماژول AirX3 نامعتبر است."
+            "value" : "نشانی ماژول CrackX3 نامعتبر است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недействительный URL модуля AirX3."
+            "value" : "Недействительный URL модуля CrackX3."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz AirX3 Modül URL'si."
+            "value" : "Geçersiz CrackX3 Modül URL'si."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL mô-đun AirX3 không hợp lệ."
+            "value" : "URL mô-đun CrackX3 không hợp lệ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无效 AirX3 模块 URL。"
+            "value" : "无效 CrackX3 模块 URL。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 模組 URL 無效。"
+            "value" : "CrackX3 模組 URL 無效。"
           }
         }
       }
@@ -12914,55 +12914,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ملف مجموعة قواعد التوجيه AirX3 غير صالح."
+            "value" : "ملف مجموعة قواعد التوجيه CrackX3 غير صالح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid AirX3 Routing Rule Set File."
+            "value" : "Invalid CrackX3 Routing Rule Set File."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archivo de conjunto de reglas de enrutamiento AirX3 no válido."
+            "value" : "Archivo de conjunto de reglas de enrutamiento CrackX3 no válido."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فایل مجموعه قانون مسیریابی AirX3 نامعتبر است."
+            "value" : "فایل مجموعه قانون مسیریابی CrackX3 نامعتبر است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недействительный файл набора правил маршрутизации AirX3."
+            "value" : "Недействительный файл набора правил маршрутизации CrackX3."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz AirX3 Yönlendirme Kural Seti Dosyası."
+            "value" : "Geçersiz CrackX3 Yönlendirme Kural Seti Dosyası."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tệp bộ quy tắc định tuyến AirX3 không hợp lệ."
+            "value" : "Tệp bộ quy tắc định tuyến CrackX3 không hợp lệ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无效 AirX3 路由规则列表文件。"
+            "value" : "无效 CrackX3 路由规则列表文件。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 路由規則集檔案無效。"
+            "value" : "CrackX3 路由規則集檔案無效。"
           }
         }
       }
@@ -12972,55 +12972,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابط مجموعة قواعد التوجيه AirX3 غير صالح."
+            "value" : "رابط مجموعة قواعد التوجيه CrackX3 غير صالح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid AirX3 Routing Rule Set URL."
+            "value" : "Invalid CrackX3 Routing Rule Set URL."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL del conjunto de reglas de enrutamiento AirX3 no válida."
+            "value" : "URL del conjunto de reglas de enrutamiento CrackX3 no válida."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشانی مجموعه قانون مسیریابی AirX3 نامعتبر است."
+            "value" : "نشانی مجموعه قانون مسیریابی CrackX3 نامعتبر است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недействительный URL набора правил маршрутизации AirX3."
+            "value" : "Недействительный URL набора правил маршрутизации CrackX3."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz AirX3 Yönlendirme Kural Seti URL'si."
+            "value" : "Geçersiz CrackX3 Yönlendirme Kural Seti URL'si."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL bộ quy tắc định tuyến AirX3 không hợp lệ."
+            "value" : "URL bộ quy tắc định tuyến CrackX3 không hợp lệ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无效 AirX3 路由规则列表 URL。"
+            "value" : "无效 CrackX3 路由规则列表 URL。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 路由規則集 URL 無效。"
+            "value" : "CrackX3 路由規則集 URL 無效。"
           }
         }
       }
@@ -14480,55 +14480,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أدِر بيانات AirX3 الخاصة بك"
+            "value" : "أدِر بيانات CrackX3 الخاصة بك"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manage your AirX3 data"
+            "value" : "Manage your CrackX3 data"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gestiona tus datos de AirX3"
+            "value" : "Gestiona tus datos de CrackX3"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "داده‌های AirX3 خود را مدیریت کنید"
+            "value" : "داده‌های CrackX3 خود را مدیریت کنید"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Управляйте данными AirX3"
+            "value" : "Управляйте данными CrackX3"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 verilerinizi yönetin"
+            "value" : "CrackX3 verilerinizi yönetin"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quản lý dữ liệu AirX3 của bạn"
+            "value" : "Quản lý dữ liệu CrackX3 của bạn"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "管理你的 AirX3 数据"
+            "value" : "管理你的 CrackX3 数据"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "管理你的 AirX3 資料"
+            "value" : "管理你的 CrackX3 資料"
           }
         }
       }
@@ -16146,55 +16146,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يتم اختيار أي بروكسي. أضف أو اختر بروكسي في AirX3 أولًا."
+            "value" : "لم يتم اختيار أي بروكسي. أضف أو اختر بروكسي في CrackX3 أولًا."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No proxy is selected. Add or select a proxy in AirX3 first."
+            "value" : "No proxy is selected. Add or select a proxy in CrackX3 first."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hay ningún proxy seleccionado. Añade o selecciona un proxy en AirX3 primero."
+            "value" : "No hay ningún proxy seleccionado. Añade o selecciona un proxy en CrackX3 primero."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "هیچ پروکسی‌ای انتخاب نشده است. ابتدا در AirX3 یک پروکسی اضافه یا انتخاب کنید."
+            "value" : "هیچ پروکسی‌ای انتخاب نشده است. ابتدا در CrackX3 یک پروکسی اضافه یا انتخاب کنید."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Прокси не выбран. Сначала добавьте или выберите прокси в AirX3."
+            "value" : "Прокси не выбран. Сначала добавьте или выберите прокси в CrackX3."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçili proxy yok. Önce AirX3'de bir proxy ekleyin veya seçin."
+            "value" : "Seçili proxy yok. Önce CrackX3'de bir proxy ekleyin veya seçin."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chưa chọn proxy. Hãy thêm hoặc chọn một proxy trong AirX3 trước."
+            "value" : "Chưa chọn proxy. Hãy thêm hoặc chọn một proxy trong CrackX3 trước."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未选择代理，请先在 AirX3 中添加或选择一个代理。"
+            "value" : "未选择代理，请先在 CrackX3 中添加或选择一个代理。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未選擇代理。請先在 AirX3 中加入或選擇代理。"
+            "value" : "未選擇代理。請先在 CrackX3 中加入或選擇代理。"
           }
         }
       }
@@ -18648,55 +18648,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "النسخة التجريبية العامة متاحة لأعضاء AirX3 Voyager."
+            "value" : "النسخة التجريبية العامة متاحة لأعضاء CrackX3 Voyager."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Public Beta is available to AirX3 Voyager members."
+            "value" : "Public Beta is available to CrackX3 Voyager members."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La beta pública está disponible para los miembros de AirX3 Voyager."
+            "value" : "La beta pública está disponible para los miembros de CrackX3 Voyager."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نسخه آزمایشی عمومی برای اعضای AirX3 Voyager در دسترس است."
+            "value" : "نسخه آزمایشی عمومی برای اعضای CrackX3 Voyager در دسترس است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Публичная бета-версия доступна участникам AirX3 Voyager."
+            "value" : "Публичная бета-версия доступна участникам CrackX3 Voyager."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Herkese Açık Beta, AirX3 Voyager üyelerine sunulur."
+            "value" : "Herkese Açık Beta, CrackX3 Voyager üyelerine sunulur."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bản beta công khai dành cho thành viên AirX3 Voyager."
+            "value" : "Bản beta công khai dành cho thành viên CrackX3 Voyager."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "公开测试版对 AirX3 Voyager 成员开放。"
+            "value" : "公开测试版对 CrackX3 Voyager 成员开放。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "公開測試版只供 AirX3 Voyager 會員使用。"
+            "value" : "公開測試版只供 CrackX3 Voyager 會員使用。"
           }
         }
       }
@@ -22454,55 +22454,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يضبط الوضع الذي يعمل به AirX3."
+            "value" : "يضبط الوضع الذي يعمل به CrackX3."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sets the mode AirX3 runs in."
+            "value" : "Sets the mode CrackX3 runs in."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Establece el modo en el que funciona AirX3."
+            "value" : "Establece el modo en el que funciona CrackX3."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حالتی را که AirX3 در آن کار می‌کند تنظیم می‌کند."
+            "value" : "حالتی را که CrackX3 در آن کار می‌کند تنظیم می‌کند."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Устанавливает режим работы AirX3."
+            "value" : "Устанавливает режим работы CrackX3."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3’in çalışacağı modu ayarlar."
+            "value" : "CrackX3’in çalışacağı modu ayarlar."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đặt chế độ hoạt động của AirX3."
+            "value" : "Đặt chế độ hoạt động của CrackX3."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设置 AirX3 的运行模式。"
+            "value" : "设置 CrackX3 的运行模式。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "設定 AirX3 的運作模式。"
+            "value" : "設定 CrackX3 的運作模式。"
           }
         }
       }
@@ -24980,55 +24980,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الوضع الذي ينتقل إليه AirX3 عند الاتصال بكل SSID."
+            "value" : "الوضع الذي ينتقل إليه CrackX3 عند الاتصال بكل SSID."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The mode AirX3 switches to when connected to each SSID."
+            "value" : "The mode CrackX3 switches to when connected to each SSID."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El modo al que cambia AirX3 al conectarse a cada SSID."
+            "value" : "El modo al que cambia CrackX3 al conectarse a cada SSID."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حالتی که AirX3 هنگام اتصال به هر SSID به آن تغییر می‌کند."
+            "value" : "حالتی که CrackX3 هنگام اتصال به هر SSID به آن تغییر می‌کند."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Режим, на который AirX3 переключается при подключении к каждому SSID."
+            "value" : "Режим, на который CrackX3 переключается при подключении к каждому SSID."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3’in her bir SSID’ye bağlanıldığında geçtiği mod."
+            "value" : "CrackX3’in her bir SSID’ye bağlanıldığında geçtiği mod."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chế độ mà AirX3 chuyển sang khi kết nối với từng SSID."
+            "value" : "Chế độ mà CrackX3 chuyển sang khi kết nối với từng SSID."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "连接到各个 SSID 时，AirX3 切换到的模式。"
+            "value" : "连接到各个 SSID 时，CrackX3 切换到的模式。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "連接各個 SSID 時，AirX3 切換至的模式。"
+            "value" : "連接各個 SSID 時，CrackX3 切換至的模式。"
           }
         }
       }
@@ -25038,55 +25038,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الوضع الذي ينتقل إليه AirX3 عند استخدام البيانات الخلوية."
+            "value" : "الوضع الذي ينتقل إليه CrackX3 عند استخدام البيانات الخلوية."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The mode AirX3 switches to when using cellular data."
+            "value" : "The mode CrackX3 switches to when using cellular data."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El modo al que cambia AirX3 cuando se usan datos móviles."
+            "value" : "El modo al que cambia CrackX3 cuando se usan datos móviles."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حالتی که AirX3 هنگام استفاده از داده تلفن همراه به آن تغییر می‌کند."
+            "value" : "حالتی که CrackX3 هنگام استفاده از داده تلفن همراه به آن تغییر می‌کند."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Режим, на который AirX3 переключается при использовании сотовых данных."
+            "value" : "Режим, на который CrackX3 переключается при использовании сотовых данных."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3’in hücresel veri kullanılırken geçtiği mod."
+            "value" : "CrackX3’in hücresel veri kullanılırken geçtiği mod."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chế độ mà AirX3 chuyển sang khi sử dụng dữ liệu di động."
+            "value" : "Chế độ mà CrackX3 chuyển sang khi sử dụng dữ liệu di động."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用蜂窝数据时，AirX3 切换到的模式。"
+            "value" : "使用蜂窝数据时，CrackX3 切换到的模式。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用流動數據時，AirX3 切換至的模式。"
+            "value" : "使用流動數據時，CrackX3 切換至的模式。"
           }
         }
       }
@@ -25328,55 +25328,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إعدادات VPN غير جاهزة. افتح AirX3 مرة واحدة لإكمال الإعداد."
+            "value" : "إعدادات VPN غير جاهزة. افتح CrackX3 مرة واحدة لإكمال الإعداد."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The VPN configuration isn't ready. Open AirX3 once to finish setting it up."
+            "value" : "The VPN configuration isn't ready. Open CrackX3 once to finish setting it up."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La configuración de la VPN no está lista. Abre AirX3 una vez para terminar de configurarla."
+            "value" : "La configuración de la VPN no está lista. Abre CrackX3 una vez para terminar de configurarla."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "پیکربندی VPN آماده نیست. یک بار AirX3 را باز کنید تا راه‌اندازی کامل شود."
+            "value" : "پیکربندی VPN آماده نیست. یک بار CrackX3 را باز کنید تا راه‌اندازی کامل شود."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Конфигурация VPN не готова. Откройте AirX3 один раз, чтобы завершить настройку."
+            "value" : "Конфигурация VPN не готова. Откройте CrackX3 один раз, чтобы завершить настройку."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "VPN yapılandırması hazır değil. Kurulumu tamamlamak için AirX3'i bir kez açın."
+            "value" : "VPN yapılandırması hazır değil. Kurulumu tamamlamak için CrackX3'i bir kez açın."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cấu hình VPN chưa sẵn sàng. Hãy mở AirX3 một lần để hoàn tất thiết lập."
+            "value" : "Cấu hình VPN chưa sẵn sàng. Hãy mở CrackX3 một lần để hoàn tất thiết lập."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "VPN 配置尚未就绪，请先打开一次 AirX3 完成设置。"
+            "value" : "VPN 配置尚未就绪，请先打开一次 CrackX3 完成设置。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "VPN 設定尚未準備就緒。請先打開 AirX3 一次以完成設定。"
+            "value" : "VPN 設定尚未準備就緒。請先打開 CrackX3 一次以完成設定。"
           }
         }
       }
@@ -28696,18 +28696,18 @@
         }
       }
     },
-    "AirX3 is based on Anywhere by NodePassProject and is distributed under the GPL-3.0 license." : {
+    "CrackX3 is based on Anywhere by NodePassProject and is distributed under the GPL-3.0 license." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 is based on Anywhere by NodePassProject and is distributed under the GPL-3.0 license."
+            "value" : "CrackX3 is based on Anywhere by NodePassProject and is distributed under the GPL-3.0 license."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AirX3 основан на Anywhere от NodePassProject и распространяется по лицензии GPL-3.0."
+            "value" : "CrackX3 основан на Anywhere от NodePassProject и распространяется по лицензии GPL-3.0."
           }
         }
       }
@@ -29764,6 +29764,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Версия приложения"
+          }
+        }
+      }
+    },
+    "Turn off the VPN for an accurate ping?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn off the VPN for an accurate ping?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отключить VPN для точной проверки пинга?"
+          }
+        }
+      }
+    },
+    "Turn Off and Test" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn Off and Test"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отключить и проверить"
+          }
+        }
+      }
+    },
+    "While the VPN is on, the ping of servers cannot be measured exactly. The app will turn the VPN off, test all servers and turn it back on." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "While the VPN is on, the ping of servers cannot be measured exactly. The app will turn the VPN off, test all servers and turn it back on."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока VPN включён, пинг серверов не измерить точно. Приложение отключит VPN, проверит все серверы и включит VPN обратно."
           }
         }
       }

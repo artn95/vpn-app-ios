@@ -19,6 +19,11 @@ final class DeepLinkManager {
 
     func handle(url: URL) {
         switch url.scheme?.lowercased() {
+        case "crackx3":
+            // crackx3://add?url=<subscription link> (also ?link=)
+            if let link = Self.extractSubscriptionLink(from: url.absoluteString) {
+                self.url = link
+            }
         case "anywhere":
             handleAnywhereScheme(url)
         case "nowhere", "vless", "hysteria2", "hy2", "sudoku", "trojan", "anytls", "ss", "rfc":
@@ -40,6 +45,18 @@ final class DeepLinkManager {
         default:
             break
         }
+    }
+
+    /// Everything after `?url=` or `?link=`, taken verbatim (percent-encoding allowed).
+    nonisolated static func extractSubscriptionLink(from string: String) -> String? {
+        for marker in ["?url=", "?link=", "&url=", "&link="] {
+            if let range = string.range(of: marker) {
+                let raw = String(string[range.upperBound...])
+                guard !raw.isEmpty else { return nil }
+                return raw.removingPercentEncoding ?? raw
+            }
+        }
+        return nil
     }
 
     nonisolated static func extractAddProxyLink(from string: String) -> String? {

@@ -91,6 +91,14 @@ struct AddProxyView: View {
         ) { result in
             importFromFile(result)
         }
+        .task {
+            // Opened by a "crackx3://add?url=…" button on the website or in
+            // the bot: add the subscription at once, no extra tap.
+            if let deepLinkURL, !isLoading,
+               ServiceProvider.match(subscriptionURL: deepLinkURL.trimmingCharacters(in: .whitespacesAndNewlines)) != nil {
+                importFromString(deepLinkURL)
+            }
+        }
         .alert("Import Failed", isPresented: $showingError) {
             Button("OK", role: .cancel) { }
         } message: {
@@ -262,6 +270,9 @@ struct AddProxyView: View {
         var trimmedURL = string.trimmingCharacters(in: .whitespacesAndNewlines)
         
         if let embedded = DeepLinkManager.extractAddProxyLink(from: trimmedURL) {
+            trimmedURL = embedded
+        } else if trimmedURL.lowercased().hasPrefix("crackx3://"),
+                  let embedded = DeepLinkManager.extractSubscriptionLink(from: trimmedURL) {
             trimmedURL = embedded
         }
         

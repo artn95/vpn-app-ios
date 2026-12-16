@@ -1,9 +1,9 @@
 //
 //  AboutView.swift
-//  AirX3
+//  CrackX3
 //
 //  Only the app's name and version. A one-line license note stays at the
-//  bottom: AirX3 is based on Anywhere (GPL-3.0), which requires it.
+//  bottom: CrackX3 is based on Anywhere (GPL-3.0), which requires it.
 //
 
 import SwiftUI
@@ -29,7 +29,7 @@ struct AboutView: View {
                     .frame(width: 96, height: 96)
                     .clipShape(.rect(cornerRadius: 24))
                     .overlay(RoundedRectangle(cornerRadius: 24).stroke(SiteTheme.border))
-                Text("AirX3")
+                Text("CrackX3")
                     .font(.title.weight(.bold))
                     .foregroundStyle(.white)
                 Text("Version \(version)")

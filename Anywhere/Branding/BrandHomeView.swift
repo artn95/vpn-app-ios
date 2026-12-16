@@ -1,7 +1,7 @@
 //
 //  BrandHomeView.swift
 //
-//  Main screen of AirX3: service logo and name, a large connect button,
+//  Main screen of CrackX3: service logo and name, a large connect button,
 //  the selected server and the subscription with renew buttons.
 //
 
@@ -322,10 +322,13 @@ private struct SubscriptionPanel: View {
     @Environment(ProxySelection.self) private var proxySelection
     @Environment(LatencyCenter.self) private var latencyCenter
     @Environment(ConfigurationStore.self) private var configurationStore
+    @Environment(TunnelController.self) private var tunnelController
 
     @State private var isRefreshing = false
     @State private var refreshError: String?
     @State private var showingDeleteConfirmation = false
+    @State private var showingPingVPNAlert = false
+    @State private var isPinging = false
     @State private var isAutoTesting = false
     @AppStorage(AutoSelect.storageKey) private var autoSelectId = ""
 
@@ -396,9 +399,10 @@ private struct SubscriptionPanel: View {
             VStack(spacing: 2) {
                 HStack {
                     SiteSectionTitle(text: String(localized: "Servers"))
-                    PillButton(title: String(localized: "Ping"), symbol: "gauge.with.needle", tint: tint) {
-                        operations.latency.testAll(servers)
+                    PillButton(title: String(localized: "Ping"), symbol: "gauge.with.needle", tint: tint, isSpinning: isPinging) {
+                        pingTapped()
                     }
+                    .disabled(isPinging)
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
@@ -431,6 +435,14 @@ private struct SubscriptionPanel: View {
             .padding(.bottom, 12)
         }
         .siteCard()
+        .alert("Turn off the VPN for an accurate ping?", isPresented: $showingPingVPNAlert) {
+            Button("Turn Off and Test") {
+                Task { await pingWithVPNOff() }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("While the VPN is on, the ping of servers cannot be measured exactly. The app will turn the VPN off, test all servers and turn it back on.")
+        }
         .confirmationDialog(
             "Delete this subscription?",
             isPresented: $showingDeleteConfirmation,
@@ -486,7 +498,7 @@ private struct SubscriptionPanel: View {
                     Label("Update Subscription", systemImage: "arrow.clockwise")
                 }
                 Button {
-                    operations.latency.testAll(servers)
+                    pingTapped()
                 } label: {
                     Label("Test Ping", systemImage: "gauge.with.needle")
                 }
@@ -544,6 +556,34 @@ private struct SubscriptionPanel: View {
             }
             isAutoTesting = false
         }
+    }
+
+    private func pingTapped() {
+        switch tunnelController.rawStatus {
+        case .connected, .connecting, .reasserting:
+            showingPingVPNAlert = true
+        default:
+            operations.latency.testAll(servers)
+        }
+    }
+
+    /// Turns the VPN off, pings every server, then turns the VPN back on.
+    private func pingWithVPNOff() async {
+        isPinging = true
+        defer { isPinging = false }
+        operations.tunnel.disconnect()
+        for _ in 0..<50 where tunnelController.rawStatus != .disconnected {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        try? await Task.sleep(for: .milliseconds(300))
+        operations.latency.testAll(servers)
+        try? await Task.sleep(for: .milliseconds(300))
+        for _ in 0..<100 {
+            let testing = servers.contains { latencyCenter.latencyResults[$0.id] == .testing }
+            if !testing { break }
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        operations.tunnel.connect()
     }
 
     private func refresh() { refresh(silently: false) }

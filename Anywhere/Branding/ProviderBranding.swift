@@ -121,12 +121,12 @@ extension View {
 }
 
 /// Name and logo shown inside the app: the service of the active
-/// subscription, or AirX3 when there is none.
+/// subscription, or CrackX3 when there is none.
 struct BrandIdentity: Equatable {
     let name: String
     let logoImageName: String
 
-    static let app = BrandIdentity(name: "AirX3", logoImageName: "Logo-AirX3")
+    static let app = BrandIdentity(name: "CrackX3", logoImageName: "Logo-AirX3")
 
     init(name: String, logoImageName: String) {
         self.name = name
