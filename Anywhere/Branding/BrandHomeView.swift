@@ -752,13 +752,13 @@ struct RobotIcon: View {
                         ZStack {
                             Circle()
                                 .frame(width: w * 0.17, height: w * 0.17)
-                                .position(x: w * 0.36, y: h * 0.55)
+                                .position(x: w * 0.26, y: h * 0.28)
                             Circle()
                                 .frame(width: w * 0.17, height: w * 0.17)
-                                .position(x: w * 0.64, y: h * 0.55)
+                                .position(x: w * 0.54, y: h * 0.28)
                             Capsule()
                                 .frame(width: w * 0.3, height: h * 0.07)
-                                .position(x: w / 2, y: h * 0.75)
+                                .position(x: w * 0.4, y: h * 0.48)
                         }
                         .blendMode(.destinationOut)
                     }
