@@ -371,7 +371,6 @@ private struct SubscriptionPanel: View {
     @State private var refreshError: String?
     @State private var showingDeleteConfirmation = false
     @State private var showingPingVPNAlert = false
-    @State private var showingInstructions = false
     @State private var isPinging = false
     @State private var isAutoTesting = false
     @AppStorage(AutoSelect.storageKey) private var autoSelectId = ""
@@ -479,17 +478,6 @@ private struct SubscriptionPanel: View {
             .padding(.bottom, 12)
         }
         .siteCard()
-        .sheet(isPresented: $showingInstructions) {
-            NavigationStack {
-                InstructionView(provider: provider ?? .crackVPN)
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button("Done") { showingInstructions = false }
-                        }
-                    }
-            }
-            .preferredColorScheme(.dark)
-        }
         .alert("Turn off the VPN for an accurate ping?", isPresented: $showingPingVPNAlert) {
             Button("Turn Off and Test") {
                 Task { await pingWithVPNOff() }
@@ -556,17 +544,6 @@ private struct SubscriptionPanel: View {
                     pingTapped()
                 } label: {
                     Label("Test Ping", systemImage: "gauge.with.needle")
-                }
-                Divider()
-                Button {
-                    showingInstructions = true
-                } label: {
-                    Label("Instructions", systemImage: "list.number")
-                }
-                if let provider {
-                    Link(destination: provider.telegramBotURL) {
-                        Label("Invite a Friend", systemImage: "person.2.fill")
-                    }
                 }
                 Divider()
                 Button(role: .destructive) {
