@@ -160,7 +160,7 @@ private struct HelpRow: View {
 
 // MARK: - Instructions
 
-private struct InstructionView: View {
+struct InstructionView: View {
     let provider: ServiceProvider
 
     private struct Step: Identifiable {
