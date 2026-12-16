@@ -19,6 +19,12 @@ extension ServiceProvider {
         }
     }
 
+    /// Where "Renew" leads: the payment page of the personal account.
+    var renewURL: URL { websiteURL }
+
+    /// VPN support in Telegram (used when the panel sends no support-url).
+    var supportURL: URL { telegramBotURL }
+
     /// Small brand logo bundled in the asset catalog.
     var logoImageName: String {
         switch self {

@@ -11,6 +11,15 @@ import AnywhereData
 
 struct ToolboxView: View {
     @Environment(AppSettings.self) private var settings
+    @Environment(SubscriptionStore.self) private var subscriptionStore
+
+    /// Services to show links for: those with a subscription, else all.
+    private var providers: [ServiceProvider] {
+        let used = ServiceProvider.allCases.filter { provider in
+            subscriptionStore.subscriptions.contains { $0.provider == provider }
+        }
+        return used.isEmpty ? ServiceProvider.allCases : used
+    }
 
     private static let horizontalPadding: CGFloat = 20
     private static let sectionSpacing: CGFloat = 26
@@ -21,7 +30,10 @@ struct ToolboxView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
-                    ForEach(ToolSection.allCases) { section in
+                    ForEach(providers, id: \.self) { provider in
+                        ServiceLinksCard(provider: provider)
+                    }
+                    ForEach(ToolSection.allCases.filter { !$0.tools.isEmpty }) { section in
                         VStack(spacing: 0) {
                             SiteSectionTitle(text: section.title)
                                 .padding(.horizontal, 20)
@@ -87,6 +99,69 @@ struct ToolboxView: View {
         case .about:
             AboutView()
         }
+    }
+}
+
+// MARK: - Service links
+
+private struct ServiceLinksCard: View {
+    let provider: ServiceProvider
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                Image(provider.logoImageName)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 28, height: 28)
+                    .clipShape(.rect(cornerRadius: 8))
+                SiteSectionTitle(text: provider.displayName)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
+            .padding(.bottom, 12)
+            Rectangle().fill(SiteTheme.border).frame(height: 1)
+            LinkRow(title: String(localized: "Renew"), subtitle: String(localized: "Payment on the website"), symbol: "creditcard.fill", tint: provider.tintColor, url: provider.renewURL)
+            Rectangle().fill(SiteTheme.border).frame(height: 1).padding(.leading, 76)
+            LinkRow(title: String(localized: "Personal Account"), subtitle: provider.websiteURL.host ?? "", symbol: "person.crop.circle.fill", tint: .blue, url: provider.websiteURL)
+            Rectangle().fill(SiteTheme.border).frame(height: 1).padding(.leading, 76)
+            LinkRow(title: String(localized: "Support"), subtitle: String(localized: "VPN support in Telegram"), symbol: "paperplane.fill", tint: .cyan, url: provider.supportURL)
+        }
+        .siteCard()
+    }
+}
+
+private struct LinkRow: View {
+    let title: String
+    let subtitle: String
+    let symbol: String
+    let tint: Color
+    let url: URL
+
+    var body: some View {
+        Link(destination: url) {
+            HStack(spacing: 16) {
+                SiteIconTile(symbol: symbol, tint: tint, size: 44)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                    Text(subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(SiteTheme.textSecondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "arrow.up.right")
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(.white.opacity(0.5))
+                    .frame(width: 30, height: 30)
+                    .background(SiteTheme.cardRaised, in: .circle)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            .contentShape(.rect)
+        }
+        .buttonStyle(ToolRowButtonStyle())
     }
 }
 

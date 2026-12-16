@@ -312,6 +312,8 @@ private struct SubscriptionPanel: View {
 
     @State private var isRefreshing = false
     @State private var refreshError: String?
+    @State private var showingDeleteConfirmation = false
+    @State private var didAutoRefresh = false
 
     private var provider: ServiceProvider? { subscription.provider }
     private var servers: [ProxyConfiguration] { configurationStore.configurations(for: subscription) }
@@ -331,20 +333,23 @@ private struct SubscriptionPanel: View {
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 12) {
                 titleRow
+                if let announce = subscription.announce {
+                    AnnounceView(text: announce, tint: tint)
+                }
                 if subscription.expire != nil || used != nil {
                     statsRow
                 }
                 if let provider {
                     HStack(spacing: 8) {
-                        Link(destination: provider.telegramBotURL) {
-                            Label("Renew", systemImage: "paperplane.fill")
+                        Link(destination: provider.renewURL) {
+                            Label("Renew", systemImage: "creditcard.fill")
                         }
                         .buttonStyle(SitePrimaryButtonStyle(tint: tint))
                         Link(destination: provider.websiteURL) {
                             Label("Account", systemImage: "person.crop.circle")
                         }
                         .buttonStyle(SiteOutlineButtonStyle())
-                        Link(destination: provider.telegramBotURL) {
+                        Link(destination: subscription.supportURL.flatMap(URL.init(string:)) ?? provider.supportURL) {
                             Label("Support", systemImage: "bubble.left.and.bubble.right")
                         }
                         .buttonStyle(SiteOutlineButtonStyle())
@@ -359,14 +364,9 @@ private struct SubscriptionPanel: View {
             VStack(spacing: 2) {
                 HStack {
                     SiteSectionTitle(text: String(localized: "Servers"))
-                    Button {
+                    PillButton(title: String(localized: "Ping"), symbol: "gauge.with.needle", tint: tint) {
                         operations.latency.testAll(servers)
-                    } label: {
-                        Image(systemName: "gauge.with.needle")
-                            .font(.title3)
-                            .foregroundStyle(tint)
                     }
-                    .accessibilityLabel(Text("Test Latency"))
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
@@ -387,6 +387,26 @@ private struct SubscriptionPanel: View {
             .padding(.bottom, 12)
         }
         .siteCard()
+        .task {
+            // Refresh once per launch: fresh expiry, traffic and provider message.
+            guard !didAutoRefresh else { return }
+            didAutoRefresh = true
+            if subscription.lastUpdate.map({ Date.now.timeIntervalSince($0) > 600 }) ?? true {
+                refresh(silently: true)
+            }
+        }
+        .confirmationDialog(
+            "Delete this subscription?",
+            isPresented: $showingDeleteConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Delete Subscription", role: .destructive) {
+                operations.subscriptions.delete(subscription)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Its servers will be removed from the app. You can add it again with the link.")
+        }
         .alert("Update Failed", isPresented: Binding(
             get: { refreshError != nil },
             set: { if !$0 { refreshError = nil } }
@@ -415,17 +435,39 @@ private struct SubscriptionPanel: View {
                     .foregroundStyle(SiteTheme.textSecondary)
             }
             Spacer(minLength: 0)
-            Button(action: refresh) {
-                Image(systemName: "arrow.clockwise")
-                    .font(.headline)
+            PillButton(
+                title: String(localized: "Update"),
+                symbol: "arrow.clockwise",
+                tint: .white,
+                isSpinning: isRefreshing,
+                action: refresh
+            )
+            .disabled(isRefreshing)
+            Menu {
+                Button {
+                    refresh()
+                } label: {
+                    Label("Update Subscription", systemImage: "arrow.clockwise")
+                }
+                Button {
+                    operations.latency.testAll(servers)
+                } label: {
+                    Label("Test Ping", systemImage: "gauge.with.needle")
+                }
+                Divider()
+                Button(role: .destructive) {
+                    showingDeleteConfirmation = true
+                } label: {
+                    Label("Delete Subscription", systemImage: "trash")
+                }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.subheadline.weight(.bold))
                     .foregroundStyle(.white)
-                    .rotationEffect(.degrees(isRefreshing ? 360 : 0))
-                    .animation(isRefreshing ? .linear(duration: 0.8).repeatForever(autoreverses: false) : .default, value: isRefreshing)
-                    .frame(width: 36, height: 36)
+                    .frame(width: 34, height: 34)
                     .background(SiteTheme.cardRaised, in: .circle)
             }
-            .disabled(isRefreshing)
-            .accessibilityLabel(Text("Update"))
+            .accessibilityLabel(Text("More"))
         }
     }
 
@@ -454,14 +496,16 @@ private struct SubscriptionPanel: View {
         }
     }
 
-    private func refresh() {
+    private func refresh() { refresh(silently: false) }
+
+    private func refresh(silently: Bool) {
         guard !isRefreshing else { return }
         isRefreshing = true
         Task {
             do {
                 try await operations.subscriptions.refresh(subscription)
             } catch {
-                refreshError = error.localizedDescription
+                if !silently { refreshError = error.localizedDescription }
             }
             isRefreshing = false
         }
@@ -573,5 +617,57 @@ private struct CompactLabelStyle: LabelStyle {
             configuration.icon.font(.footnote)
             configuration.title
         }
+    }
+}
+
+
+/// Small capsule button with an icon and a caption ("Обновить", "Пинг").
+private struct PillButton: View {
+    let title: String
+    let symbol: String
+    let tint: Color
+    var isSpinning = false
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                Image(systemName: symbol)
+                    .font(.caption.weight(.bold))
+                    .rotationEffect(.degrees(isSpinning ? 360 : 0))
+                    .animation(isSpinning ? .linear(duration: 0.8).repeatForever(autoreverses: false) : .default, value: isSpinning)
+                Text(title)
+                    .font(.caption.weight(.semibold))
+            }
+            .foregroundStyle(tint)
+            .padding(.horizontal, 10)
+            .frame(height: 30)
+            .background(tint.opacity(0.12), in: .capsule)
+            .overlay(Capsule().stroke(tint.opacity(0.3)))
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// The provider's message to the client, as "Сообщение провайдера" in 4net.
+private struct AnnounceView: View {
+    let text: String
+    let tint: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label("Provider message", systemImage: "megaphone.fill")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(tint)
+            Text(text)
+                .font(.footnote)
+                .foregroundStyle(.white.opacity(0.9))
+                .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(tint.opacity(0.08), in: .rect(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(tint.opacity(0.25)))
     }
 }

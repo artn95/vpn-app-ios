@@ -19,6 +19,9 @@ package nonisolated struct SubscriptionFetcher {
         package let expire: Date?
         package let iconLight: Data?
         package let iconDark: Data?
+        package var announce: String? = nil
+        package var supportURL: String? = nil
+        package var webPageURL: String? = nil
 
         package init(configurations: [ProxyConfiguration], stableKeys: [UUID: String] = [:], name: String? = nil, upload: Int64? = nil, download: Int64? = nil, total: Int64? = nil, expire: Date? = nil, iconLight: Data? = nil, iconDark: Data? = nil) {
             self.configurations = configurations
@@ -34,6 +37,35 @@ package nonisolated struct SubscriptionFetcher {
     }
 
     package static func fetch(url urlString: String) async throws -> Result {
+        let (result, response) = try await fetchRaw(url: urlString)
+        var enriched = result
+        enriched.announce = parseText(from: response, field: "announce")
+        enriched.supportURL = parseLink(from: response, field: "support-url")
+        enriched.webPageURL = parseLink(from: response, field: "profile-web-page-url")
+        return enriched
+    }
+
+    private static func parseText(from response: HTTPURLResponse?, field: String) -> String? {
+        guard var value = response?.value(forHTTPHeaderField: field)?.trimmingCharacters(in: .whitespaces),
+              !value.isEmpty else { return nil }
+        if value.hasPrefix("base64:") {
+            let encoded = String(value.dropFirst("base64:".count))
+            if let data = Data(base64Encoded: encoded), let text = String(data: data, encoding: .utf8) {
+                value = text
+            }
+        }
+        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
+    }
+
+    private static func parseLink(from response: HTTPURLResponse?, field: String) -> String? {
+        guard let text = parseText(from: response, field: field),
+              let url = URL(string: text), let scheme = url.scheme?.lowercased(),
+              scheme == "https" || scheme == "http" || scheme == "tg" else { return nil }
+        return text
+    }
+
+    private static func fetchRaw(url urlString: String) async throws -> (Result, HTTPURLResponse?) {
         guard let url = URL(string: urlString) else {
             throw AnywhereError.subscription(.invalidURL)
         }
@@ -84,7 +116,7 @@ package nonisolated struct SubscriptionFetcher {
             guard !document.configurations.isEmpty else {
                 throw AnywhereError.subscription(.noConfigurations)
             }
-            return Result(
+            return (Result(
                 configurations: document.configurations,
                 stableKeys: document.stableKeys,
                 name: document.name ?? profileTitle,
@@ -94,7 +126,7 @@ package nonisolated struct SubscriptionFetcher {
                 expire: document.expire ?? userInfo.expire,
                 iconLight: document.iconLight ?? iconLight,
                 iconDark: document.iconDark ?? iconDark
-            )
+            ), httpResponse)
         }
 
         let bodyString: String
@@ -113,7 +145,7 @@ package nonisolated struct SubscriptionFetcher {
             guard !result.configurations.isEmpty else {
                 throw AnywhereError.subscription(.noConfigurations)
             }
-            return Result(
+            return (Result(
                 configurations: result.configurations,
                 stableKeys: [:],
                 name: profileTitle,
@@ -123,7 +155,7 @@ package nonisolated struct SubscriptionFetcher {
                 expire: userInfo.expire,
                 iconLight: iconLight,
                 iconDark: iconDark
-            )
+            ), httpResponse)
         }
 
         let configurations = bodyString
@@ -136,7 +168,7 @@ package nonisolated struct SubscriptionFetcher {
             throw AnywhereError.subscription(.noConfigurations)
         }
 
-        return Result(
+        return (Result(
             configurations: configurations,
             stableKeys: [:],
             name: profileTitle,
@@ -146,7 +178,7 @@ package nonisolated struct SubscriptionFetcher {
             expire: userInfo.expire,
             iconLight: iconLight,
             iconDark: iconDark
-        )
+        ), httpResponse)
     }
 
     // MARK: - Configured DNS

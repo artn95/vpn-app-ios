@@ -309,7 +309,7 @@ struct AddProxyView: View {
             defer { isLoading = false }
             do {
                 let result = try await SubscriptionFetcher.fetch(url: url)
-                let subscription = Subscription(
+                var subscription = Subscription(
                     name: result.name ?? URL(string: url)?.host ?? String(localized: "Subscription"),
                     url: url,
                     lastUpdate: Date(),
@@ -320,6 +320,9 @@ struct AddProxyView: View {
                     iconLight: result.iconLight,
                     iconDark: result.iconDark
                 )
+                subscription.announce = result.announce
+                subscription.supportURL = result.supportURL
+                subscription.webPageURL = result.webPageURL
                 if let first = operations.subscriptions.add(subscription, result: result).first {
                     operations.selection.selectIfNone(first)
                 }

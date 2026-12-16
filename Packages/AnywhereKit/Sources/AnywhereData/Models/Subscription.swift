@@ -22,6 +22,12 @@ package nonisolated struct Subscription: Identifiable, Codable, SoftDeletable {
     package var isNameCustomized: Bool
     package var updatedAt: Date
     package var deletedAt: Date? = nil
+    /// Text the provider shows to the client (Remnawave "announce" header).
+    package var announce: String? = nil
+    /// Support link from the "support-url" header.
+    package var supportURL: String? = nil
+    /// Client page link from the "profile-web-page-url" header.
+    package var webPageURL: String? = nil
 
     package init(id: UUID = UUID(), name: String, url: String, lastUpdate: Date? = nil, upload: Int64? = nil, download: Int64? = nil, total: Int64? = nil, expire: Date? = nil, iconLight: Data? = nil, iconDark: Data? = nil, isNameCustomized: Bool = false, updatedAt: Date = .now) {
         self.id = id
@@ -52,6 +58,9 @@ package nonisolated struct Subscription: Identifiable, Codable, SoftDeletable {
         iconDark = try container.decodeIfPresent(Data.self, forKey: .iconDark)
         isNameCustomized = (try? container.decode(Bool.self, forKey: .isNameCustomized)) ?? false
         deletedAt = try container.decodeIfPresent(Date.self, forKey: .deletedAt)
+        announce = try container.decodeIfPresent(String.self, forKey: .announce)
+        supportURL = try container.decodeIfPresent(String.self, forKey: .supportURL)
+        webPageURL = try container.decodeIfPresent(String.self, forKey: .webPageURL)
         updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt) ?? deletedAt ?? .distantPast
     }
 }

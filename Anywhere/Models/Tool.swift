@@ -111,10 +111,11 @@ enum ToolSection: CaseIterable, Identifiable {
 
     var tools: [Tool] {
         switch self {
-        case .app: [.data, .personalization]
-        case .vpn: [.tunnel, .mitm, .modules]
-        case .security: [.certificates, .scenes]
-        case .more: [.diagnosis, .about]
+        // Kept to a minimum so that clients do not get lost.
+        case .app: []
+        case .vpn: []
+        case .security: []
+        case .more: [.about]
         }
     }
 }

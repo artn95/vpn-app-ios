@@ -152,6 +152,9 @@ extension SubscriptionStore {
             record.expire = result.expire ?? record.expire
             record.iconLight = result.iconLight
             record.iconDark = result.iconDark
+            record.announce = result.announce
+            record.supportURL = result.supportURL
+            record.webPageURL = result.webPageURL
             if let name = result.name, !record.isNameCustomized {
                 record.name = name
             }
