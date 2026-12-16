@@ -24,6 +24,10 @@ struct BrandHomeView: View {
     @State private var showingAddSheet = false
     @State private var showingManualAddSheet = false
     @State private var wasStarting = false
+    /// Set right on tap, before iOS reports "connecting", so the button
+    /// shows progress at once and ignores repeated taps.
+    @State private var isStarting = false
+    @State private var startingTask: Task<Void, Never>?
     @AppStorage(AutoSelect.storageKey) private var autoSelectId = ""
 
     // MARK: - State
@@ -104,7 +108,9 @@ struct BrandHomeView: View {
                 wasStarting = true
             case .connected:
                 wasStarting = false
+                isStarting = false
             case .disconnected, .invalid:
+                if wasStarting { isStarting = false }
                 if wasStarting {
                     wasStarting = false
                     Task { await showLastDisconnectReason() }
@@ -113,6 +119,9 @@ struct BrandHomeView: View {
                 break
             }
         }
+        .onChange(of: tunnelController.startError) { _, error in
+            if error != nil { isStarting = false }
+        }
         .alert("VPN Error", isPresented: Binding(
             get: { tunnelController.startError != nil },
             set: { if !$0 { tunnelController.startError = nil } }
@@ -120,6 +129,16 @@ struct BrandHomeView: View {
             Button("OK") { tunnelController.startError = nil }
         } message: {
             Text(tunnelController.startError ?? "")
+        }
+    }
+
+    private func beginStarting() {
+        isStarting = true
+        startingTask?.cancel()
+        startingTask = Task {
+            // Safety net: never stay in "starting" for more than 20 s.
+            try? await Task.sleep(for: .seconds(20))
+            if !Task.isCancelled { isStarting = false }
         }
     }
 
@@ -218,9 +237,14 @@ struct BrandHomeView: View {
         VStack(spacing: 10) {
             ConnectButton(
                 isConnected: isConnected,
-                isTransitioning: isTransitioning,
+                isTransitioning: isTransitioning || isStarting,
                 tint: tint
             ) {
+                // A second tap while it is still starting must not turn it off.
+                guard !isStarting, !isTransitioning else { return }
+                if hasServers, tunnelController.isManagerReady, !isConnected {
+                    beginStarting()
+                }
                 if hasServers {
                     if tunnelController.isManagerReady {
                         if !isConnected, !isTransitioning,
@@ -246,13 +270,19 @@ struct BrandHomeView: View {
             .disabled(isButtonDisabled)
 
             VStack(spacing: 4) {
-                Text(hasServers ? tunnelController.status.localizedText : String(localized: "Add a subscription to connect"))
+                Text(!hasServers ? String(localized: "Add a subscription to connect")
+                     : (isStarting && !isTransitioning && !isConnected) ? String(localized: "Connecting…")
+                     : tunnelController.status.localizedText)
                     .font(.headline)
                     .foregroundStyle(.white)
                 if isConnected {
                     Text(proxySelection.selectedConfiguration.map { ServerName($0.name).title } ?? String(localized: "Your traffic is protected"))
                         .font(.subheadline)
                         .foregroundStyle(tint)
+                } else if isStarting || isTransitioning {
+                    Text("Please wait")
+                        .font(.subheadline)
+                        .foregroundStyle(SiteTheme.textSecondary)
                 } else if hasServers {
                     Text("Tap to connect")
                         .font(.subheadline)
@@ -693,8 +723,7 @@ private struct ConnectButton: View {
             }
             .contentShape(.circle)
         }
-        .buttonStyle(.plain)
-        .sensoryFeedback(.impact, trigger: isConnected)
+        .buttonStyle(PressableCircleStyle())
         .accessibilityLabel(Text(isConnected ? "Disconnect" : "Connect"))
     }
 }
@@ -806,5 +835,17 @@ struct RobotIcon: View {
             .compositingGroup()
         }
         .accessibilityHidden(true)
+    }
+}
+
+
+/// Clear press feedback without vibration: the button shrinks and dims
+/// while the finger is on it.
+private struct PressableCircleStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.92 : 1)
+            .brightness(configuration.isPressed ? -0.08 : 0)
+            .animation(.spring(response: 0.25, dampingFraction: 0.6), value: configuration.isPressed)
     }
 }
