@@ -26,7 +26,7 @@ let package = Package(
         .package(url: "https://github.com/NodePassProject/AnywhereQUIC.git", .upToNextMinor(from: "2.8.0")),
         .package(url: "https://github.com/NodePassProject/BLAKE.git", .upToNextMinor(from: "1.0.0")),
         .package(url: "https://github.com/NodePassProject/YAML.git", .upToNextMinor(from: "1.0.0")),
-        .package(url: "https://github.com/hiDandelion/AnywhereRules.git", .upToNextMinor(from: "1.0.0")),
+        .package(path: "../AnywhereRules"),
     ],
     targets: [
         .target(
