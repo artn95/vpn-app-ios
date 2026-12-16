@@ -36,11 +36,11 @@ jobs:
           sleep 12
           xcrun simctl io "$UDID" screenshot shots/home-empty.png
           xcrun simctl terminate "$UDID" ru.cracknet.vpnapp || true
-          xcrun simctl launch "$UDID" ru.cracknet.vpnapp -AppleLanguages "(ru)" -AppleLocale ru_RU -AirX3Demo YES
+          xcrun simctl launch "$UDID" ru.cracknet.vpnapp -AppleLanguages "(ru)" -AppleLocale ru_RU -CrackX3Demo YES
           sleep 12
           xcrun simctl io "$UDID" screenshot shots/home.png
           xcrun simctl terminate "$UDID" ru.cracknet.vpnapp || true
-          xcrun simctl launch "$UDID" ru.cracknet.vpnapp -AppleLanguages "(ru)" -AppleLocale ru_RU -AirX3StartTab settings
+          xcrun simctl launch "$UDID" ru.cracknet.vpnapp -AppleLanguages "(ru)" -AppleLocale ru_RU -CrackX3StartTab settings
           sleep 10
           xcrun simctl io "$UDID" screenshot shots/settings.png
       - name: Publish screenshots

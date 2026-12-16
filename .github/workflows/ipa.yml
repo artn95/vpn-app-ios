@@ -36,19 +36,19 @@ jobs:
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
           echo "App: $APP"; ls "$APP/PlugIns" || true
           mkdir -p Payload && cp -R "$APP" Payload/
-          zip -qry AirX3-unsigned.ipa Payload
-          ls -la AirX3-unsigned.ipa
+          zip -qry CrackX3-unsigned.ipa Payload
+          ls -la CrackX3-unsigned.ipa
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AirX3-unsigned-ipa
-          path: AirX3-unsigned.ipa
+          name: CrackX3-unsigned-ipa
+          path: CrackX3-unsigned.ipa
 
       - name: Publish as release "latest-unsigned"
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest-unsigned --yes --cleanup-tag || true
-          gh release create latest-unsigned AirX3-unsigned.ipa --prerelease \
-            --title "AirX3 unsigned IPA (${GITHUB_SHA::7})" \
+          gh release create latest-unsigned CrackX3-unsigned.ipa --prerelease \
+            --title "CrackX3 unsigned IPA (${GITHUB_SHA::7})" \
             --notes "Unsigned build for sideloading. Sign with a profile that has Network Extension (packet tunnel) and App Groups."
