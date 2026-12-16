@@ -68,7 +68,7 @@ enum Page: Equatable, Hashable, Identifiable, CaseIterable {
     
     var symbol: String {
         switch self {
-        case .launchpad: "anywhere"
+        case .launchpad: "shield.lefthalf.filled"
         case .dashboard: "rectangle.3.group"
         case .toolbox: "latch.2.case"
         case .energy: "bolt"

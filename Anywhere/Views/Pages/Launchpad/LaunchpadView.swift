@@ -17,6 +17,9 @@ struct LaunchpadView: View {
 
     var body: some View {
         MainControlView(connectionEffectsEnabled: connectionEffectsEnabled)
+            .safeAreaInset(edge: .top) {
+                BrandHeader()
+            }
             .background(
                 BackgroundGradient()
                     .ignoresSafeArea()

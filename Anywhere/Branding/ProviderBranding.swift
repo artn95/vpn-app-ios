@@ -83,3 +83,55 @@ extension View {
         modifier(ProviderBrandingModifier())
     }
 }
+
+/// Name and logo shown inside the app: the service of the active
+/// subscription, or AirX3 when there is none.
+struct BrandIdentity: Equatable {
+    let name: String
+    let logoImageName: String
+
+    static let app = BrandIdentity(name: "AirX3", logoImageName: "Logo-AirX3")
+
+    init(name: String, logoImageName: String) {
+        self.name = name
+        self.logoImageName = logoImageName
+    }
+
+    init(provider: ServiceProvider?) {
+        if let provider {
+            self.init(name: provider.displayName, logoImageName: provider.logoImageName)
+        } else {
+            self = .app
+        }
+    }
+}
+
+/// Logo and name at the top of the main screen.
+struct BrandHeader: View {
+    @Environment(SubscriptionStore.self) private var subscriptionStore
+    @Environment(ProxySelection.self) private var selection
+
+    private var brand: BrandIdentity {
+        BrandIdentity(provider: ProviderBranding.activeProvider(
+            subscriptions: subscriptionStore.subscriptions,
+            selected: selection.selectedConfiguration
+        ))
+    }
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(brand.logoImageName)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 34, height: 34)
+                .clipShape(.rect(cornerRadius: 9))
+            Text(brand.name)
+                .font(.title2.weight(.bold))
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .animation(.snappy, value: brand)
+        .accessibilityElement(children: .combine)
+    }
+}

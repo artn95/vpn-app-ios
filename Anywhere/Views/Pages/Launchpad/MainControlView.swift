@@ -314,7 +314,7 @@ private struct ConfigurationCapsule: View {
             ProminentGlassCapsule {
                 HStack {
                     HStack {
-                        Image("anywhere.fill")
+                        Image(systemName: "shield.lefthalf.filled")
                             .font(.body.weight(.medium))
                         Text(configuration.name)
                             .font(.body.weight(.medium))

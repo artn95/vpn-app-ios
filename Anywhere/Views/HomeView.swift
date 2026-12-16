@@ -23,7 +23,7 @@ struct HomeView: View {
             NavigationSplitView(preferredCompactColumn: $preferredColumn) {
                 List(selection: $selectedPage) {
                     Section {
-                        Label(Page.launchpad.name, image: Page.launchpad.symbol)
+                        Label(Page.launchpad.name, systemImage: Page.launchpad.symbol)
                             .tag(Page.launchpad)
                         Label(Page.dashboard.name, systemImage: Page.dashboard.symbol)
                             .tag(Page.dashboard)
@@ -103,7 +103,7 @@ struct HomeView: View {
             }
         } else {
             TabView(selection: $selectedPage) {
-                Tab(Page.launchpad.name, image: Page.launchpad.symbol, value: Page.launchpad) {
+                Tab(Page.launchpad.name, systemImage: Page.launchpad.symbol, value: Page.launchpad) {
                     LaunchpadView()
                 }
                 Tab(Page.dashboard.name, systemImage: Page.dashboard.symbol, value: Page.dashboard) {
