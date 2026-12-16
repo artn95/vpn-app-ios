@@ -17,15 +17,9 @@ struct HomeView: View {
         UserDefaults.standard.string(forKey: "AirX3StartTab") == "settings" ? .settings : .home
 
     // Two tabs only: the main screen and the settings (toolbox).
+    // Only the main screen: no tab bar (the settings were empty).
     var body: some View {
-        TabView(selection: $selectedTab) {
-            SwiftUI.Tab("Home", systemImage: "house.fill", value: Tab.home) {
-                BrandHomeView()
-            }
-            SwiftUI.Tab("Settings", systemImage: "gearshape.fill", value: Tab.settings) {
-                ToolboxView()
-            }
-        }
+        BrandHomeView()
     }
 }
 

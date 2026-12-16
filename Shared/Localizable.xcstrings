@@ -29847,6 +29847,22 @@
           }
         }
       }
+    },
+    "CrackX3 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CrackX3 %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CrackX3 %@"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

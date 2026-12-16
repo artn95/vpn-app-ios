@@ -18,6 +18,7 @@ enum SiteTheme {
     static let greenSoft = Color(red: 0.133, green: 0.773, blue: 0.369).opacity(0.14)
     static let blue = Color(red: 0.231, green: 0.510, blue: 0.965)             // #3B82F6
     static let blueSoft = Color(red: 0.231, green: 0.510, blue: 0.965).opacity(0.14)
+    static let telegram = Color(red: 0.16, green: 0.63, blue: 0.91)           // #29A0E8
     static let textSecondary = Color.white.opacity(0.55)
     static let cornerRadius: CGFloat = 24
 }

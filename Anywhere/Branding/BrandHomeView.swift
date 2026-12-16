@@ -78,8 +78,14 @@ struct BrandHomeView: View {
                     }
                 }
                 .padding(.horizontal, 16)
-                .padding(.bottom, 32)
+                .padding(.bottom, 12)
                 .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
+
+                Text("CrackX3 \(Self.appVersion)")
+                    .font(.caption2)
+                    .foregroundStyle(.white.opacity(0.3))
+                    .padding(.bottom, 20)
                 .frame(maxWidth: .infinity)
             }
             .scrollIndicators(.hidden)
@@ -186,6 +192,13 @@ struct BrandHomeView: View {
             tunnelController.startError = text
                 + "\n\nApp Group: \(AWCore.Identifier.appGroupSuite)\nExtension: \(AWCore.Identifier.providerBundle)"
         }
+    }
+
+    static var appVersion: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = info?["CFBundleVersion"] as? String ?? "1"
+        return "\(short) (\(build))"
     }
 
     // MARK: - Background
@@ -413,7 +426,7 @@ private struct SubscriptionPanel: View {
                                     .frame(width: 17, height: 17)
                             }
                         }
-                        .buttonStyle(SiteOutlineButtonStyle())
+                        .buttonStyle(SitePrimaryButtonStyle(tint: SiteTheme.telegram))
                         Link(destination: subscription.supportURL.flatMap(URL.init(string:)) ?? provider.supportURL) {
                             Label("Support", systemImage: "bubble.left.and.bubble.right")
                         }
@@ -591,7 +604,8 @@ private struct SubscriptionPanel: View {
     private func pingTapped() {
         switch tunnelController.rawStatus {
         case .connected, .connecting, .reasserting:
-            showingPingVPNAlert = true
+            // Exact ping needs the VPN off: do it automatically and turn it back on.
+            Task { await pingWithVPNOff() }
         default:
             operations.latency.testAll(servers)
         }
