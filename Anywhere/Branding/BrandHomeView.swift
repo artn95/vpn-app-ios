@@ -373,7 +373,12 @@ private struct SubscriptionPanel: View {
                         }
                         .buttonStyle(SitePrimaryButtonStyle(tint: tint))
                         Link(destination: provider.telegramBotURL) {
-                            Label("Bot", systemImage: "paperplane.fill")
+                            Label {
+                                Text("Bot")
+                            } icon: {
+                                RobotIcon()
+                                    .frame(width: 17, height: 17)
+                            }
                         }
                         .buttonStyle(SiteOutlineButtonStyle())
                         Link(destination: subscription.supportURL.flatMap(URL.init(string:)) ?? provider.supportURL) {
@@ -714,5 +719,52 @@ private struct AnnounceView: View {
         .padding(12)
         .background(tint.opacity(0.08), in: .rect(cornerRadius: 12))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(tint.opacity(0.25)))
+    }
+}
+
+
+/// A small robot head for the "Bot" button, drawn in the button's color.
+struct RobotIcon: View {
+    var body: some View {
+        GeometryReader { geo in
+            let w = geo.size.width
+            let h = geo.size.height
+            ZStack {
+                // Antenna
+                Capsule()
+                    .frame(width: w * 0.09, height: h * 0.2)
+                    .position(x: w / 2, y: h * 0.14)
+                Circle()
+                    .frame(width: w * 0.2, height: w * 0.2)
+                    .position(x: w / 2, y: h * 0.07)
+                // Ears
+                RoundedRectangle(cornerRadius: w * 0.04)
+                    .frame(width: w * 0.1, height: h * 0.26)
+                    .position(x: w * 0.05, y: h * 0.6)
+                RoundedRectangle(cornerRadius: w * 0.04)
+                    .frame(width: w * 0.1, height: h * 0.26)
+                    .position(x: w * 0.95, y: h * 0.6)
+                // Head with eyes and mouth cut out
+                RoundedRectangle(cornerRadius: w * 0.22)
+                    .frame(width: w * 0.8, height: h * 0.66)
+                    .position(x: w / 2, y: h * 0.6)
+                    .overlay {
+                        ZStack {
+                            Circle()
+                                .frame(width: w * 0.17, height: w * 0.17)
+                                .position(x: w * 0.36, y: h * 0.55)
+                            Circle()
+                                .frame(width: w * 0.17, height: w * 0.17)
+                                .position(x: w * 0.64, y: h * 0.55)
+                            Capsule()
+                                .frame(width: w * 0.3, height: h * 0.07)
+                                .position(x: w / 2, y: h * 0.75)
+                        }
+                        .blendMode(.destinationOut)
+                    }
+            }
+            .compositingGroup()
+        }
+        .accessibilityHidden(true)
     }
 }
