@@ -76,7 +76,10 @@ package nonisolated struct SubscriptionFetcher {
 
         var request = URLRequest(url: url)
         request.cachePolicy = .reloadIgnoringLocalCacheData
-        request.setValue("Anywhere/3.0 clash-verge/v2.6.0", forHTTPHeaderField: "User-Agent")
+        // Ask Remnawave for plain share links (v2rayN format), not Clash YAML:
+        // the link parser understands more transports (gRPC, XHTTP) than the
+        // Clash parser, which silently dropped a server ("Автовыбор").
+        request.setValue("v2rayN/7.0 Anywhere/3.0", forHTTPHeaderField: "User-Agent")
         request.setValue(AJSONParser.formatHeaderValue, forHTTPHeaderField: "X-Anywhere-Format")
         // Our panels are Remnawave with a device limit, so the HWID is always sent.
         request.setValue(AWCore.getRemnawaveHWID(), forHTTPHeaderField: "x-hwid")
