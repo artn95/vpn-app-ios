@@ -313,7 +313,6 @@ private struct SubscriptionPanel: View {
     @State private var isRefreshing = false
     @State private var refreshError: String?
     @State private var showingDeleteConfirmation = false
-    @State private var didAutoRefresh = false
 
     private var provider: ServiceProvider? { subscription.provider }
     private var servers: [ProxyConfiguration] { configurationStore.configurations(for: subscription) }
@@ -322,6 +321,17 @@ private struct SubscriptionPanel: View {
         guard let expire = subscription.expire else { return nil }
         let calendar = Calendar.current
         return calendar.dateComponents([.day], from: calendar.startOfDay(for: .now), to: calendar.startOfDay(for: expire)).day
+    }
+
+    /// "22 дн. 5 ч." (or "5 ч. 12 мин." on the last day).
+    private var timeLeftText: String {
+        guard let expire = subscription.expire else { return "" }
+        let seconds = max(0, Int(expire.timeIntervalSinceNow))
+        let days = seconds / 86_400
+        let hours = (seconds % 86_400) / 3_600
+        let minutes = (seconds % 3_600) / 60
+        if days > 0 { return String(localized: "\(days) d. \(hours) h.") }
+        return String(localized: "\(hours) h. \(minutes) min.")
     }
 
     private var used: Int64? {
@@ -387,14 +397,6 @@ private struct SubscriptionPanel: View {
             .padding(.bottom, 12)
         }
         .siteCard()
-        .task {
-            // Refresh once per launch: fresh expiry, traffic and provider message.
-            guard !didAutoRefresh else { return }
-            didAutoRefresh = true
-            if subscription.lastUpdate.map({ Date.now.timeIntervalSince($0) > 600 }) ?? true {
-                refresh(silently: true)
-            }
-        }
         .confirmationDialog(
             "Delete this subscription?",
             isPresented: $showingDeleteConfirmation,
@@ -475,7 +477,7 @@ private struct SubscriptionPanel: View {
         HStack(spacing: 8) {
             if let daysLeft {
                 SiteStatChip(
-                    value: daysLeft < 0 ? String(localized: "Expired") : String(localized: "\(daysLeft) d."),
+                    value: daysLeft < 0 ? String(localized: "Expired") : timeLeftText,
                     caption: String(localized: "left"),
                     tint: daysLeft <= 3 ? .orange : SiteTheme.blue
                 )

@@ -40,8 +40,27 @@ struct ContentView: View {
     private var subscriptionStoreIsEmpty: Bool { demoSubscriptionStore.subscriptions.isEmpty }
     #endif
 
+    @Environment(\.scenePhase) private var scenePhase
+
     var body: some View {
         HomeView()
+            .task {
+                // While the app is open: check the subscriptions every hour.
+                while !Task.isCancelled {
+                    await SubscriptionAutoRefresh.refreshDue()
+                    try? await Task.sleep(for: .seconds(15 * 60))
+                }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                switch phase {
+                case .active:
+                    Task { await SubscriptionAutoRefresh.refreshDue() }
+                case .background:
+                    SubscriptionAutoRefresh.scheduleBackgroundRefresh()
+                default:
+                    break
+                }
+            }
             .providerBranding()
             .preferredColorScheme(.dark)
             .task {

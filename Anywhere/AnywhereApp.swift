@@ -41,6 +41,9 @@ struct AnywhereApp: App {
             }
         }
 
+        SubscriptionAutoRefresh.operations = operations
+        SubscriptionAutoRefresh.store = container.subscriptionStore
+
         _container = State(initialValue: container)
         _operations = State(initialValue: operations)
         _settings = State(initialValue: settings)
@@ -69,6 +72,9 @@ struct AnywhereApp: App {
                 .environment(operations)
                 .environment(settings)
                 .environment(voyagerStore)
+        }
+        .backgroundTask(.appRefresh(SubscriptionAutoRefresh.taskIdentifier)) {
+            await SubscriptionAutoRefresh.runBackgroundRefresh()
         }
     }
 }

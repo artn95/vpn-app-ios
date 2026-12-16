@@ -166,6 +166,11 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
+		<string>fetch</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>ru.cracknet.vpnapp.subscription-refresh</string>
 	</array>
 </dict>
 </plist>

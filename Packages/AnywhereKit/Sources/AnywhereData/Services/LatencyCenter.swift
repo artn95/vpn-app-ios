@@ -247,7 +247,14 @@ package final class LatencyCenter {
         send: (@Sendable (Data) async -> Data?)?
     ) async -> LatencyResult {
         if let send {
-            return await sendLatencyTestMessage(for: configuration, send: send)
+            let viaTunnel = await sendLatencyTestMessage(for: configuration, send: send)
+            // The extension could not measure it (or did not answer): measure
+            // from the app instead, so the list never shows only timeouts
+            // while the VPN is on.
+            if case .failed = viaTunnel {
+                return await LatencyTester.test(configuration)
+            }
+            return viaTunnel
         }
         return await LatencyTester.test(configuration)
     }

@@ -1,8 +1,9 @@
 //
 //  AboutView.swift
-//  Anywhere
+//  AirX3
 //
-//  Created by NodePassProject on 8/21/26.
+//  Only the app's name and version. A one-line license note stays at the
+//  bottom: AirX3 is based on Anywhere (GPL-3.0), which requires it.
 //
 
 import SwiftUI
@@ -10,57 +11,39 @@ import AnywhereCore
 import AnywhereData
 
 struct AboutView: View {
-    var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    ForEach(ServiceProvider.allCases, id: \.self) { provider in
-                        Link(destination: provider.telegramBotURL) {
-                            HStack(spacing: 12) {
-                                Image(provider.logoImageName)
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 30, height: 30)
-                                    .clipShape(.rect(cornerRadius: 8))
-                                Text(provider.displayName)
-                                Spacer()
-                                Image(systemName: "arrow.up.right")
-                                    .font(.footnote.bold())
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                } header: {
-                    Text("Services")
-                }
+    private var version: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = info?["CFBundleVersion"] as? String ?? "1"
+        return "\(short) (\(build))"
+    }
 
-                Section {
-                    NavigationLink {
-                        AcknowledgementsView()
-                    } label: {
-                        TextWithColorfulIcon(title: "Acknowledgements", systemName: "doc.text.fill", foregroundStyle: .white, backgroundStyle: .gray.gradient)
-                    }
-                    Text("AirX3 is based on Anywhere by NodePassProject and is distributed under the GPL-3.0 license.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                } footer: {
-                    NavigationLink {
-                        AdvancedSettingsView()
-                    } label: {
-                        HStack {
-                            Text("Advanced Settings")
-                                .font(.body)
-                            Image(systemName: "chevron.right")
-                                .font(.footnote.bold())
-                        }
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                    }
-                    .buttonStyle(.plain)
-                }
+    var body: some View {
+        ZStack {
+            SiteTheme.background.ignoresSafeArea()
+            VStack(spacing: 14) {
+                Spacer()
+                Image("Logo-AirX3")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 96, height: 96)
+                    .clipShape(.rect(cornerRadius: 24))
+                    .overlay(RoundedRectangle(cornerRadius: 24).stroke(SiteTheme.border))
+                Text("AirX3")
+                    .font(.title.weight(.bold))
+                    .foregroundStyle(.white)
+                Text("Version \(version)")
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(SiteTheme.textSecondary)
+                Spacer()
+                Text("Based on Anywhere (GPL-3.0)")
+                    .font(.caption2)
+                    .foregroundStyle(.white.opacity(0.3))
+                    .padding(.bottom, 12)
             }
-            .navigationTitle("About")
+            .frame(maxWidth: .infinity)
         }
+        .navigationTitle("About")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
