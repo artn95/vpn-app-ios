@@ -1,5 +1,4 @@
 {
-  "originHash" : "d58c3327b6334eeb95f7a3c3045f8f210595e92be6c1fd4a334fe15f049c7238",
   "pins" : [
     {
       "identity" : "anywhereip",
@@ -8,15 +7,6 @@
       "state" : {
         "revision" : "d3da9df6fc94c89efbadd220628b7a630a4493ea",
         "version" : "2.8.2"
-      }
-    },
-    {
-      "identity" : "anywherekit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/NodePassProject/AnywhereKit.git",
-      "state" : {
-        "revision" : "d3a8f93ce8b19f08d6c20d8f8d34063d089c8c6a",
-        "version" : "2.8.15"
       }
     },
     {
