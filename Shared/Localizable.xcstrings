@@ -29359,6 +29359,54 @@
           }
         }
       }
+    },
+    "iOS VPN service does not respond." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS VPN service does not respond."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Служба VPN в iOS не отвечает."
+          }
+        }
+      }
+    },
+    "VPN is not available for this copy of the app. Its signature probably lacks the Network Extension permission." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN is not available for this copy of the app. Its signature probably lacks the Network Extension permission."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN недоступен для этой копии приложения. Скорее всего, в подписи нет разрешения Network Extension."
+          }
+        }
+      }
+    },
+    "iOS VPN service did not finish loading." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS VPN service did not finish loading."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Служба VPN в iOS не загрузилась."
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

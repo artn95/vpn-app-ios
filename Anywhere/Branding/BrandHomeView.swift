@@ -52,7 +52,7 @@ struct BrandHomeView: View {
     private var isButtonDisabled: Bool {
         guard configurationStore.isLoaded else { return true }
         if !hasServers { return false } // opens "add subscription"
-        return isTransitioning || !tunnelController.isManagerReady
+        return isTransitioning
     }
 
     // MARK: - Body
@@ -108,6 +108,33 @@ struct BrandHomeView: View {
         } message: {
             Text(tunnelController.startError ?? "")
         }
+    }
+
+    /// The VPN service did not answer at launch: ask it again and say why.
+    private func diagnoseVPNUnavailable() async {
+        let result = await withTaskGroup(of: String?.self) { group in
+            group.addTask {
+                do {
+                    _ = try await NETunnelProviderManager.loadAllFromPreferences()
+                    return nil
+                } catch {
+                    let nsError = error as NSError
+                    return "\(nsError.localizedDescription) (\(nsError.domain) \(nsError.code))"
+                }
+            }
+            group.addTask {
+                try? await Task.sleep(for: .seconds(6))
+                return String(localized: "iOS VPN service does not respond.")
+            }
+            let first = await group.next() ?? nil
+            group.cancelAll()
+            return first
+        }
+        if tunnelController.isManagerReady {
+            operations.tunnel.toggle()
+            return
+        }
+        tunnelController.startError = String(localized: "VPN is not available for this copy of the app. Its signature probably lacks the Network Extension permission.") + "\n\n" + (result ?? String(localized: "iOS VPN service did not finish loading."))
     }
 
     /// Shows why the system stopped the tunnel while it was starting.
@@ -175,7 +202,11 @@ struct BrandHomeView: View {
                 tint: tint
             ) {
                 if hasServers {
-                    operations.tunnel.toggle()
+                    if tunnelController.isManagerReady {
+                        operations.tunnel.toggle()
+                    } else {
+                        Task { await diagnoseVPNUnavailable() }
+                    }
                 } else {
                     showingAddSheet = true
                 }
