@@ -83,6 +83,14 @@ enum ProviderBranding {
         return subscriptions.lazy.compactMap(\.provider).first
     }
 
+    /// Provider of the home-screen icon: the subscription added first. It
+    /// stays while that subscription exists (adding a second one or switching
+    /// servers does not change it), so iOS shows its "icon changed" notice
+    /// only when the first subscription is deleted.
+    static func iconProvider(subscriptions: [Subscription]) -> ServiceProvider? {
+        subscriptions.lazy.compactMap(\.provider).first
+    }
+
     /// Sets the home-screen icon for `provider` (nil: the default icon).
     static func applyIcon(for provider: ServiceProvider?) {
         let application = UIApplication.shared
@@ -105,10 +113,14 @@ struct ProviderBrandingModifier: ViewModifier {
         )
     }
 
+    private var iconProvider: ServiceProvider? {
+        ProviderBranding.iconProvider(subscriptions: subscriptionStore.subscriptions)
+    }
+
     func body(content: Content) -> some View {
         content
             .tint(provider?.tintColor)
-            .onChange(of: provider, initial: true) { _, newValue in
+            .onChange(of: iconProvider, initial: true) { _, newValue in
                 ProviderBranding.applyIcon(for: newValue)
             }
     }

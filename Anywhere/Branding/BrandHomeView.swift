@@ -29,6 +29,8 @@ struct BrandHomeView: View {
     @State private var isStarting = false
     @State private var startingTask: Task<Void, Never>?
     @AppStorage(AutoSelect.storageKey) private var autoSelectId = ""
+    /// Cards the user folded or unfolded by hand (id -> folded).
+    @State private var foldOverrides: [UUID: Bool] = [:]
 
     // MARK: - State
 
@@ -51,6 +53,12 @@ struct BrandHomeView: View {
         return subscriptionStore.subscriptions.first
     }
 
+    /// With several subscriptions the active one is open and the others
+    /// are folded, unless the user opened or folded a card by hand.
+    private func isFolded(_ item: Subscription) -> Bool {
+        foldOverrides[item.id] ?? (item.id != subscription?.id)
+    }
+
     private var isConnected: Bool { tunnelController.rawStatus == .connected }
     private var isTransitioning: Bool { tunnelController.rawStatus.isTransitioning }
     private var hasServers: Bool { configurationStore.hasConfigurations }
@@ -71,10 +79,22 @@ struct BrandHomeView: View {
                 VStack(spacing: 16) {
                     header
                     connectSection
-                    if let subscription {
-                        SubscriptionPanel(subscription: subscription, tint: tint)
-                    } else {
+                    if subscriptionStore.subscriptions.isEmpty {
                         emptyPanel
+                    } else {
+                        let all = subscriptionStore.subscriptions
+                        ForEach(all) { item in
+                            SubscriptionPanel(
+                                subscription: item,
+                                tint: item.provider?.tintColor ?? tint,
+                                isFoldable: all.count > 1,
+                                isFolded: all.count > 1 && isFolded(item)
+                            ) {
+                                withAnimation(.snappy) {
+                                    foldOverrides[item.id] = !isFolded(item)
+                                }
+                            }
+                        }
                     }
                 }
                 .padding(.horizontal, 16)
@@ -360,6 +380,10 @@ struct ServerName {
 private struct SubscriptionPanel: View {
     let subscription: Subscription
     let tint: Color
+    /// More than one subscription: the card can be folded to one line.
+    var isFoldable = false
+    var isFolded = false
+    var onToggleFold: () -> Void = {}
 
     @Environment(Operations.self) private var operations
     @Environment(ProxySelection.self) private var proxySelection
@@ -403,6 +427,81 @@ private struct SubscriptionPanel: View {
     }
 
     var body: some View {
+        Group {
+            if isFolded {
+                foldedRow
+            } else {
+                expandedCard
+            }
+        }
+        .siteCard()
+        .alert("Turn off the VPN for an accurate ping?", isPresented: $showingPingVPNAlert) {
+            Button("Turn Off and Test") {
+                Task { await pingWithVPNOff() }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("While the VPN is on, the ping of servers cannot be measured exactly. The app will turn the VPN off, test all servers and turn it back on.")
+        }
+        .confirmationDialog(
+            "Delete this subscription?",
+            isPresented: $showingDeleteConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Delete Subscription", role: .destructive) {
+                operations.subscriptions.delete(subscription)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Its servers will be removed from the app. You can add it again with the link.")
+        }
+        .alert("Update Failed", isPresented: Binding(
+            get: { refreshError != nil },
+            set: { if !$0 { refreshError = nil } }
+        )) {
+            Button("OK") { refreshError = nil }
+        } message: {
+            Text(refreshError ?? "")
+        }
+    }
+
+    /// One line: logo, name, time left; tap to open.
+    private var foldedRow: some View {
+        Button(action: onToggleFold) {
+            HStack(spacing: 12) {
+                logo(size: 32)
+                Text(subscription.name)
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                if let daysLeft {
+                    Text("· " + (daysLeft < 0 ? String(localized: "Expired") : timeLeftText))
+                        .font(.subheadline)
+                        .foregroundStyle(daysLeft <= 3 ? .orange : SiteTheme.textSecondary)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.down")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(SiteTheme.textSecondary)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func logo(size: CGFloat) -> some View {
+        Image(provider?.logoImageName ?? "Logo-AirX3")
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .clipShape(.rect(cornerRadius: size * 0.27))
+            .overlay(RoundedRectangle(cornerRadius: size * 0.27).stroke(SiteTheme.border))
+    }
+
+    private var expandedCard: some View {
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 12) {
                 titleRow
@@ -477,55 +576,36 @@ private struct SubscriptionPanel: View {
             .padding(.horizontal, 8)
             .padding(.bottom, 12)
         }
-        .siteCard()
-        .alert("Turn off the VPN for an accurate ping?", isPresented: $showingPingVPNAlert) {
-            Button("Turn Off and Test") {
-                Task { await pingWithVPNOff() }
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("While the VPN is on, the ping of servers cannot be measured exactly. The app will turn the VPN off, test all servers and turn it back on.")
-        }
-        .confirmationDialog(
-            "Delete this subscription?",
-            isPresented: $showingDeleteConfirmation,
-            titleVisibility: .visible
-        ) {
-            Button("Delete Subscription", role: .destructive) {
-                operations.subscriptions.delete(subscription)
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("Its servers will be removed from the app. You can add it again with the link.")
-        }
-        .alert("Update Failed", isPresented: Binding(
-            get: { refreshError != nil },
-            set: { if !$0 { refreshError = nil } }
-        )) {
-            Button("OK") { refreshError = nil }
-        } message: {
-            Text(refreshError ?? "")
-        }
     }
 
     private var titleRow: some View {
         HStack(spacing: 12) {
-            Image(provider?.logoImageName ?? "Logo-AirX3")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 40, height: 40)
-                .clipShape(.rect(cornerRadius: 11))
-                .overlay(RoundedRectangle(cornerRadius: 11).stroke(SiteTheme.border))
-            VStack(alignment: .leading, spacing: 3) {
-                Text(subscription.name)
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                Text("Servers: \(servers.count)")
-                    .font(.subheadline)
-                    .foregroundStyle(SiteTheme.textSecondary)
+            Button {
+                if isFoldable { onToggleFold() }
+            } label: {
+                HStack(spacing: 12) {
+                    logo(size: 40)
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack(spacing: 6) {
+                            Text(subscription.name)
+                                .font(.headline)
+                                .foregroundStyle(.white)
+                                .lineLimit(1)
+                            if isFoldable {
+                                Image(systemName: "chevron.up")
+                                    .font(.caption.weight(.bold))
+                                    .foregroundStyle(SiteTheme.textSecondary)
+                            }
+                        }
+                        Text("Servers: \(servers.count)")
+                            .font(.subheadline)
+                            .foregroundStyle(SiteTheme.textSecondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .contentShape(.rect)
             }
-            Spacer(minLength: 0)
+            .buttonStyle(.plain)
             PillButton(
                 title: String(localized: "Update"),
                 symbol: "arrow.clockwise",
