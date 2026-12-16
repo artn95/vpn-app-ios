@@ -40,17 +40,16 @@ struct ContentView: View {
             .providerBranding()
             .preferredColorScheme(.dark)
             .task {
-                guard !AWCore.getOnboardingCompleted() else { return }
-                if let country = CountryBypassCatalog.shared.suggestedCountryCode() {
-                    operations.routingRuleSets.setBypassCountryCode(country)
-                }
+                // Country bypass, ad blocking and power mode are handled on the
+                // VPN servers, so the app never asks about them and keeps them off.
                 AWCore.setOnboardingCompleted(true)
-            }
-            .sheet(isPresented: $showingOnboarding) {
-                OnboardingView()
-                    .environment(settings)
-                    .environment(operations)
-                    .environment(ruleSetStore)
+                let key = "airx3.serverSideRouting.v1"
+                guard !UserDefaults.standard.bool(forKey: key) else { return }
+                operations.routingRuleSets.setBypassCountryCode("")
+                if let adBlock = ruleSetStore.adBlockRuleSet {
+                    operations.routingRuleSets.updateAssignment(adBlock, configurationId: nil)
+                }
+                UserDefaults.standard.set(true, forKey: key)
             }
             .sheet(isPresented: $showingDeepLinkAddSheet, onDismiss: { pendingDeepLinkURL = nil }) {
                 DynamicSheet(animation: .snappy(duration: 0.3, extraBounce: 0)) {

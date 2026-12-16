@@ -94,8 +94,8 @@ enum ToolSection: CaseIterable, Identifiable {
 
     var tools: [Tool] {
         switch self {
-        case .app: [.energy, .data, .personalization]
-        case .vpn: [.tunnel, .purify, .routing, .mitm, .modules]
+        case .app: [.data, .personalization]
+        case .vpn: [.tunnel, .mitm, .modules]
         case .security: [.certificates, .scenes]
         case .more: [.diagnosis, .about]
         }
