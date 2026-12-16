@@ -36,7 +36,6 @@ struct VoyagerNotice: View {
                 }
             }
             .padding(.vertical, 4)
-            .voyagerCover(isPresented: $isPresentingVoyager)
         }
     }
 }
