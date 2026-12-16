@@ -13,7 +13,8 @@ import AnywhereData
 struct HomeView: View {
     private enum Tab: Hashable { case home, settings }
 
-    @State private var selectedTab = Tab.home
+    @State private var selectedTab: Tab =
+        UserDefaults.standard.string(forKey: "AirX3StartTab") == "settings" ? .settings : .home
 
     // Two tabs only: the main screen and the settings (toolbox).
     var body: some View {

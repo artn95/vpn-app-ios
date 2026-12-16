@@ -62,19 +62,18 @@ struct BrandHomeView: View {
             background
 
             ScrollView {
-                VStack(spacing: 28) {
+                VStack(spacing: 24) {
                     header
                     connectSection
-                        .padding(.top, 12)
-                    VStack(spacing: 14) {
-                        serverCard
-                        if let subscription {
-                            SubscriptionCard(subscription: subscription, provider: subscription.provider, tint: tint)
-                        }
+                        .padding(.top, 4)
+                    if let subscription {
+                        SubscriptionPanel(subscription: subscription, tint: tint)
+                    } else {
+                        emptyPanel
                     }
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 24)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 32)
                 .frame(maxWidth: 560)
                 .frame(maxWidth: .infinity)
             }
@@ -112,14 +111,11 @@ struct BrandHomeView: View {
 
     private var background: some View {
         ZStack {
-            LinearGradient(
-                colors: [Color(red: 0.05, green: 0.07, blue: 0.11), Color(red: 0.02, green: 0.03, blue: 0.05)],
-                startPoint: .top, endPoint: .bottom
-            )
+            SiteTheme.background
             RadialGradient(
-                colors: [tint.opacity(isConnected ? 0.45 : 0.18), .clear],
-                center: UnitPoint(x: 0.5, y: 0.28),
-                startRadius: 10, endRadius: 360
+                colors: [tint.opacity(isConnected ? 0.35 : 0.16), .clear],
+                center: UnitPoint(x: 0.5, y: 0.2),
+                startRadius: 10, endRadius: 380
             )
         }
         .ignoresSafeArea()
@@ -132,9 +128,9 @@ struct BrandHomeView: View {
             Image(brand.logoImageName)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 42, height: 42)
-                .clipShape(.rect(cornerRadius: 11))
-                .overlay(RoundedRectangle(cornerRadius: 11).stroke(.white.opacity(0.12)))
+                .frame(width: 44, height: 44)
+                .clipShape(.rect(cornerRadius: 12))
+                .overlay(RoundedRectangle(cornerRadius: 12).stroke(SiteTheme.border))
             Text(brand.name)
                 .font(.title2.weight(.bold))
                 .foregroundStyle(.white)
@@ -143,10 +139,11 @@ struct BrandHomeView: View {
                 showingAddSheet = true
             } label: {
                 Image(systemName: "plus")
-                    .font(.headline)
-                    .foregroundStyle(.white)
+                    .font(.headline.weight(.bold))
+                    .foregroundStyle(tint)
                     .frame(width: 44, height: 44)
-                    .background(.white.opacity(0.08), in: .circle)
+                    .background(SiteTheme.card, in: .circle)
+                    .overlay(Circle().stroke(SiteTheme.border))
             }
             .accessibilityLabel(Text("Add Subscription"))
         }
@@ -156,7 +153,7 @@ struct BrandHomeView: View {
     // MARK: - Connect
 
     private var connectSection: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 16) {
             ConnectButton(
                 isConnected: isConnected,
                 isTransitioning: isTransitioning,
@@ -170,56 +167,281 @@ struct BrandHomeView: View {
             }
             .disabled(isButtonDisabled)
 
-            VStack(spacing: 6) {
+            VStack(spacing: 4) {
                 Text(hasServers ? tunnelController.status.localizedText : String(localized: "Add a subscription to connect"))
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.white)
                 if isConnected {
-                    Text("Your traffic is protected")
+                    Text(proxySelection.selectedConfiguration.map { ServerName($0.name).title } ?? String(localized: "Your traffic is protected"))
                         .font(.subheadline)
                         .foregroundStyle(tint)
                 } else if hasServers {
                     Text("Tap to connect")
                         .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.55))
+                        .foregroundStyle(SiteTheme.textSecondary)
                 }
             }
             .multilineTextAlignment(.center)
         }
     }
 
-    // MARK: - Server
+    // MARK: - No subscription
 
-    private var serverCard: some View {
-        Button {
-            if hasServers { showingProxiesView = true } else { showingAddSheet = true }
-        } label: {
+    private var emptyPanel: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            SiteSectionTitle(text: String(localized: "Subscription"))
             HStack(spacing: 14) {
-                Image(systemName: hasServers ? "globe.europe.africa.fill" : "plus.circle.fill")
-                    .font(.title2)
-                    .foregroundStyle(tint)
-                    .frame(width: 44, height: 44)
-                    .background(tint.opacity(0.15), in: .rect(cornerRadius: 12))
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(hasServers ? String(localized: "Server") : String(localized: "No subscription"))
-                        .font(.caption)
-                        .foregroundStyle(.white.opacity(0.55))
-                    Text(hasServers
-                         ? (proxySelection.selectedConfiguration?.name ?? String(localized: "Choose a server"))
-                         : String(localized: "Add CrackVPN or VPN-X3 subscription"))
-                        .font(.body.weight(.semibold))
+                SiteIconTile(symbol: "link", tint: tint, size: 48)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("No subscription")
+                        .font(.headline)
                         .foregroundStyle(.white)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.85)
-                        .multilineTextAlignment(.leading)
+                    Text("Add CrackVPN or VPN-X3 subscription")
+                        .font(.subheadline)
+                        .foregroundStyle(SiteTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.bold))
-                    .foregroundStyle(.white.opacity(0.4))
             }
-            .padding(14)
-            .brandCard()
+            Button {
+                showingAddSheet = true
+            } label: {
+                Label("Add Subscription", systemImage: "plus.circle.fill")
+            }
+            .buttonStyle(SitePrimaryButtonStyle(tint: tint))
+        }
+        .siteCard(padding: 20)
+    }
+}
+
+// MARK: - Server name
+
+/// Splits a leading flag emoji off a server name ("🇳🇱 Амстердам").
+struct ServerName {
+    let flag: String?
+    let title: String
+
+    init(_ raw: String) {
+        let trimmed = raw.trimmingCharacters(in: .whitespaces)
+        if let first = trimmed.first,
+           first.unicodeScalars.count == 2,
+           first.unicodeScalars.allSatisfy({ (0x1F1E6...0x1F1FF).contains($0.value) }) {
+            flag = String(first)
+            title = String(trimmed.dropFirst()).trimmingCharacters(in: .whitespaces)
+        } else {
+            flag = nil
+            title = trimmed
+        }
+    }
+}
+
+// MARK: - Subscription panel
+
+private struct SubscriptionPanel: View {
+    let subscription: Subscription
+    let tint: Color
+
+    @Environment(Operations.self) private var operations
+    @Environment(ProxySelection.self) private var proxySelection
+    @Environment(LatencyCenter.self) private var latencyCenter
+    @Environment(ConfigurationStore.self) private var configurationStore
+
+    @State private var isRefreshing = false
+    @State private var refreshError: String?
+
+    private var provider: ServiceProvider? { subscription.provider }
+    private var servers: [ProxyConfiguration] { configurationStore.configurations(for: subscription) }
+
+    private var daysLeft: Int? {
+        guard let expire = subscription.expire else { return nil }
+        let calendar = Calendar.current
+        return calendar.dateComponents([.day], from: calendar.startOfDay(for: .now), to: calendar.startOfDay(for: expire)).day
+    }
+
+    private var used: Int64? {
+        guard subscription.upload != nil || subscription.download != nil else { return nil }
+        return (subscription.upload ?? 0) + (subscription.download ?? 0)
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 18) {
+                titleRow
+                if subscription.expire != nil || used != nil {
+                    statsRow
+                }
+                if let provider {
+                    VStack(spacing: 10) {
+                        Link(destination: provider.telegramBotURL) {
+                            Label("Renew", systemImage: "paperplane.fill")
+                        }
+                        .buttonStyle(SitePrimaryButtonStyle(tint: tint))
+                        HStack(spacing: 10) {
+                            Link(destination: provider.websiteURL) {
+                                Label("Account", systemImage: "person.crop.circle")
+                            }
+                            .buttonStyle(SiteOutlineButtonStyle())
+                            Link(destination: provider.telegramBotURL) {
+                                Label("Support", systemImage: "bubble.left.and.bubble.right")
+                            }
+                            .buttonStyle(SiteOutlineButtonStyle())
+                        }
+                    }
+                }
+            }
+            .padding(20)
+
+            Rectangle().fill(SiteTheme.border).frame(height: 1)
+
+            VStack(spacing: 6) {
+                HStack {
+                    SiteSectionTitle(text: String(localized: "Servers"))
+                    Button {
+                        operations.latency.testAll(servers)
+                    } label: {
+                        Image(systemName: "gauge.with.needle")
+                            .font(.title3)
+                            .foregroundStyle(tint)
+                    }
+                    .accessibilityLabel(Text("Test Latency"))
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 6)
+
+                ForEach(servers) { server in
+                    ServerRow(
+                        server: server,
+                        isSelected: proxySelection.selectedConfiguration?.id == server.id,
+                        latency: latencyCenter.latencyResults[server.id],
+                        tint: tint
+                    ) {
+                        operations.selection.select(server)
+                    }
+                }
+            }
+            .padding(.horizontal, 8)
+            .padding(.bottom, 12)
+        }
+        .siteCard()
+        .alert("Update Failed", isPresented: Binding(
+            get: { refreshError != nil },
+            set: { if !$0 { refreshError = nil } }
+        )) {
+            Button("OK") { refreshError = nil }
+        } message: {
+            Text(refreshError ?? "")
+        }
+    }
+
+    private var titleRow: some View {
+        HStack(spacing: 12) {
+            Image(provider?.logoImageName ?? "Logo-AirX3")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 48, height: 48)
+                .clipShape(.rect(cornerRadius: 13))
+                .overlay(RoundedRectangle(cornerRadius: 13).stroke(SiteTheme.border))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(subscription.name)
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                Text("Servers: \(servers.count)")
+                    .font(.subheadline)
+                    .foregroundStyle(SiteTheme.textSecondary)
+            }
+            Spacer(minLength: 0)
+            Button(action: refresh) {
+                Image(systemName: "arrow.clockwise")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .rotationEffect(.degrees(isRefreshing ? 360 : 0))
+                    .animation(isRefreshing ? .linear(duration: 0.8).repeatForever(autoreverses: false) : .default, value: isRefreshing)
+                    .frame(width: 42, height: 42)
+                    .background(SiteTheme.cardRaised, in: .circle)
+            }
+            .disabled(isRefreshing)
+            .accessibilityLabel(Text("Update"))
+        }
+    }
+
+    private var statsRow: some View {
+        HStack(spacing: 8) {
+            if let daysLeft {
+                SiteStatChip(
+                    value: daysLeft < 0 ? String(localized: "Expired") : String(localized: "\(daysLeft) d."),
+                    caption: String(localized: "left"),
+                    tint: daysLeft <= 3 ? .orange : SiteTheme.blue
+                )
+            }
+            if let expire = subscription.expire {
+                SiteStatChip(
+                    value: expire.formatted(.dateTime.day(.twoDigits).month(.twoDigits).year()),
+                    caption: String(localized: "valid until")
+                )
+            }
+            if let used {
+                SiteStatChip(
+                    value: Formatting.formatBytes(used),
+                    caption: subscription.total.flatMap { $0 > 0 ? String(localized: "of \(Formatting.formatBytes($0))") : nil }
+                        ?? String(localized: "traffic")
+                )
+            }
+        }
+    }
+
+    private func refresh() {
+        guard !isRefreshing else { return }
+        isRefreshing = true
+        Task {
+            do {
+                try await operations.subscriptions.refresh(subscription)
+            } catch {
+                refreshError = error.localizedDescription
+            }
+            isRefreshing = false
+        }
+    }
+}
+
+private struct ServerRow: View {
+    let server: ProxyConfiguration
+    let isSelected: Bool
+    let latency: LatencyResult?
+    let tint: Color
+    let action: () -> Void
+
+    var body: some View {
+        let name = ServerName(server.name)
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Group {
+                    if let flag = name.flag {
+                        Text(flag).font(.system(size: 30))
+                    } else {
+                        Image(systemName: "globe.europe.africa.fill")
+                            .font(.title2)
+                            .foregroundStyle(tint)
+                    }
+                }
+                .frame(width: 40)
+                Text(name.title)
+                    .font(.body.weight(isSelected ? .semibold : .regular))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Spacer(minLength: 4)
+                if latency != nil {
+                    LatencyLabel(latency: latency)
+                }
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .font(.title2)
+                    .foregroundStyle(isSelected ? tint : .white.opacity(0.3))
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 14)
+            .background(isSelected ? tint.opacity(0.14) : .clear, in: .rect(cornerRadius: 18))
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
     }
@@ -276,115 +498,5 @@ private struct ConnectButton: View {
         .buttonStyle(.plain)
         .sensoryFeedback(.impact, trigger: isConnected)
         .accessibilityLabel(Text(isConnected ? "Disconnect" : "Connect"))
-    }
-}
-
-// MARK: - Subscription card
-
-private struct SubscriptionCard: View {
-    let subscription: Subscription
-    let provider: ServiceProvider?
-    let tint: Color
-
-    private var daysLeft: Int? {
-        guard let expire = subscription.expire else { return nil }
-        let calendar = Calendar.current
-        return calendar.dateComponents([.day], from: calendar.startOfDay(for: .now), to: calendar.startOfDay(for: expire)).day
-    }
-
-    private var used: Int64? {
-        guard subscription.upload != nil || subscription.download != nil else { return nil }
-        return (subscription.upload ?? 0) + (subscription.download ?? 0)
-    }
-
-    private var total: Int64? {
-        guard let total = subscription.total, total > 0 else { return nil }
-        return total
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Text("Subscription")
-                    .font(.caption)
-                    .foregroundStyle(.white.opacity(0.55))
-                Spacer()
-                if let daysLeft {
-                    Text(daysLeft < 0
-                         ? String(localized: "Expired")
-                         : String(localized: "\(daysLeft) days left"))
-                        .font(.caption.weight(.semibold))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background((daysLeft <= 3 ? Color.orange : tint).opacity(0.2), in: .capsule)
-                        .foregroundStyle(daysLeft <= 3 ? .orange : tint)
-                }
-            }
-
-            if let expire = subscription.expire {
-                HStack(spacing: 8) {
-                    Image(systemName: "calendar")
-                        .foregroundStyle(.white.opacity(0.55))
-                    Text("Valid until \(expire.formatted(date: .long, time: .omitted))")
-                        .foregroundStyle(.white)
-                }
-                .font(.subheadline)
-            }
-
-            if let used {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack {
-                        Image(systemName: "arrow.up.arrow.down")
-                            .foregroundStyle(.white.opacity(0.55))
-                        if let total {
-                            Text("\(Formatting.formatBytes(used)) of \(Formatting.formatBytes(total)) used")
-                        } else {
-                            Text("\(Formatting.formatBytes(used)) used")
-                        }
-                    }
-                    .font(.subheadline)
-                    .foregroundStyle(.white)
-                    if let total {
-                        ProgressView(value: min(Double(used) / Double(total), 1))
-                            .tint(tint)
-                    }
-                }
-            }
-
-            if let provider {
-                HStack(spacing: 10) {
-                    Link(destination: provider.telegramBotURL) {
-                        Label("Renew", systemImage: "paperplane.fill")
-                            .font(.subheadline.weight(.semibold))
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 46)
-                            .background(tint, in: .rect(cornerRadius: 14))
-                            .foregroundStyle(.white)
-                    }
-                    Link(destination: provider.websiteURL) {
-                        Label("Account", systemImage: "person.crop.circle")
-                            .font(.subheadline.weight(.semibold))
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 46)
-                            .background(.white.opacity(0.1), in: .rect(cornerRadius: 14))
-                            .foregroundStyle(.white)
-                    }
-                }
-            }
-        }
-        .padding(16)
-        .brandCard()
-    }
-}
-
-// MARK: - Card style
-
-private extension View {
-    func brandCard() -> some View {
-        background(
-            RoundedRectangle(cornerRadius: 22)
-                .fill(.white.opacity(0.06))
-                .overlay(RoundedRectangle(cornerRadius: 22).stroke(.white.opacity(0.08)))
-        )
     }
 }

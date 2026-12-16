@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Security
 import Synchronization
 
 nonisolated private let logger = AnywhereLogger(category: "AWCore")
@@ -762,8 +763,31 @@ package nonisolated enum AWCore {
         }
     }
     
+    /// A device id that stays the same across launches and reinstalls.
+    ///
+    /// The registered default for `.remnawaveHWID` is a fresh UUID on every
+    /// launch (registered defaults are never saved), so Remnawave saw a new
+    /// device each time and soon hit the device limit. The id is now kept in
+    /// the keychain and in the app-group settings.
     package static func getRemnawaveHWID() -> String {
-        store.string(forKey: .remnawaveHWID)!
+        let key = "airx3.persistentHWID"
+        if let saved = HWIDKeychain.read(), isValidHWID(saved) {
+            if store.string(forKey: key) != saved { store.set(saved, forKey: key) }
+            return saved
+        }
+        if let saved = store.string(forKey: key), isValidHWID(saved) {
+            HWIDKeychain.write(saved)
+            return saved
+        }
+        let fresh = UUID().uuidString
+        store.set(fresh, forKey: key)
+        HWIDKeychain.write(fresh)
+        return fresh
+    }
+
+    private static func isValidHWID(_ value: String) -> Bool {
+        (10...64).contains(value.count)
+            && value.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-" || $0 == "=") }
     }
 
     // MARK: - Payload Files
@@ -914,5 +938,40 @@ fileprivate extension SettingsStore {
 
     func register(defaults: [AWCore.Key: Any]) {
         register(defaults: Dictionary(uniqueKeysWithValues: defaults.map { ($0.key.rawValue, $0.value) }))
+    }
+}
+
+
+// MARK: - HWID keychain
+
+private enum HWIDKeychain {
+    private static let service = "ru.cracknet.vpnapp.hwid"
+    private static let account = "remnawave"
+
+    static func read() -> String? {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
+            kSecReturnData as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne,
+        ]
+        var item: CFTypeRef?
+        guard SecItemCopyMatching(query as CFDictionary, &item) == errSecSuccess,
+              let data = item as? Data else { return nil }
+        return String(data: data, encoding: .utf8)
+    }
+
+    static func write(_ value: String) {
+        let base: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
+        ]
+        SecItemDelete(base as CFDictionary)
+        var add = base
+        add[kSecValueData as String] = Data(value.utf8)
+        add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        SecItemAdd(add as CFDictionary, nil)
     }
 }

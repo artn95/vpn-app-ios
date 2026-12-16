@@ -35,11 +35,31 @@ struct ContentView: View {
         )
     }
     
+    #if DEBUG
+    @Environment(SubscriptionStore.self) private var demoSubscriptionStore
+    private var subscriptionStoreIsEmpty: Bool { demoSubscriptionStore.subscriptions.isEmpty }
+    #endif
+
     var body: some View {
         HomeView()
             .providerBranding()
             .preferredColorScheme(.dark)
             .task {
+                #if DEBUG
+                // Screenshot demo: a sample subscription with a few servers.
+                if UserDefaults.standard.bool(forKey: "AirX3Demo"), subscriptionStoreIsEmpty {
+                    let subscription = Subscription(name: "CrackVPN", url: "https://sub.cracknet.ru/sub/demo")
+                    let names = ["🇪🇺 Автовыбор", "🇳🇱 Амстердам №1", "🇳🇱 Амстердам №2", "🇩🇪 Германия", "🇺🇸 США", "🇫🇮 Финляндия"]
+                    let servers = names.enumerated().map { index, name in
+                        ProxyConfiguration(name: name, serverAddress: "203.0.113.\(index + 1)", serverPort: 443, outbound: .socks5(SOCKS5Configuration()))
+                    }
+                    let added = operations.subscriptions.add(subscription, result: SubscriptionFetcher.Result(
+                        configurations: servers, name: "CrackVPN", upload: 12_000_000, download: 830_000_000,
+                        total: 0, expire: Calendar.current.date(byAdding: .day, value: 22, to: .now)
+                    ))
+                    if let first = added.first { operations.selection.select(first) }
+                }
+                #endif
                 // Country bypass, ad blocking and power mode are handled on the
                 // VPN servers, so the app never asks about them and keeps them off.
                 AWCore.setOnboardingCompleted(true)

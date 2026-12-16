@@ -19,6 +19,18 @@ package nonisolated struct SubscriptionFetcher {
         package let expire: Date?
         package let iconLight: Data?
         package let iconDark: Data?
+
+        package init(configurations: [ProxyConfiguration], stableKeys: [UUID: String] = [:], name: String? = nil, upload: Int64? = nil, download: Int64? = nil, total: Int64? = nil, expire: Date? = nil, iconLight: Data? = nil, iconDark: Data? = nil) {
+            self.configurations = configurations
+            self.stableKeys = stableKeys
+            self.name = name
+            self.upload = upload
+            self.download = download
+            self.total = total
+            self.expire = expire
+            self.iconLight = iconLight
+            self.iconDark = iconDark
+        }
     }
 
     package static func fetch(url urlString: String) async throws -> Result {
@@ -36,6 +48,9 @@ package nonisolated struct SubscriptionFetcher {
         request.setValue(AJSONParser.formatHeaderValue, forHTTPHeaderField: "X-Anywhere-Format")
         // Our panels are Remnawave with a device limit, so the HWID is always sent.
         request.setValue(AWCore.getRemnawaveHWID(), forHTTPHeaderField: "x-hwid")
+        for (field, value) in DeviceHeaders.values {
+            request.setValue(value, forHTTPHeaderField: field)
+        }
 
         let allowInsecure = AWCore.getAllowInsecure()
         let (data, response): (Data, URLResponse)
@@ -216,5 +231,36 @@ nonisolated private final class InsecureSessionDelegate: NSObject, URLSessionDel
             return (.useCredential, URLCredential(trust: trust))
         }
         return (.performDefaultHandling, nil)
+    }
+}
+
+
+// MARK: - Device headers (shown in the Remnawave device list)
+
+nonisolated private enum DeviceHeaders {
+    static var values: [(String, String)] {
+        let version = ProcessInfo.processInfo.operatingSystemVersion
+        let osVersion = "\(version.majorVersion).\(version.minorVersion).\(version.patchVersion)"
+        #if os(iOS)
+        let platform = "iOS"
+        #elseif os(tvOS)
+        let platform = "tvOS"
+        #else
+        let platform = "macOS"
+        #endif
+        return [
+            ("x-device-os", platform),
+            ("x-ver-os", osVersion),
+            ("x-device-model", modelIdentifier),
+        ]
+    }
+
+    private static var modelIdentifier: String {
+        var info = utsname()
+        uname(&info)
+        let machine = withUnsafeBytes(of: &info.machine) { raw in
+            String(decoding: raw.prefix(while: { $0 != 0 }), as: UTF8.self)
+        }
+        return machine.isEmpty ? "iPhone" : machine
     }
 }

@@ -20,38 +20,41 @@ struct ToolboxView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: Self.sectionSpacing) {
+                VStack(spacing: 18) {
                     ForEach(ToolSection.allCases) { section in
-                        VStack(alignment: .leading, spacing: Self.cardSpacing) {
-                            Text(section.title)
-                                .font(.headline)
-                                .foregroundStyle(.secondary)
-                                .padding(.leading, 4)
-
-                            LazyVGrid(columns: Self.columns, alignment: .leading, spacing: Self.cardSpacing) {
-                                ForEach(section.tools) { tool in
-                                    NavigationLink {
-                                        destination(for: tool)
-                                    } label: {
-                                        ToolCard(tool: tool)
-                                    }
-                                    .buttonStyle(ToolCardButtonStyle())
+                        VStack(spacing: 0) {
+                            SiteSectionTitle(text: section.title)
+                                .padding(.horizontal, 20)
+                                .padding(.top, 18)
+                                .padding(.bottom, 14)
+                            Rectangle().fill(SiteTheme.border).frame(height: 1)
+                            ForEach(Array(section.tools.enumerated()), id: \.element) { index, tool in
+                                if index > 0 {
+                                    Rectangle().fill(SiteTheme.border).frame(height: 1)
+                                        .padding(.leading, 76)
                                 }
+                                NavigationLink {
+                                    destination(for: tool)
+                                } label: {
+                                    ToolRow(tool: tool)
+                                }
+                                .buttonStyle(ToolRowButtonStyle())
                             }
                         }
+                        .siteCard()
                     }
                 }
                 .padding(.top, 8)
                 .padding(.bottom, 28)
-                .padding(.horizontal, Self.horizontalPadding)
+                .padding(.horizontal, 16)
+                .frame(maxWidth: 620)
+                .frame(maxWidth: .infinity)
             }
-            .containerBackground(.clear, for: .navigation)
+            .scrollIndicators(.hidden)
+            .background(SiteTheme.background.ignoresSafeArea())
             .navigationTitle("Settings")
+            .toolbarBackground(SiteTheme.background, for: .navigationBar)
         }
-        .background(
-            BackgroundGradient()
-                .ignoresSafeArea()
-        )
     }
 
     // MARK: - Destinations
@@ -87,48 +90,40 @@ struct ToolboxView: View {
     }
 }
 
-// MARK: - Card
+// MARK: - Row
 
-private struct ToolCard: View {
+private struct ToolRow: View {
     let tool: Tool
 
-    @Environment(\.colorScheme) private var colorScheme
-    @Environment(AppSettings.self) private var settings
-
-    static let cornerRadius: CGFloat = 24
-
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Image(systemName: tool.symbol)
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(Color.white.gradient)
-                .frame(width: 38, height: 38)
-                .background(tool.tint.gradient, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-
-            Text(tool.name)
-                .font(.headline)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .padding(.top, 14)
+        HStack(spacing: 16) {
+            SiteIconTile(symbol: tool.symbol, tint: tool.tint, size: 44)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(tool.name)
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                Text(tool.subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(SiteTheme.textSecondary)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(.white.opacity(0.5))
+                .frame(width: 30, height: 30)
+                .background(SiteTheme.cardRaised, in: .circle)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .topLeading)
-        .background(background, in: RoundedRectangle(cornerRadius: Self.cornerRadius))
-        .contentShape(RoundedRectangle(cornerRadius: Self.cornerRadius))
-    }
-
-    private var background: Color {
-        let data = colorScheme == .light
-            ? settings.statCardBackgroundLightData
-            : settings.statCardBackgroundDarkData
-        return data.flatMap(Color.init(archivedData:)) ?? .statCardBackground
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+        .contentShape(.rect)
     }
 }
 
-private struct ToolCardButtonStyle: ButtonStyle {
+private struct ToolRowButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.snappy(duration: 0.2), value: configuration.isPressed)
+            .background(configuration.isPressed ? Color.white.opacity(0.05) : .clear)
     }
 }

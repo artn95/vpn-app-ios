@@ -22,7 +22,7 @@ jobs:
           set -o pipefail
           xcodebuild -project Anywhere.xcodeproj -scheme Anywhere -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error:|BUILD" || true
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error:|BUILD"
       - name: Run in simulator and take screenshots
         run: |
           xcrun simctl list devices available | grep -i iphone | head -5
@@ -31,10 +31,18 @@ jobs:
           xcrun simctl ui "$UDID" appearance dark || true
           APP=$(find build/Build/Products/Debug-iphonesimulator -maxdepth 1 -name '*.app' | head -1)
           xcrun simctl install "$UDID" "$APP"
+          mkdir -p shots
           xcrun simctl launch "$UDID" ru.cracknet.vpnapp -AppleLanguages "(ru)" -AppleLocale ru_RU
           sleep 12
-          mkdir -p shots
+          xcrun simctl io "$UDID" screenshot shots/home-empty.png
+          xcrun simctl terminate "$UDID" ru.cracknet.vpnapp || true
+          xcrun simctl launch "$UDID" ru.cracknet.vpnapp -AppleLanguages "(ru)" -AppleLocale ru_RU -AirX3Demo YES
+          sleep 12
           xcrun simctl io "$UDID" screenshot shots/home.png
+          xcrun simctl terminate "$UDID" ru.cracknet.vpnapp || true
+          xcrun simctl launch "$UDID" ru.cracknet.vpnapp -AppleLanguages "(ru)" -AppleLocale ru_RU -AirX3StartTab settings
+          sleep 10
+          xcrun simctl io "$UDID" screenshot shots/settings.png
       - name: Publish screenshots
         env:
           GH_TOKEN: ${{ github.token }}

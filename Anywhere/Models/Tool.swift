@@ -40,6 +40,23 @@ enum Tool: String, CaseIterable, Identifiable {
         }
     }
 
+    var subtitle: String {
+        switch self {
+        case .energy: String(localized: "Performance and battery")
+        case .data: String(localized: "Backup and restore")
+        case .personalization: String(localized: "Colors and appearance")
+        case .tunnel: String(localized: "VPN connection options")
+        case .purify: String(localized: "Ad blocking")
+        case .routing: String(localized: "Routing rules")
+        case .mitm: String(localized: "HTTPS inspection rules")
+        case .modules: String(localized: "Installed modules")
+        case .certificates: String(localized: "Trusted certificates")
+        case .scenes: String(localized: "Automation by network")
+        case .diagnosis: String(localized: "Logs and connection check")
+        case .about: String(localized: "Version, services and support")
+        }
+    }
+
     var symbol: String {
         switch self {
         case .energy: "bolt.fill"
@@ -60,9 +77,9 @@ enum Tool: String, CaseIterable, Identifiable {
     var tint: Color {
         switch self {
         case .energy: .green
-        case .data: .gray
+        case .data: .cyan
         case .personalization: .pink
-        case .tunnel: .gray
+        case .tunnel: .green
         case .purify: .blue
         case .routing: .purple
         case .mitm: .teal
@@ -70,7 +87,7 @@ enum Tool: String, CaseIterable, Identifiable {
         case .certificates: .green
         case .scenes: .blue
         case .diagnosis: .blue
-        case .about: .gray
+        case .about: .indigo
         }
     }
 }
