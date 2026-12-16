@@ -624,7 +624,7 @@ nonisolated extension AnywhereError.Subscription {
         case .invalidURL:
             String(localized: "Invalid subscription URL.", bundle: .module)
         case .unsupportedProvider:
-            String(localized: "Only CrackVPN and VPN-X3 subscriptions are supported.", bundle: .module)
+            String(localized: "This link is not supported. Use the subscription link from the bot.", bundle: .module)
         case .noConfigurations:
             String(localized: "No valid configurations found in subscription.", bundle: .module)
         case .fetchFailed(let underlying):

@@ -329,28 +329,48 @@ struct BrandHomeView: View {
     // MARK: - No subscription
 
     private var emptyPanel: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            SiteSectionTitle(text: String(localized: "Subscription"))
-            HStack(spacing: 14) {
-                SiteIconTile(symbol: "link", tint: tint, size: 48)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("No subscription")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                    Text("Add CrackVPN or VPN-X3 subscription")
-                        .font(.subheadline)
-                        .foregroundStyle(SiteTheme.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+        VStack(spacing: 18) {
+            ZStack {
+                Circle()
+                    .fill(RadialGradient(colors: [tint.opacity(0.45), .clear], center: .center, startRadius: 4, endRadius: 60))
+                    .frame(width: 120, height: 120)
+                Image(systemName: "key.horizontal.fill")
+                    .font(.system(size: 30, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 68, height: 68)
+                    .background(
+                        LinearGradient(colors: [tint, Color(red: 0.42, green: 0.36, blue: 0.95)],
+                                       startPoint: .topLeading, endPoint: .bottomTrailing),
+                        in: .rect(cornerRadius: 22)
+                    )
+                    .shadow(color: tint.opacity(0.5), radius: 14, y: 6)
             }
+            .frame(height: 100)
+
+            VStack(spacing: 6) {
+                Text("No subscription yet")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(.white)
+                Text("Copy the subscription link in the bot and add it here. It takes a few seconds.")
+                    .font(.subheadline)
+                    .foregroundStyle(SiteTheme.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
             Button {
                 showingAddSheet = true
             } label: {
                 Label("Add Subscription", systemImage: "plus.circle.fill")
+                    .font(.headline)
             }
-            .buttonStyle(SitePrimaryButtonStyle(tint: tint))
+            .buttonStyle(SitePrimaryButtonStyle(tint: SiteTheme.green))
         }
-        .siteCard(padding: 20)
+        .padding(.horizontal, 22)
+        .padding(.top, 6)
+        .padding(.bottom, 22)
+        .frame(maxWidth: .infinity)
+        .siteCard()
     }
 }
 

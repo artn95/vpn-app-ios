@@ -57,31 +57,37 @@ struct AddProxyView: View {
         }
     }
 
+    @FocusState private var linkFocused: Bool
+
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(alignment: .leading, spacing: 18) {
             header
-                .geometryGroup()
-            
-            VStack {
-                methodPicker
-                    .geometryGroup()
-                
-                if selectedMethod == .link {
-                    linkInputField
-                        .transition(.opacity.combined(with: .move(edge: .bottom)))
-                        .geometryGroup()
+
+            HStack(spacing: 12) {
+                MethodTile(
+                    symbol: "doc.on.clipboard.fill",
+                    title: String(localized: "Paste Link"),
+                    colors: [Color(red: 0.23, green: 0.51, blue: 0.96), Color(red: 0.42, green: 0.36, blue: 0.95)]
+                ) {
+                    pasteFromClipboard()
+                }
+                MethodTile(
+                    symbol: "qrcode.viewfinder",
+                    title: String(localized: "Scan QR"),
+                    colors: [Color(red: 0.13, green: 0.77, blue: 0.37), Color(red: 0.05, green: 0.6, blue: 0.55)]
+                ) {
+                    showingQRScanner = true
                 }
             }
-            
+            .disabled(isLoading)
+
+            linkInputField
+
             continueButton
         }
-        .padding(20)
+        .padding(22)
         .frame(maxHeight: .infinity, alignment: .bottom)
-        .onChange(of: selectedMethod) {
-            if selectedMethod == .link && linkURL.isEmpty {
-                checkClipboard()
-            }
-        }
+        .preferredColorScheme(.dark)
         .qrScanner(isScanning: $showingQRScanner) { code in
             importFromString(code)
         }
@@ -115,134 +121,84 @@ struct AddProxyView: View {
     }
 
     private var isContinueDisabled: Bool {
-        switch selectedMethod {
-        case .link: linkURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isLoading
-        case nil: true
-        default: false
-        }
+        linkURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isLoading
     }
-    
+
     @ViewBuilder
     var header: some View {
-        HStack {
-            Text("Add Proxy")
-                .font(.title2)
-                .fontWeight(.semibold)
-
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Add Subscription")
+                    .font(.title2.weight(.bold))
+                Text("Take the link in the bot or in your account")
+                    .font(.subheadline)
+                    .foregroundStyle(SiteTheme.textSecondary)
+            }
             Spacer(minLength: 0)
-
-            if #available(iOS 26.0, *) {
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "xmark")
-                        .frame(width: 15, height: 15)
-                        .padding(10)
-                        .glassEffect(.regular.interactive(), in: .circle)
-                }
-                .buttonStyle(.plain)
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(.white.opacity(0.8))
+                    .frame(width: 34, height: 34)
+                    .background(Color.white.opacity(0.1), in: .circle)
             }
-            else {
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "xmark")
-                        .frame(width: 15, height: 15)
-                        .padding(10)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-    }
-
-    // MARK: - Method Picker
-    
-    @ViewBuilder
-    var methodPicker: some View {
-        ForEach(Method.allCases) { method in
-            let isSelected: Bool = selectedMethod == method
-            
-            HStack(spacing: 10) {
-                Image(systemName: method.image)
-                    .font(.title)
-                    .frame(width: 40)
-                
-                Text(method.title)
-                    .fontWeight(.semibold)
-                
-                Spacer(minLength: 0)
-                
-                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle.fill")
-                    .font(.title)
-                    .contentTransition(.symbolEffect)
-                    .foregroundStyle(isSelected ? Color.blue : Color.gray.opacity(0.2))
-            }
-            .padding(.vertical, 6)
-            .contentShape(.rect)
-            .onTapGesture {
-                withAnimation(.snappy) {
-                    selectedMethod = isSelected ? nil : method
-                }
-            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("Close"))
         }
     }
 
     // MARK: - Link Input
 
     private var linkInputField: some View {
-        VStack {
-            TextField(String("Link"), text: $linkURL)
-                .textFieldStyle(LinkTextFieldStyle())
+        HStack(spacing: 10) {
+            Image(systemName: "link")
+                .foregroundStyle(SiteTheme.textSecondary)
+            TextField(String(localized: "Subscription link"), text: $linkURL)
                 .textInputAutocapitalization(.never)
                 .keyboardType(.URL)
                 .autocorrectionDisabled()
-            Text("CrackVPN and VPN-X3 subscription links only")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .focused($linkFocused)
+                .submitLabel(.go)
+                .onSubmit { if !isContinueDisabled { importFromString(linkURL) } }
+            if !linkURL.isEmpty {
+                Button {
+                    linkURL = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(SiteTheme.textSecondary)
+                }
+                .buttonStyle(.plain)
+            }
         }
-        .padding(.top, 12)
+        .padding(.horizontal, 16)
+        .frame(height: 52)
+        .background(Color.white.opacity(0.06), in: .rect(cornerRadius: 16))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(linkFocused ? SiteTheme.blue : SiteTheme.border, lineWidth: linkFocused ? 1.5 : 1)
+        )
     }
-    
+
     // MARK: - Continue Button
-    @ViewBuilder
+
     private var continueButton: some View {
-        if #available(iOS 26.0, *) {
-            Button {
-                handleContinue()
-            } label: {
+        Button {
+            importFromString(linkURL)
+        } label: {
+            Group {
                 if isLoading {
-                    ProgressView()
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
+                    ProgressView().tint(.black)
                 } else {
-                    Text("Continue")
-                        .fontWeight(.semibold)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
+                    Label("Add", systemImage: "plus.circle.fill")
                 }
             }
-            .disabled(isContinueDisabled)
-            .buttonStyle(.glassProminent)
-            .geometryGroup()
-        } else {
-            Button {
-                handleContinue()
-            } label: {
-                if isLoading {
-                    ProgressView()
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                } else {
-                    Text("Continue")
-                        .fontWeight(.semibold)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                }
-            }
-            .disabled(isContinueDisabled)
-            .buttonStyle(.borderedProminent)
-            .geometryGroup()
+            .font(.headline)
         }
+        .buttonStyle(SitePrimaryButtonStyle(tint: SiteTheme.green))
+        .opacity(isContinueDisabled && !isLoading ? 0.45 : 1)
+        .disabled(isContinueDisabled)
     }
 
     // MARK: - Actions
@@ -255,15 +211,16 @@ struct AddProxyView: View {
         }
     }
 
-    private func handleContinue() {
-        switch selectedMethod {
-        case .qrCode:
-            showingQRScanner = true
-        case .link:
-            importFromString(linkURL)
-        case .none:
-            break
+    /// Puts the copied link in the field and adds it at once when it is a
+    /// subscription link; otherwise opens the field for typing.
+    private func pasteFromClipboard() {
+        guard let clip = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !clip.isEmpty else {
+            linkFocused = true
+            return
         }
+        linkURL = clip
+        importFromString(clip)
     }
 
     private func importFromString(_ string: String) {
@@ -354,5 +311,47 @@ private struct LinkTextFieldStyle: TextFieldStyle {
         configuration
             .padding(16)
             .background(.gray.opacity(0.1), in: .capsule)
+    }
+}
+
+/// Large colored tile for a way to add a subscription.
+private struct MethodTile: View {
+    let symbol: String
+    let title: String
+    let colors: [Color]
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 14) {
+                Image(systemName: symbol)
+                    .font(.title2.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 46, height: 46)
+                    .background(.white.opacity(0.18), in: .rect(cornerRadius: 14))
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .background(
+                LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing),
+                in: .rect(cornerRadius: 20)
+            )
+            .overlay(RoundedRectangle(cornerRadius: 20).stroke(.white.opacity(0.12)))
+            .shadow(color: colors[0].opacity(0.35), radius: 12, y: 6)
+        }
+        .buttonStyle(PressableTileStyle())
+    }
+}
+
+private struct PressableTileStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.96 : 1)
+            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
     }
 }
