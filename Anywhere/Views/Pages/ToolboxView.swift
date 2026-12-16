@@ -30,9 +30,7 @@ struct ToolboxView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
-                    ForEach(providers, id: \.self) { provider in
-                        ServiceLinksCard(provider: provider, subscription: subscriptionStore.subscriptions.first { $0.provider == provider })
-                    }
+                    helpCard
                     ForEach(ToolSection.allCases.filter { !$0.tools.isEmpty }) { section in
                         VStack(spacing: 0) {
                             SiteSectionTitle(text: section.title)
@@ -69,6 +67,31 @@ struct ToolboxView: View {
         }
     }
 
+    // MARK: - Help
+
+    private var helpCard: some View {
+        let provider = providers.first ?? .crackVPN
+        return VStack(spacing: 0) {
+            SiteSectionTitle(text: String(localized: "Help"))
+                .padding(.horizontal, 20)
+                .padding(.top, 18)
+                .padding(.bottom, 14)
+            Rectangle().fill(SiteTheme.border).frame(height: 1)
+            NavigationLink {
+                InstructionView(provider: provider)
+            } label: {
+                HelpRow(title: String(localized: "Instructions"), subtitle: String(localized: "How to connect in 4 steps"), symbol: "list.number", tint: .green, trailing: "chevron.right")
+            }
+            .buttonStyle(ToolRowButtonStyle())
+            Rectangle().fill(SiteTheme.border).frame(height: 1).padding(.leading, 76)
+            Link(destination: provider.telegramBotURL) {
+                HelpRow(title: String(localized: "Invite a Friend"), subtitle: String(localized: "Your invite link is in the bot"), symbol: "person.2.fill", tint: .orange, trailing: "arrow.up.right")
+            }
+            .buttonStyle(ToolRowButtonStyle())
+        }
+        .siteCard()
+    }
+
     // MARK: - Destinations
 
     @ViewBuilder
@@ -102,67 +125,116 @@ struct ToolboxView: View {
     }
 }
 
-// MARK: - Service links
+// MARK: - Help rows
 
-private struct ServiceLinksCard: View {
-    let provider: ServiceProvider
-    let subscription: Subscription?
-
-    var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 12) {
-                Image(provider.logoImageName)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 28, height: 28)
-                    .clipShape(.rect(cornerRadius: 8))
-                SiteSectionTitle(text: provider.displayName)
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 16)
-            .padding(.bottom, 12)
-            Rectangle().fill(SiteTheme.border).frame(height: 1)
-            LinkRow(title: String(localized: "Renew"), subtitle: String(localized: "Payment on the website"), symbol: "creditcard.fill", tint: provider.tintColor, url: subscription?.paymentURL ?? provider.renewURL)
-            Rectangle().fill(SiteTheme.border).frame(height: 1).padding(.leading, 76)
-            LinkRow(title: String(localized: "Personal Account"), subtitle: provider.websiteURL.host ?? "", symbol: "person.crop.circle.fill", tint: .blue, url: subscription?.accountURL ?? provider.websiteURL)
-            Rectangle().fill(SiteTheme.border).frame(height: 1).padding(.leading, 76)
-            LinkRow(title: String(localized: "Support"), subtitle: String(localized: "VPN support in Telegram"), symbol: "paperplane.fill", tint: .cyan, url: provider.supportURL)
-        }
-        .siteCard()
-    }
-}
-
-private struct LinkRow: View {
+private struct HelpRow: View {
     let title: String
     let subtitle: String
     let symbol: String
     let tint: Color
-    let url: URL
+    let trailing: String
 
     var body: some View {
-        Link(destination: url) {
-            HStack(spacing: 16) {
-                SiteIconTile(symbol: symbol, tint: tint, size: 44)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(title)
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                    Text(subtitle)
+        HStack(spacing: 16) {
+            SiteIconTile(symbol: symbol, tint: tint, size: 44)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                Text(subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(SiteTheme.textSecondary)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: trailing)
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(.white.opacity(0.5))
+                .frame(width: 30, height: 30)
+                .background(SiteTheme.cardRaised, in: .circle)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 14)
+        .contentShape(.rect)
+    }
+}
+
+// MARK: - Instructions
+
+private struct InstructionView: View {
+    let provider: ServiceProvider
+
+    private struct Step: Identifiable {
+        let id: Int
+        let title: String
+        let text: String
+    }
+
+    private var steps: [Step] {
+        [
+            Step(id: 1, title: String(localized: "Get a subscription"),
+                 text: String(localized: "Buy or renew it in the Telegram bot. The bot gives you a subscription link.")),
+            Step(id: 2, title: String(localized: "Add it to the app"),
+                 text: String(localized: "Copy the link and tap + on the Home screen: the app picks it up from the clipboard. You can also scan its QR code.")),
+            Step(id: 3, title: String(localized: "Turn on the VPN"),
+                 text: String(localized: "Tap the big button. The first time, iOS asks to add a VPN configuration: tap Allow.")),
+            Step(id: 4, title: String(localized: "Choose a server"),
+                 text: String(localized: "Auto-select picks the fastest server. You can choose any other in the list.")),
+        ]
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 18) {
+                VStack(spacing: 0) {
+                    SiteSectionTitle(text: String(localized: "Connection"))
+                        .padding(.horizontal, 20)
+                        .padding(.top, 18)
+                        .padding(.bottom, 14)
+                    ForEach(steps) { step in
+                        Rectangle().fill(SiteTheme.border).frame(height: 1)
+                        HStack(alignment: .top, spacing: 14) {
+                            Text("\(step.id)")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.white.opacity(0.8))
+                                .frame(width: 30, height: 30)
+                                .overlay(Circle().stroke(.white.opacity(0.3)))
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(step.title)
+                                    .font(.headline)
+                                    .foregroundStyle(.white)
+                                Text(step.text)
+                                    .font(.subheadline)
+                                    .foregroundStyle(SiteTheme.textSecondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .padding(16)
+                    }
+                }
+                .siteCard()
+
+                VStack(alignment: .leading, spacing: 10) {
+                    SiteSectionTitle(text: String(localized: "Not working?"))
+                    Text("Tap Update on the subscription card, check that the subscription has not expired, and choose another server. If it still does not work, write to support.")
                         .font(.subheadline)
                         .foregroundStyle(SiteTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Link(destination: provider.telegramBotURL) {
+                        Label("Open the Bot", systemImage: "paperplane.fill")
+                    }
+                    .buttonStyle(SitePrimaryButtonStyle(tint: SiteTheme.green))
+                    .padding(.top, 4)
                 }
-                Spacer(minLength: 0)
-                Image(systemName: "arrow.up.right")
-                    .font(.footnote.weight(.bold))
-                    .foregroundStyle(.white.opacity(0.5))
-                    .frame(width: 30, height: 30)
-                    .background(SiteTheme.cardRaised, in: .circle)
+                .siteCard(padding: 20)
             }
             .padding(.horizontal, 16)
-            .padding(.vertical, 14)
-            .contentShape(.rect)
+            .padding(.vertical, 8)
         }
-        .buttonStyle(ToolRowButtonStyle())
+        .scrollIndicators(.hidden)
+        .background(SiteTheme.background.ignoresSafeArea())
+        .navigationTitle(String(localized: "Instructions"))
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
