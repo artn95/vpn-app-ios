@@ -59,14 +59,7 @@ struct DataView: View {
 
     var body: some View {
         NavigationStack {
-            @Bindable var appSettings = appSettings
             Form {
-                Section {
-                    Toggle(isOn: $appSettings.iCloudSyncEnabled) {
-                        TextWithColorfulIcon(title: "iCloud Sync", systemName: "icloud.fill", foregroundStyle: .blue, backgroundStyle: .white.gradient)
-                    }
-                }
-                
                 Section {
                     Button {
                         updateAllSubscriptions()
