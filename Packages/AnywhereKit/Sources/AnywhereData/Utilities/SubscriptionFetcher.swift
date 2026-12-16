@@ -22,6 +22,8 @@ package nonisolated struct SubscriptionFetcher {
         package var announce: String? = nil
         package var supportURL: String? = nil
         package var webPageURL: String? = nil
+        /// The panel's "auto-select" entry (an Xray balancer), if it has one.
+        package var autoSelect: AutoSelectGroup? = nil
 
         package init(configurations: [ProxyConfiguration], stableKeys: [UUID: String] = [:], name: String? = nil, upload: Int64? = nil, download: Int64? = nil, total: Int64? = nil, expire: Date? = nil, iconLight: Data? = nil, iconDark: Data? = nil) {
             self.configurations = configurations
@@ -42,7 +44,38 @@ package nonisolated struct SubscriptionFetcher {
         enriched.announce = parseText(from: response, field: "announce")
         enriched.supportURL = parseLink(from: response, field: "support-url")
         enriched.webPageURL = parseLink(from: response, field: "profile-web-page-url")
+        enriched.autoSelect = await fetchAutoSelect(url: urlString)
         return enriched
+    }
+
+    // MARK: - Auto-select (Xray balancer)
+
+    /// Remnawave gives its "auto-select" entry only in the Xray JSON format
+    /// (an outbound balancer), which the share links do not carry. Ask for
+    /// that format separately and remember the entry's name and servers;
+    /// the app then picks the fastest of them itself. Best effort.
+    private static func fetchAutoSelect(url urlString: String) async -> AutoSelectGroup? {
+        guard let url = URL(string: urlString) else { return nil }
+        var request = URLRequest(url: url, timeoutInterval: 15)
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.setValue("Happ/3.0 Anywhere/3.0", forHTTPHeaderField: "User-Agent")
+        request.setValue(AWCore.getRemnawaveHWID(), forHTTPHeaderField: "x-hwid")
+        for (field, value) in DeviceHeaders.values {
+            request.setValue(value, forHTTPHeaderField: field)
+        }
+        let data: Data
+        do {
+            if AWCore.getAllowInsecure() {
+                let session = URLSession(configuration: .default, delegate: InsecureSessionDelegate(), delegateQueue: nil)
+                defer { session.finishTasksAndInvalidate() }
+                data = try await session.data(for: request).0
+            } else {
+                data = try await URLSession.shared.data(for: request).0
+            }
+        } catch {
+            return nil
+        }
+        return AutoSelectGroup.parse(xrayJSON: data)
     }
 
     private static func parseText(from response: HTTPURLResponse?, field: String) -> String? {

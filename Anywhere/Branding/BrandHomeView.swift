@@ -24,6 +24,7 @@ struct BrandHomeView: View {
     @State private var showingAddSheet = false
     @State private var showingManualAddSheet = false
     @State private var wasStarting = false
+    @AppStorage(AutoSelect.storageKey) private var autoSelectId = ""
 
     // MARK: - State
 
@@ -222,7 +223,19 @@ struct BrandHomeView: View {
             ) {
                 if hasServers {
                     if tunnelController.isManagerReady {
-                        operations.tunnel.toggle()
+                        if !isConnected, !isTransitioning,
+                           let subscription, AutoSelect.isOn(for: subscription, storedId: autoSelectId) {
+                            // Автовыбор: connect to the fastest of its servers.
+                            let members = AutoSelect.members(of: subscription, in: configurationStore.configurations(for: subscription))
+                            Task {
+                                if let best = await AutoSelect.fastest(of: members, latencyCenter: latencyCenter) {
+                                    operations.selection.select(best)
+                                }
+                                operations.tunnel.toggle()
+                            }
+                        } else {
+                            operations.tunnel.toggle()
+                        }
                     } else {
                         Task { await diagnoseVPNUnavailable() }
                     }
@@ -313,9 +326,13 @@ private struct SubscriptionPanel: View {
     @State private var isRefreshing = false
     @State private var refreshError: String?
     @State private var showingDeleteConfirmation = false
+    @State private var isAutoTesting = false
+    @AppStorage(AutoSelect.storageKey) private var autoSelectId = ""
 
     private var provider: ServiceProvider? { subscription.provider }
     private var servers: [ProxyConfiguration] { configurationStore.configurations(for: subscription) }
+    private var autoMembers: [ProxyConfiguration] { AutoSelect.members(of: subscription, in: servers) }
+    private var isAuto: Bool { AutoSelect.isOn(for: subscription, storedId: autoSelectId) && !autoMembers.isEmpty }
 
     private var daysLeft: Int? {
         guard let expire = subscription.expire else { return nil }
@@ -382,13 +399,25 @@ private struct SubscriptionPanel: View {
                 .padding(.top, 12)
                 .padding(.bottom, 4)
 
+                if let group = subscription.autoSelect, !autoMembers.isEmpty {
+                    AutoSelectRow(
+                        name: group.name,
+                        current: proxySelection.selectedConfiguration,
+                        isSelected: isAuto,
+                        isTesting: isAutoTesting,
+                        tint: tint,
+                        action: chooseAutoSelect
+                    )
+                }
+
                 ForEach(servers) { server in
                     ServerRow(
                         server: server,
-                        isSelected: proxySelection.selectedConfiguration?.id == server.id,
+                        isSelected: !isAuto && proxySelection.selectedConfiguration?.id == server.id,
                         latency: latencyCenter.latencyResults[server.id],
                         tint: tint
                     ) {
+                        autoSelectId = ""
                         operations.selection.select(server)
                     }
                 }
@@ -495,6 +524,20 @@ private struct SubscriptionPanel: View {
                         ?? String(localized: "traffic")
                 )
             }
+        }
+    }
+
+    /// Turns on Автовыбор and switches to the fastest of its servers now.
+    private func chooseAutoSelect() {
+        autoSelectId = subscription.id.uuidString
+        guard !isAutoTesting else { return }
+        isAutoTesting = true
+        let members = autoMembers
+        Task {
+            if let best = await AutoSelect.fastest(of: members, latencyCenter: latencyCenter) {
+                operations.selection.select(best)
+            }
+            isAutoTesting = false
         }
     }
 

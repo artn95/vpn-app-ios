@@ -28792,6 +28792,38 @@
         }
       }
     },
+    "Now: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас: %@"
+          }
+        }
+      }
+    },
+    "Picks the fastest server" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Picks the fastest server"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сам выбирает самый быстрый сервер"
+          }
+        }
+      }
+    },
     "Tap to connect" : {
       "localizations" : {
         "en" : {
