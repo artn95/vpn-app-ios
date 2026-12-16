@@ -179,16 +179,6 @@ struct HomeView: View {
         }
     }
     
-    @ViewBuilder
-    private var voyagerMemberCard: some View {
-        VoyagerMemberCard()
-            .listRowInsets(EdgeInsets())
-            .listRowBackground(
-                VoyagerCardBackground()
-                    .clipShape(RoundedRectangle(cornerRadius: 24))
-            )
-            .tag(nil as Page?)
-    }
 }
 
 // MARK: - Previews

@@ -21,12 +21,6 @@ struct ToolboxView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Self.sectionSpacing) {
-                    if settings.showVoyagerCard {
-                        VoyagerMemberCard()
-                            .background(VoyagerCardBackground())
-                            .clipShape(RoundedRectangle(cornerRadius: ToolCard.cornerRadius))
-                    }
-
                     ForEach(ToolSection.allCases) { section in
                         VStack(alignment: .leading, spacing: Self.cardSpacing) {
                             Text(section.title)
