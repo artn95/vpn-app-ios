@@ -209,7 +209,9 @@ struct BrandHomeView: View {
                          : String(localized: "Add CrackVPN or VPN-X3 subscription"))
                         .font(.body.weight(.semibold))
                         .foregroundStyle(.white)
-                        .lineLimit(1)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.85)
+                        .multilineTextAlignment(.leading)
                 }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
