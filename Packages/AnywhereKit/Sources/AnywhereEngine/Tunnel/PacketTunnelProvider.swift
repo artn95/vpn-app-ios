@@ -55,6 +55,9 @@ open nonisolated class PacketTunnelProvider: NEPacketTunnelProvider, @unchecked 
     // MARK: - Tunnel Lifecycle
 
     open override func startTunnel(options: [String : NSObject]? = nil) async throws {
+        if let data = options?["AirX3ActiveConfiguration"] as? Data {
+            AWCore.setActiveConfigurationData(data)
+        }
         switch AWCore.getPowerMode() {
         case .blaze:
             try await startSession()

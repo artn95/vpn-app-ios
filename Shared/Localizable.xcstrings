@@ -29407,6 +29407,22 @@
           }
         }
       }
+    },
+    "The VPN stopped right after starting." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The VPN stopped right after starting."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VPN остановился сразу после запуска."
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

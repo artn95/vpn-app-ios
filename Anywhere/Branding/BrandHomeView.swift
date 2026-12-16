@@ -23,6 +23,7 @@ struct BrandHomeView: View {
     @State private var showingProxiesView = false
     @State private var showingAddSheet = false
     @State private var showingManualAddSheet = false
+    @State private var wasStarting = false
 
     // MARK: - State
 
@@ -96,9 +97,20 @@ struct BrandHomeView: View {
                     .environment(operations)
             }
         }
-        .onChange(of: tunnelController.rawStatus) { old, new in
-            guard new == .disconnected, old == .connecting || old == .reasserting else { return }
-            Task { await showLastDisconnectReason() }
+        .onChange(of: tunnelController.rawStatus) { _, new in
+            switch new {
+            case .connecting, .reasserting:
+                wasStarting = true
+            case .connected:
+                wasStarting = false
+            case .disconnected, .invalid:
+                if wasStarting {
+                    wasStarting = false
+                    Task { await showLastDisconnectReason() }
+                }
+            default:
+                break
+            }
         }
         .alert("VPN Error", isPresented: Binding(
             get: { tunnelController.startError != nil },
@@ -143,9 +155,16 @@ struct BrandHomeView: View {
               let manager = managers.first else { return }
         do {
             try await manager.connection.fetchLastDisconnectError()
+            tunnelController.startError = String(localized: "The VPN stopped right after starting.")
+                + "\n\nApp Group: \(AWCore.Identifier.appGroupSuite)\nExtension: \(AWCore.Identifier.providerBundle)"
         } catch {
             let nsError = error as NSError
-            tunnelController.startError = "\(nsError.localizedDescription) (\(nsError.domain) \(nsError.code))"
+            var text = "\(nsError.localizedDescription) (\(nsError.domain) \(nsError.code))"
+            if let underlying = nsError.userInfo[NSUnderlyingErrorKey] as? NSError {
+                text += "\n\(underlying.localizedDescription) (\(underlying.domain) \(underlying.code))"
+            }
+            tunnelController.startError = text
+                + "\n\nApp Group: \(AWCore.Identifier.appGroupSuite)\nExtension: \(AWCore.Identifier.providerBundle)"
         }
     }
 

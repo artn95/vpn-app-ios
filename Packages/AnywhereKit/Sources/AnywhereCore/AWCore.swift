@@ -999,7 +999,27 @@ nonisolated enum SigningInfo {
         return groups
     }()
 
+    /// App Groups in this process's own code signature (what iOS enforces).
+    static let signedAppGroups: [String] = {
+        typealias CreateFromSelf = @convention(c) (CFAllocator?) -> Unmanaged<AnyObject>?
+        typealias CopyValue = @convention(c) (AnyObject, CFString, UnsafeMutablePointer<Unmanaged<CFError>?>?) -> Unmanaged<AnyObject>?
+        guard let handle = dlopen(nil, RTLD_NOW),
+              let createSym = dlsym(handle, "SecTaskCreateFromSelf"),
+              let copySym = dlsym(handle, "SecTaskCopyValueForEntitlement") else { return [] }
+        let create = unsafeBitCast(createSym, to: CreateFromSelf.self)
+        let copy = unsafeBitCast(copySym, to: CopyValue.self)
+        guard let task = create(nil)?.takeRetainedValue(),
+              let value = copy(task, "com.apple.security.application-groups" as CFString, nil)?.takeRetainedValue(),
+              let groups = value as? [String] else { return [] }
+        return groups
+    }()
+
     static func appGroup(preferred: String) -> String? {
+        let signed = signedAppGroups
+        if !signed.isEmpty {
+            if signed.contains(preferred) { return preferred }
+            return signed.first(where: { $0.lowercased().contains("vpnapp") }) ?? signed.first
+        }
         let groups = profileAppGroups
         if groups.isEmpty || groups.contains(preferred) { return preferred }
         return groups.first(where: { $0.lowercased().contains("vpnapp") }) ?? groups.first

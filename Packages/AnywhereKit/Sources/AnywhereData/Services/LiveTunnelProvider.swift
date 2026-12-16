@@ -80,7 +80,14 @@ package final class LiveTunnelProvider: TunnelProviding {
         try await manager.saveToPreferences()
         try await manager.loadFromPreferences()
         loadedFromPreferences = true
-        try manager.connection.startVPNTunnel()
+        // The server is also handed to the extension directly, so the
+        // tunnel starts even when the shared App Group is not available
+        // (for example in a copy re-signed with another certificate).
+        var options: [String: NSObject] = [:]
+        if let data = AWCore.getActiveConfigurationData() {
+            options["AirX3ActiveConfiguration"] = data as NSData
+        }
+        try manager.connection.startVPNTunnel(options: options)
     }
 
     package func stop(disablingAlwaysOn: Bool) async {
