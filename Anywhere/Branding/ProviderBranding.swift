@@ -19,8 +19,20 @@ extension ServiceProvider {
         }
     }
 
-    /// Where "Renew" leads: the payment page of the personal account.
+    /// Where "Renew" leads when no subscription link is known.
     var renewURL: URL { websiteURL }
+
+    /// Personal-account link that signs the client in by its subscription URL.
+    func autoLoginURL(subscriptionURL: String) -> URL? {
+        switch self {
+        case .crackVPN:
+            var components = URLComponents(string: "https://lk.cracknet.ru/api/auth/sub")
+            components?.queryItems = [URLQueryItem(name: "u", value: subscriptionURL)]
+            return components?.url
+        case .vpnX3:
+            return nil
+        }
+    }
 
     /// VPN support in Telegram (used when the panel sends no support-url).
     var supportURL: URL { telegramBotURL }
@@ -38,6 +50,24 @@ extension Subscription {
     /// The service this subscription belongs to, by the domain of its link.
     var provider: ServiceProvider? {
         ServiceProvider.match(subscriptionURL: url)
+    }
+
+    /// Payment page that opens already signed in: the panel's renew link,
+    /// else its client page, else a sign-in link built from the subscription
+    /// URL, else the provider's site.
+    var paymentURL: URL? {
+        for link in [renewURL, webPageURL] {
+            if let link, let url = URL(string: link) { return url }
+        }
+        return provider?.autoLoginURL(subscriptionURL: url) ?? provider?.renewURL
+    }
+
+    /// Personal account, signed in by the subscription link when possible.
+    var accountURL: URL? {
+        for link in [webPageURL, renewURL] {
+            if let link, let url = URL(string: link) { return url }
+        }
+        return provider?.autoLoginURL(subscriptionURL: url) ?? provider?.websiteURL
     }
 }
 
