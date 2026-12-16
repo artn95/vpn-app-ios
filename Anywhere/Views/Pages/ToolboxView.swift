@@ -31,7 +31,7 @@ struct ToolboxView: View {
             ScrollView {
                 VStack(spacing: 18) {
                     ForEach(providers, id: \.self) { provider in
-                        ServiceLinksCard(provider: provider)
+                        ServiceLinksCard(provider: provider, subscription: subscriptionStore.subscriptions.first { $0.provider == provider })
                     }
                     ForEach(ToolSection.allCases.filter { !$0.tools.isEmpty }) { section in
                         VStack(spacing: 0) {
@@ -106,6 +106,7 @@ struct ToolboxView: View {
 
 private struct ServiceLinksCard: View {
     let provider: ServiceProvider
+    let subscription: Subscription?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -121,9 +122,9 @@ private struct ServiceLinksCard: View {
             .padding(.top, 16)
             .padding(.bottom, 12)
             Rectangle().fill(SiteTheme.border).frame(height: 1)
-            LinkRow(title: String(localized: "Renew"), subtitle: String(localized: "Payment on the website"), symbol: "creditcard.fill", tint: provider.tintColor, url: provider.renewURL)
+            LinkRow(title: String(localized: "Renew"), subtitle: String(localized: "Payment on the website"), symbol: "creditcard.fill", tint: provider.tintColor, url: subscription?.paymentURL ?? provider.renewURL)
             Rectangle().fill(SiteTheme.border).frame(height: 1).padding(.leading, 76)
-            LinkRow(title: String(localized: "Personal Account"), subtitle: provider.websiteURL.host ?? "", symbol: "person.crop.circle.fill", tint: .blue, url: provider.websiteURL)
+            LinkRow(title: String(localized: "Personal Account"), subtitle: provider.websiteURL.host ?? "", symbol: "person.crop.circle.fill", tint: .blue, url: subscription?.accountURL ?? provider.websiteURL)
             Rectangle().fill(SiteTheme.border).frame(height: 1).padding(.leading, 76)
             LinkRow(title: String(localized: "Support"), subtitle: String(localized: "VPN support in Telegram"), symbol: "paperplane.fill", tint: .cyan, url: provider.supportURL)
         }

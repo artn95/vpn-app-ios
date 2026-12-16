@@ -30,6 +30,8 @@ package nonisolated struct Subscription: Identifiable, Codable, SoftDeletable {
     package var webPageURL: String? = nil
     /// The panel's "auto-select" entry, if the subscription has one.
     package var autoSelect: AutoSelectGroup? = nil
+    /// Renew/payment link from the "sub-expire-button-link" header.
+    package var renewURL: String? = nil
 
     package init(id: UUID = UUID(), name: String, url: String, lastUpdate: Date? = nil, upload: Int64? = nil, download: Int64? = nil, total: Int64? = nil, expire: Date? = nil, iconLight: Data? = nil, iconDark: Data? = nil, isNameCustomized: Bool = false, updatedAt: Date = .now) {
         self.id = id
@@ -64,6 +66,7 @@ package nonisolated struct Subscription: Identifiable, Codable, SoftDeletable {
         supportURL = try container.decodeIfPresent(String.self, forKey: .supportURL)
         webPageURL = try container.decodeIfPresent(String.self, forKey: .webPageURL)
         autoSelect = try? container.decodeIfPresent(AutoSelectGroup.self, forKey: .autoSelect)
+        renewURL = try container.decodeIfPresent(String.self, forKey: .renewURL)
         updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt) ?? deletedAt ?? .distantPast
     }
 }

@@ -368,11 +368,11 @@ private struct SubscriptionPanel: View {
                 }
                 if let provider {
                     HStack(spacing: 8) {
-                        Link(destination: provider.renewURL) {
+                        Link(destination: subscription.paymentURL ?? provider.renewURL) {
                             Label("Renew", systemImage: "creditcard.fill")
                         }
                         .buttonStyle(SitePrimaryButtonStyle(tint: tint))
-                        Link(destination: provider.websiteURL) {
+                        Link(destination: subscription.accountURL ?? provider.websiteURL) {
                             Label("Account", systemImage: "person.crop.circle")
                         }
                         .buttonStyle(SiteOutlineButtonStyle())

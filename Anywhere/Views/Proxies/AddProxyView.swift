@@ -324,6 +324,7 @@ struct AddProxyView: View {
                 subscription.supportURL = result.supportURL
                 subscription.webPageURL = result.webPageURL
                 subscription.autoSelect = result.autoSelect
+                subscription.renewURL = result.renewURL
                 if let first = operations.subscriptions.add(subscription, result: result).first {
                     operations.selection.selectIfNone(first)
                 }

@@ -156,6 +156,7 @@ extension SubscriptionStore {
             record.supportURL = result.supportURL
             record.webPageURL = result.webPageURL
             record.autoSelect = result.autoSelect
+            record.renewURL = result.renewURL
             if let name = result.name, !record.isNameCustomized {
                 record.name = name
             }

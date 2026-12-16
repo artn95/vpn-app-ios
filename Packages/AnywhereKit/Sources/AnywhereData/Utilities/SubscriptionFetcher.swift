@@ -24,6 +24,7 @@ package nonisolated struct SubscriptionFetcher {
         package var webPageURL: String? = nil
         /// The panel's "auto-select" entry (an Xray balancer), if it has one.
         package var autoSelect: AutoSelectGroup? = nil
+        package var renewURL: String? = nil
 
         package init(configurations: [ProxyConfiguration], stableKeys: [UUID: String] = [:], name: String? = nil, upload: Int64? = nil, download: Int64? = nil, total: Int64? = nil, expire: Date? = nil, iconLight: Data? = nil, iconDark: Data? = nil) {
             self.configurations = configurations
@@ -45,6 +46,8 @@ package nonisolated struct SubscriptionFetcher {
         enriched.supportURL = parseLink(from: response, field: "support-url")
         enriched.webPageURL = parseLink(from: response, field: "profile-web-page-url")
         enriched.autoSelect = await fetchAutoSelect(url: urlString)
+        // Payment page that signs the client in by the subscription link (no login needed).
+        enriched.renewURL = parseLink(from: response, field: "sub-expire-button-link")
         return enriched
     }
 
