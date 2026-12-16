@@ -14,23 +14,35 @@ struct AboutView: View {
         NavigationStack {
             List {
                 Section {
-                    Link(destination: URL(string: "https://t.me/anywhere_official_group")!) {
-                        HStack {
-                            TextWithColorfulIconAndCustomImage(title: "Join Telegram Group", imageName: "TelegramSymbol", foregroundStyle: .white, backgroundStyle: .blue.gradient)
-                            Spacer()
-                            Image(systemName: "arrow.up.right")
-                                .font(.footnote.bold())
-                                .foregroundStyle(.secondary)
+                    ForEach(ServiceProvider.allCases, id: \.self) { provider in
+                        Link(destination: provider.telegramBotURL) {
+                            HStack(spacing: 12) {
+                                Image(provider.logoImageName)
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 30, height: 30)
+                                    .clipShape(.rect(cornerRadius: 8))
+                                Text(provider.displayName)
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.footnote.bold())
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
+                } header: {
+                    Text("Services")
                 }
-                
+
                 Section {
                     NavigationLink {
                         AcknowledgementsView()
                     } label: {
                         TextWithColorfulIcon(title: "Acknowledgements", systemName: "doc.text.fill", foregroundStyle: .white, backgroundStyle: .gray.gradient)
                     }
+                    Text("AirX3 is based on Anywhere by NodePassProject and is distributed under the GPL-3.0 license.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 } footer: {
                     NavigationLink {
                         AdvancedSettingsView()

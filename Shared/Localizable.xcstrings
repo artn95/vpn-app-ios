@@ -3185,62 +3185,70 @@
       "shouldTranslate" : false
     },
     "Anywhere" : {
-      "shouldTranslate" : false
+      "shouldTranslate" : false,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirX3"
+          }
+        }
+      }
     },
     "Anywhere couldn't connect: %@" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعذر على Anywhere الاتصال: %@"
+            "value" : "تعذر على AirX3 الاتصال: %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere couldn't connect: %@"
+            "value" : "AirX3 couldn't connect: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere no pudo conectarse: %@"
+            "value" : "AirX3 no pudo conectarse: %@"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere نتوانست متصل شود: %@"
+            "value" : "AirX3 نتوانست متصل شود: %@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere не удалось подключиться: %@"
+            "value" : "AirX3 не удалось подключиться: %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere bağlanamadı: %@"
+            "value" : "AirX3 bağlanamadı: %@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere không thể kết nối: %@"
+            "value" : "AirX3 không thể kết nối: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 无法连接：%@"
+            "value" : "AirX3 无法连接：%@"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 無法連接：%@"
+            "value" : "AirX3 無法連接：%@"
           }
         }
       }
@@ -3250,55 +3258,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يستجب Anywhere في الوقت المحدد."
+            "value" : "لم يستجب AirX3 في الوقت المحدد."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere didn't respond in time."
+            "value" : "AirX3 didn't respond in time."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere no respondió a tiempo."
+            "value" : "AirX3 no respondió a tiempo."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere به‌موقع پاسخ نداد."
+            "value" : "AirX3 به‌موقع پاسخ نداد."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere не ответил вовремя."
+            "value" : "AirX3 не ответил вовремя."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere zamanında yanıt vermedi."
+            "value" : "AirX3 zamanında yanıt vermedi."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere không phản hồi kịp thời."
+            "value" : "AirX3 không phản hồi kịp thời."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 未在规定时间内响应。"
+            "value" : "AirX3 未在规定时间内响应。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 未能及時回應。"
+            "value" : "AirX3 未能及時回應。"
           }
         }
       }
@@ -3308,55 +3316,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اكتشاف بوابة Anywhere"
+            "value" : "اكتشاف بوابة AirX3"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Gateway Detection"
+            "value" : "AirX3 Gateway Detection"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Detección de puerta de enlace Anywhere"
+            "value" : "Detección de puerta de enlace AirX3"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تشخیص دروازه Anywhere"
+            "value" : "تشخیص دروازه AirX3"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Обнаружение шлюза Anywhere"
+            "value" : "Обнаружение шлюза AirX3"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Ağ Geçidi Algılama"
+            "value" : "AirX3 Ağ Geçidi Algılama"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Phát hiện cổng mạng Anywhere"
+            "value" : "Phát hiện cổng mạng AirX3"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 网关检测"
+            "value" : "AirX3 网关检测"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 閘道偵測"
+            "value" : "AirX3 閘道偵測"
           }
         }
       }
@@ -3366,55 +3374,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere هو مشروع مستقل وليس تابعًا لأي من الشركات المذكورة أدناه أو معتمدًا أو مدعومًا منها."
+            "value" : "AirX3 هو مشروع مستقل وليس تابعًا لأي من الشركات المذكورة أدناه أو معتمدًا أو مدعومًا منها."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere is an independent project and is not affiliated with, endorsed by, or sponsored by any of the companies listed below."
+            "value" : "AirX3 is an independent project and is not affiliated with, endorsed by, or sponsored by any of the companies listed below."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere es un proyecto independiente y no está afiliado, respaldado ni patrocinado por ninguna de las empresas que se indican a continuación."
+            "value" : "AirX3 es un proyecto independiente y no está afiliado, respaldado ni patrocinado por ninguna de las empresas que se indican a continuación."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere یک پروژه مستقل است و هیچ‌گونه وابستگی، تأیید یا حمایت مالی از سوی شرکت‌های ذکر شده در زیر ندارد."
+            "value" : "AirX3 یک پروژه مستقل است و هیچ‌گونه وابستگی، تأیید یا حمایت مالی از سوی شرکت‌های ذکر شده در زیر ندارد."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere — независимый проект, не связанный ни с одной из перечисленных ниже компаний и не одобренный или спонсируемый ими."
+            "value" : "AirX3 — независимый проект, не связанный ни с одной из перечисленных ниже компаний и не одобренный или спонсируемый ими."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere bağımsız bir projedir ve aşağıda listelenen şirketlerin hiçbiriyle ilişkili değildir, onlar tarafından onaylanmaz veya desteklenmez."
+            "value" : "AirX3 bağımsız bir projedir ve aşağıda listelenen şirketlerin hiçbiriyle ilişkili değildir, onlar tarafından onaylanmaz veya desteklenmez."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere là một dự án độc lập, không liên kết, được xác nhận hay tài trợ bởi bất kỳ công ty nào được liệt kê dưới đây."
+            "value" : "AirX3 là một dự án độc lập, không liên kết, được xác nhận hay tài trợ bởi bất kỳ công ty nào được liệt kê dưới đây."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 是一个独立项目，与以下列出的任何公司无关，未获其认可或赞助。"
+            "value" : "AirX3 是一个独立项目，与以下列出的任何公司无关，未获其认可或赞助。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 是一個獨立項目，與下列任何公司概無關係，亦未獲其認可或贊助。"
+            "value" : "AirX3 是一個獨立項目，與下列任何公司概無關係，亦未獲其認可或贊助。"
           }
         }
       }
@@ -3424,55 +3432,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere غير متصل."
+            "value" : "AirX3 غير متصل."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere is not connected."
+            "value" : "AirX3 is not connected."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere no está conectado."
+            "value" : "AirX3 no está conectado."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere متصل نیست."
+            "value" : "AirX3 متصل نیست."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere не подключён."
+            "value" : "AirX3 не подключён."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere bağlı değil."
+            "value" : "AirX3 bağlı değil."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere chưa kết nối."
+            "value" : "AirX3 chưa kết nối."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 未连接。"
+            "value" : "AirX3 未连接。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 未連接。"
+            "value" : "AirX3 未連接。"
           }
         }
       }
@@ -3482,55 +3490,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يزال Anywhere قيد التحميل. يرجى المحاولة مرة أخرى."
+            "value" : "لا يزال AirX3 قيد التحميل. يرجى المحاولة مرة أخرى."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere is still loading. Please try again."
+            "value" : "AirX3 is still loading. Please try again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere todavía se está cargando. Inténtalo de nuevo."
+            "value" : "AirX3 todavía se está cargando. Inténtalo de nuevo."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere هنوز در حال بارگذاری است. لطفاً دوباره تلاش کنید."
+            "value" : "AirX3 هنوز در حال بارگذاری است. لطفاً دوباره تلاش کنید."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere ещё загружается. Попробуйте снова."
+            "value" : "AirX3 ещё загружается. Попробуйте снова."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere hâlâ yükleniyor. Lütfen tekrar deneyin."
+            "value" : "AirX3 hâlâ yükleniyor. Lütfen tekrar deneyin."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere vẫn đang tải. Vui lòng thử lại."
+            "value" : "AirX3 vẫn đang tải. Vui lòng thử lại."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 仍在加载，请稍后再试。"
+            "value" : "AirX3 仍在加载，请稍后再试。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 仍在載入中，請再試一次。"
+            "value" : "AirX3 仍在載入中，請再試一次。"
           }
         }
       }
@@ -3540,55 +3548,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابط مجموعة قواعد Anywhere MITM"
+            "value" : "رابط مجموعة قواعد AirX3 MITM"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere MITM Rule Set URL"
+            "value" : "AirX3 MITM Rule Set URL"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL del conjunto de reglas Anywhere MITM"
+            "value" : "URL del conjunto de reglas AirX3 MITM"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشانی مجموعه قانون Anywhere MITM"
+            "value" : "نشانی مجموعه قانون AirX3 MITM"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL набора правил Anywhere MITM"
+            "value" : "URL набора правил AirX3 MITM"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere MITM Kural Seti URL'si"
+            "value" : "AirX3 MITM Kural Seti URL'si"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL bộ quy tắc Anywhere MITM"
+            "value" : "URL bộ quy tắc AirX3 MITM"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere MITM 规则列表 URL"
+            "value" : "AirX3 MITM 规则列表 URL"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere MITM 規則集 URL"
+            "value" : "AirX3 MITM 規則集 URL"
           }
         }
       }
@@ -3598,55 +3606,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابط وحدة Anywhere"
+            "value" : "رابط وحدة AirX3"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Module URL"
+            "value" : "AirX3 Module URL"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL del módulo Anywhere"
+            "value" : "URL del módulo AirX3"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشانی ماژول Anywhere"
+            "value" : "نشانی ماژول AirX3"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL модуля Anywhere"
+            "value" : "URL модуля AirX3"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Modül URL'si"
+            "value" : "AirX3 Modül URL'si"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL mô-đun Anywhere"
+            "value" : "URL mô-đun AirX3"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 模块 URL"
+            "value" : "AirX3 模块 URL"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 模組 URL"
+            "value" : "AirX3 模組 URL"
           }
         }
       }
@@ -3656,55 +3664,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابط مجموعة قواعد التوجيه Anywhere"
+            "value" : "رابط مجموعة قواعد التوجيه AirX3"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Routing Rule Set URL"
+            "value" : "AirX3 Routing Rule Set URL"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL del conjunto de reglas de enrutamiento Anywhere"
+            "value" : "URL del conjunto de reglas de enrutamiento AirX3"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشانی مجموعه قانون مسیریابی Anywhere"
+            "value" : "نشانی مجموعه قانون مسیریابی AirX3"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL набора правил маршрутизации Anywhere"
+            "value" : "URL набора правил маршрутизации AirX3"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Yönlendirme Kural Seti URL'si"
+            "value" : "AirX3 Yönlendirme Kural Seti URL'si"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL bộ quy tắc định tuyến Anywhere"
+            "value" : "URL bộ quy tắc định tuyến AirX3"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 路由规则列表 URL"
+            "value" : "AirX3 路由规则列表 URL"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 路由規則集 URL"
+            "value" : "AirX3 路由規則集 URL"
           }
         }
       }
@@ -3714,55 +3722,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager غير متوفر حاليًا."
+            "value" : "AirX3 Voyager غير متوفر حاليًا."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager is currently unavailable."
+            "value" : "AirX3 Voyager is currently unavailable."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager no está disponible en este momento."
+            "value" : "AirX3 Voyager no está disponible en este momento."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager در حال حاضر در دسترس نیست."
+            "value" : "AirX3 Voyager در حال حاضر در دسترس نیست."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager сейчас недоступен."
+            "value" : "AirX3 Voyager сейчас недоступен."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager şu anda kullanılamıyor."
+            "value" : "AirX3 Voyager şu anda kullanılamıyor."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager hiện không khả dụng."
+            "value" : "AirX3 Voyager hiện không khả dụng."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager 暂不可用。"
+            "value" : "AirX3 Voyager 暂不可用。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager 暫時無法使用。"
+            "value" : "AirX3 Voyager 暫時無法使用。"
           }
         }
       }
@@ -3772,55 +3780,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager غير متوفر حاليًا. يُرجى المحاولة مرة أخرى لاحقًا."
+            "value" : "AirX3 Voyager غير متوفر حاليًا. يُرجى المحاولة مرة أخرى لاحقًا."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager is currently unavailable. Please try again later."
+            "value" : "AirX3 Voyager is currently unavailable. Please try again later."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager no está disponible en este momento. Inténtalo de nuevo más tarde."
+            "value" : "AirX3 Voyager no está disponible en este momento. Inténtalo de nuevo más tarde."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید."
+            "value" : "AirX3 Voyager در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager сейчас недоступен. Повторите попытку позже."
+            "value" : "AirX3 Voyager сейчас недоступен. Повторите попытку позже."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."
+            "value" : "AirX3 Voyager şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager hiện không khả dụng. Vui lòng thử lại sau."
+            "value" : "AirX3 Voyager hiện không khả dụng. Vui lòng thử lại sau."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager 暂不可用，请稍后重试。"
+            "value" : "AirX3 Voyager 暂不可用，请稍后重试。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere Voyager 暫時無法使用，請稍後再試。"
+            "value" : "AirX3 Voyager 暫時無法使用，請稍後再試。"
           }
         }
       }
@@ -6583,55 +6591,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أيقونات التطبيق المخصّصة متاحة لأعضاء Anywhere Voyager."
+            "value" : "أيقونات التطبيق المخصّصة متاحة لأعضاء AirX3 Voyager."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Custom app icons are available to Anywhere Voyager members."
+            "value" : "Custom app icons are available to AirX3 Voyager members."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los iconos de app personalizados están disponibles para los miembros de Anywhere Voyager."
+            "value" : "Los iconos de app personalizados están disponibles para los miembros de AirX3 Voyager."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نمادهای سفارشی برنامه برای اعضای Anywhere Voyager در دسترس است."
+            "value" : "نمادهای سفارشی برنامه برای اعضای AirX3 Voyager در دسترس است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пользовательские значки приложения доступны участникам Anywhere Voyager."
+            "value" : "Пользовательские значки приложения доступны участникам AirX3 Voyager."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Özel uygulama simgeleri, Anywhere Voyager üyelerine açıktır."
+            "value" : "Özel uygulama simgeleri, AirX3 Voyager üyelerine açıktır."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Biểu tượng ứng dụng tùy chỉnh dành cho thành viên Anywhere Voyager."
+            "value" : "Biểu tượng ứng dụng tùy chỉnh dành cho thành viên AirX3 Voyager."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自定义 app 图标对 Anywhere Voyager 成员开放。"
+            "value" : "自定义 app 图标对 AirX3 Voyager 成员开放。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自訂 App 圖示只供 Anywhere Voyager 會員使用。"
+            "value" : "自訂 App 圖示只供 AirX3 Voyager 會員使用。"
           }
         }
       }
@@ -6645,55 +6653,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "السمات المخصّصة متاحة لأعضاء Anywhere Voyager."
+            "value" : "السمات المخصّصة متاحة لأعضاء AirX3 Voyager."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Custom themes are available to Anywhere Voyager members."
+            "value" : "Custom themes are available to AirX3 Voyager members."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los temas personalizados están disponibles para los miembros de Anywhere Voyager."
+            "value" : "Los temas personalizados están disponibles para los miembros de AirX3 Voyager."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "پوسته‌های سفارشی برای اعضای Anywhere Voyager در دسترس است."
+            "value" : "پوسته‌های سفارشی برای اعضای AirX3 Voyager در دسترس است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пользовательские темы доступны участникам Anywhere Voyager."
+            "value" : "Пользовательские темы доступны участникам AirX3 Voyager."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Özel temalar, Anywhere Voyager üyelerine açıktır."
+            "value" : "Özel temalar, AirX3 Voyager üyelerine açıktır."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chủ đề tùy chỉnh dành cho thành viên Anywhere Voyager."
+            "value" : "Chủ đề tùy chỉnh dành cho thành viên AirX3 Voyager."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自定义主题对 Anywhere Voyager 成员开放。"
+            "value" : "自定义主题对 AirX3 Voyager 成员开放。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自訂主題只供 Anywhere Voyager 會員使用。"
+            "value" : "自訂主題只供 AirX3 Voyager 會員使用。"
           }
         }
       }
@@ -9092,55 +9100,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "استمتع بميزات Anywhere دون أي قيود."
+            "value" : "استمتع بميزات AirX3 دون أي قيود."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enjoy Anywhere features with no restrictions."
+            "value" : "Enjoy AirX3 features with no restrictions."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Disfruta de las funciones de Anywhere sin restricciones."
+            "value" : "Disfruta de las funciones de AirX3 sin restricciones."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "از ویژگی‌های Anywhere بدون هیچ محدودیتی لذت ببرید."
+            "value" : "از ویژگی‌های AirX3 بدون هیچ محدودیتی لذت ببرید."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пользуйтесь возможностями Anywhere без ограничений."
+            "value" : "Пользуйтесь возможностями AirX3 без ограничений."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere özelliklerini kısıtlama olmadan kullanın."
+            "value" : "AirX3 özelliklerini kısıtlama olmadan kullanın."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tận hưởng các tính năng của Anywhere mà không bị giới hạn."
+            "value" : "Tận hưởng các tính năng của AirX3 mà không bị giới hạn."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "享受无限制的 Anywhere 特色功能。"
+            "value" : "享受无限制的 AirX3 特色功能。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "無限制盡享 Anywhere 的所有功能。"
+            "value" : "無限制盡享 AirX3 的所有功能。"
           }
         }
       }
@@ -12745,55 +12753,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ملف مجموعة قواعد Anywhere MITM غير صالح."
+            "value" : "ملف مجموعة قواعد AirX3 MITM غير صالح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid Anywhere MITM Rule Set File."
+            "value" : "Invalid AirX3 MITM Rule Set File."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archivo del conjunto de reglas Anywhere MITM no válido."
+            "value" : "Archivo del conjunto de reglas AirX3 MITM no válido."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فایل مجموعه قانون Anywhere MITM نامعتبر است."
+            "value" : "فایل مجموعه قانون AirX3 MITM نامعتبر است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недействительный файл набора правил Anywhere MITM."
+            "value" : "Недействительный файл набора правил AirX3 MITM."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz Anywhere MITM Kural Seti Dosyası."
+            "value" : "Geçersiz AirX3 MITM Kural Seti Dosyası."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tệp bộ quy tắc Anywhere MITM không hợp lệ."
+            "value" : "Tệp bộ quy tắc AirX3 MITM không hợp lệ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无效 Anywhere MITM 规则列表文件。"
+            "value" : "无效 AirX3 MITM 规则列表文件。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere MITM 規則集檔案無效。"
+            "value" : "AirX3 MITM 規則集檔案無效。"
           }
         }
       }
@@ -12803,55 +12811,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابط مجموعة قواعد Anywhere MITM غير صالح."
+            "value" : "رابط مجموعة قواعد AirX3 MITM غير صالح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid Anywhere MITM Rule Set URL."
+            "value" : "Invalid AirX3 MITM Rule Set URL."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL del conjunto de reglas Anywhere MITM no válida."
+            "value" : "URL del conjunto de reglas AirX3 MITM no válida."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشانی مجموعه قانون Anywhere MITM نامعتبر است."
+            "value" : "نشانی مجموعه قانون AirX3 MITM نامعتبر است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недействительный URL набора правил Anywhere MITM."
+            "value" : "Недействительный URL набора правил AirX3 MITM."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz Anywhere MITM Kural Seti URL'si."
+            "value" : "Geçersiz AirX3 MITM Kural Seti URL'si."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL bộ quy tắc Anywhere MITM không hợp lệ."
+            "value" : "URL bộ quy tắc AirX3 MITM không hợp lệ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无效 Anywhere MITM 规则列表 URL。"
+            "value" : "无效 AirX3 MITM 规则列表 URL。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere MITM 規則集 URL 無效。"
+            "value" : "AirX3 MITM 規則集 URL 無效。"
           }
         }
       }
@@ -12861,55 +12869,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ملف وحدة Anywhere غير صالح."
+            "value" : "ملف وحدة AirX3 غير صالح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid Anywhere Module File."
+            "value" : "Invalid AirX3 Module File."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archivo de módulo Anywhere no válido."
+            "value" : "Archivo de módulo AirX3 no válido."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فایل ماژول Anywhere نامعتبر است."
+            "value" : "فایل ماژول AirX3 نامعتبر است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недействительный файл модуля Anywhere."
+            "value" : "Недействительный файл модуля AirX3."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz Anywhere Modül Dosyası."
+            "value" : "Geçersiz AirX3 Modül Dosyası."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tệp mô-đun Anywhere không hợp lệ."
+            "value" : "Tệp mô-đun AirX3 không hợp lệ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无效 Anywhere 模块文件。"
+            "value" : "无效 AirX3 模块文件。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 模組檔案無效。"
+            "value" : "AirX3 模組檔案無效。"
           }
         }
       }
@@ -12919,55 +12927,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابط وحدة Anywhere غير صالح."
+            "value" : "رابط وحدة AirX3 غير صالح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid Anywhere Module URL."
+            "value" : "Invalid AirX3 Module URL."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL del módulo Anywhere no válida."
+            "value" : "URL del módulo AirX3 no válida."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشانی ماژول Anywhere نامعتبر است."
+            "value" : "نشانی ماژول AirX3 نامعتبر است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недействительный URL модуля Anywhere."
+            "value" : "Недействительный URL модуля AirX3."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz Anywhere Modül URL'si."
+            "value" : "Geçersiz AirX3 Modül URL'si."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL mô-đun Anywhere không hợp lệ."
+            "value" : "URL mô-đun AirX3 không hợp lệ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无效 Anywhere 模块 URL。"
+            "value" : "无效 AirX3 模块 URL。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 模組 URL 無效。"
+            "value" : "AirX3 模組 URL 無效。"
           }
         }
       }
@@ -12977,55 +12985,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ملف مجموعة قواعد التوجيه Anywhere غير صالح."
+            "value" : "ملف مجموعة قواعد التوجيه AirX3 غير صالح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid Anywhere Routing Rule Set File."
+            "value" : "Invalid AirX3 Routing Rule Set File."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Archivo de conjunto de reglas de enrutamiento Anywhere no válido."
+            "value" : "Archivo de conjunto de reglas de enrutamiento AirX3 no válido."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "فایل مجموعه قانون مسیریابی Anywhere نامعتبر است."
+            "value" : "فایل مجموعه قانون مسیریابی AirX3 نامعتبر است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недействительный файл набора правил маршрутизации Anywhere."
+            "value" : "Недействительный файл набора правил маршрутизации AirX3."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz Anywhere Yönlendirme Kural Seti Dosyası."
+            "value" : "Geçersiz AirX3 Yönlendirme Kural Seti Dosyası."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tệp bộ quy tắc định tuyến Anywhere không hợp lệ."
+            "value" : "Tệp bộ quy tắc định tuyến AirX3 không hợp lệ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无效 Anywhere 路由规则列表文件。"
+            "value" : "无效 AirX3 路由规则列表文件。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 路由規則集檔案無效。"
+            "value" : "AirX3 路由規則集檔案無效。"
           }
         }
       }
@@ -13035,55 +13043,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "رابط مجموعة قواعد التوجيه Anywhere غير صالح."
+            "value" : "رابط مجموعة قواعد التوجيه AirX3 غير صالح."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invalid Anywhere Routing Rule Set URL."
+            "value" : "Invalid AirX3 Routing Rule Set URL."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL del conjunto de reglas de enrutamiento Anywhere no válida."
+            "value" : "URL del conjunto de reglas de enrutamiento AirX3 no válida."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نشانی مجموعه قانون مسیریابی Anywhere نامعتبر است."
+            "value" : "نشانی مجموعه قانون مسیریابی AirX3 نامعتبر است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Недействительный URL набора правил маршрутизации Anywhere."
+            "value" : "Недействительный URL набора правил маршрутизации AirX3."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geçersiz Anywhere Yönlendirme Kural Seti URL'si."
+            "value" : "Geçersiz AirX3 Yönlendirme Kural Seti URL'si."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL bộ quy tắc định tuyến Anywhere không hợp lệ."
+            "value" : "URL bộ quy tắc định tuyến AirX3 không hợp lệ."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "无效 Anywhere 路由规则列表 URL。"
+            "value" : "无效 AirX3 路由规则列表 URL。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere 路由規則集 URL 無效。"
+            "value" : "AirX3 路由規則集 URL 無效。"
           }
         }
       }
@@ -14543,55 +14551,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أدِر بيانات Anywhere الخاصة بك"
+            "value" : "أدِر بيانات AirX3 الخاصة بك"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manage your Anywhere data"
+            "value" : "Manage your AirX3 data"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gestiona tus datos de Anywhere"
+            "value" : "Gestiona tus datos de AirX3"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "داده‌های Anywhere خود را مدیریت کنید"
+            "value" : "داده‌های AirX3 خود را مدیریت کنید"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Управляйте данными Anywhere"
+            "value" : "Управляйте данными AirX3"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere verilerinizi yönetin"
+            "value" : "AirX3 verilerinizi yönetin"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quản lý dữ liệu Anywhere của bạn"
+            "value" : "Quản lý dữ liệu AirX3 của bạn"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "管理你的 Anywhere 数据"
+            "value" : "管理你的 AirX3 数据"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "管理你的 Anywhere 資料"
+            "value" : "管理你的 AirX3 資料"
           }
         }
       }
@@ -16251,55 +16259,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يتم اختيار أي بروكسي. أضف أو اختر بروكسي في Anywhere أولًا."
+            "value" : "لم يتم اختيار أي بروكسي. أضف أو اختر بروكسي في AirX3 أولًا."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No proxy is selected. Add or select a proxy in Anywhere first."
+            "value" : "No proxy is selected. Add or select a proxy in AirX3 first."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hay ningún proxy seleccionado. Añade o selecciona un proxy en Anywhere primero."
+            "value" : "No hay ningún proxy seleccionado. Añade o selecciona un proxy en AirX3 primero."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "هیچ پروکسی‌ای انتخاب نشده است. ابتدا در Anywhere یک پروکسی اضافه یا انتخاب کنید."
+            "value" : "هیچ پروکسی‌ای انتخاب نشده است. ابتدا در AirX3 یک پروکسی اضافه یا انتخاب کنید."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Прокси не выбран. Сначала добавьте или выберите прокси в Anywhere."
+            "value" : "Прокси не выбран. Сначала добавьте или выберите прокси в AirX3."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seçili proxy yok. Önce Anywhere'de bir proxy ekleyin veya seçin."
+            "value" : "Seçili proxy yok. Önce AirX3'de bir proxy ekleyin veya seçin."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chưa chọn proxy. Hãy thêm hoặc chọn một proxy trong Anywhere trước."
+            "value" : "Chưa chọn proxy. Hãy thêm hoặc chọn một proxy trong AirX3 trước."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未选择代理，请先在 Anywhere 中添加或选择一个代理。"
+            "value" : "未选择代理，请先在 AirX3 中添加或选择一个代理。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "未選擇代理。請先在 Anywhere 中加入或選擇代理。"
+            "value" : "未選擇代理。請先在 AirX3 中加入或選擇代理。"
           }
         }
       }
@@ -18753,55 +18761,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "النسخة التجريبية العامة متاحة لأعضاء Anywhere Voyager."
+            "value" : "النسخة التجريبية العامة متاحة لأعضاء AirX3 Voyager."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Public Beta is available to Anywhere Voyager members."
+            "value" : "Public Beta is available to AirX3 Voyager members."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La beta pública está disponible para los miembros de Anywhere Voyager."
+            "value" : "La beta pública está disponible para los miembros de AirX3 Voyager."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "نسخه آزمایشی عمومی برای اعضای Anywhere Voyager در دسترس است."
+            "value" : "نسخه آزمایشی عمومی برای اعضای AirX3 Voyager در دسترس است."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Публичная бета-версия доступна участникам Anywhere Voyager."
+            "value" : "Публичная бета-версия доступна участникам AirX3 Voyager."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Herkese Açık Beta, Anywhere Voyager üyelerine sunulur."
+            "value" : "Herkese Açık Beta, AirX3 Voyager üyelerine sunulur."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bản beta công khai dành cho thành viên Anywhere Voyager."
+            "value" : "Bản beta công khai dành cho thành viên AirX3 Voyager."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "公开测试版对 Anywhere Voyager 成员开放。"
+            "value" : "公开测试版对 AirX3 Voyager 成员开放。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "公開測試版只供 Anywhere Voyager 會員使用。"
+            "value" : "公開測試版只供 AirX3 Voyager 會員使用。"
           }
         }
       }
@@ -22601,55 +22609,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يضبط الوضع الذي يعمل به Anywhere."
+            "value" : "يضبط الوضع الذي يعمل به AirX3."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sets the mode Anywhere runs in."
+            "value" : "Sets the mode AirX3 runs in."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Establece el modo en el que funciona Anywhere."
+            "value" : "Establece el modo en el que funciona AirX3."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حالتی را که Anywhere در آن کار می‌کند تنظیم می‌کند."
+            "value" : "حالتی را که AirX3 در آن کار می‌کند تنظیم می‌کند."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Устанавливает режим работы Anywhere."
+            "value" : "Устанавливает режим работы AirX3."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere’in çalışacağı modu ayarlar."
+            "value" : "AirX3’in çalışacağı modu ayarlar."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đặt chế độ hoạt động của Anywhere."
+            "value" : "Đặt chế độ hoạt động của AirX3."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设置 Anywhere 的运行模式。"
+            "value" : "设置 AirX3 的运行模式。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "設定 Anywhere 的運作模式。"
+            "value" : "設定 AirX3 的運作模式。"
           }
         }
       }
@@ -25211,55 +25219,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الوضع الذي ينتقل إليه Anywhere عند الاتصال بكل SSID."
+            "value" : "الوضع الذي ينتقل إليه AirX3 عند الاتصال بكل SSID."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The mode Anywhere switches to when connected to each SSID."
+            "value" : "The mode AirX3 switches to when connected to each SSID."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El modo al que cambia Anywhere al conectarse a cada SSID."
+            "value" : "El modo al que cambia AirX3 al conectarse a cada SSID."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حالتی که Anywhere هنگام اتصال به هر SSID به آن تغییر می‌کند."
+            "value" : "حالتی که AirX3 هنگام اتصال به هر SSID به آن تغییر می‌کند."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Режим, на который Anywhere переключается при подключении к каждому SSID."
+            "value" : "Режим, на который AirX3 переключается при подключении к каждому SSID."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere’in her bir SSID’ye bağlanıldığında geçtiği mod."
+            "value" : "AirX3’in her bir SSID’ye bağlanıldığında geçtiği mod."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chế độ mà Anywhere chuyển sang khi kết nối với từng SSID."
+            "value" : "Chế độ mà AirX3 chuyển sang khi kết nối với từng SSID."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "连接到各个 SSID 时，Anywhere 切换到的模式。"
+            "value" : "连接到各个 SSID 时，AirX3 切换到的模式。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "連接各個 SSID 時，Anywhere 切換至的模式。"
+            "value" : "連接各個 SSID 時，AirX3 切換至的模式。"
           }
         }
       }
@@ -25269,55 +25277,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الوضع الذي ينتقل إليه Anywhere عند استخدام البيانات الخلوية."
+            "value" : "الوضع الذي ينتقل إليه AirX3 عند استخدام البيانات الخلوية."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The mode Anywhere switches to when using cellular data."
+            "value" : "The mode AirX3 switches to when using cellular data."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El modo al que cambia Anywhere cuando se usan datos móviles."
+            "value" : "El modo al que cambia AirX3 cuando se usan datos móviles."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "حالتی که Anywhere هنگام استفاده از داده تلفن همراه به آن تغییر می‌کند."
+            "value" : "حالتی که AirX3 هنگام استفاده از داده تلفن همراه به آن تغییر می‌کند."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Режим, на который Anywhere переключается при использовании сотовых данных."
+            "value" : "Режим, на который AirX3 переключается при использовании сотовых данных."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anywhere’in hücresel veri kullanılırken geçtiği mod."
+            "value" : "AirX3’in hücresel veri kullanılırken geçtiği mod."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chế độ mà Anywhere chuyển sang khi sử dụng dữ liệu di động."
+            "value" : "Chế độ mà AirX3 chuyển sang khi sử dụng dữ liệu di động."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用蜂窝数据时，Anywhere 切换到的模式。"
+            "value" : "使用蜂窝数据时，AirX3 切换到的模式。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用流動數據時，Anywhere 切換至的模式。"
+            "value" : "使用流動數據時，AirX3 切換至的模式。"
           }
         }
       }
@@ -25559,55 +25567,55 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إعدادات VPN غير جاهزة. افتح Anywhere مرة واحدة لإكمال الإعداد."
+            "value" : "إعدادات VPN غير جاهزة. افتح AirX3 مرة واحدة لإكمال الإعداد."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The VPN configuration isn't ready. Open Anywhere once to finish setting it up."
+            "value" : "The VPN configuration isn't ready. Open AirX3 once to finish setting it up."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La configuración de la VPN no está lista. Abre Anywhere una vez para terminar de configurarla."
+            "value" : "La configuración de la VPN no está lista. Abre AirX3 una vez para terminar de configurarla."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "پیکربندی VPN آماده نیست. یک بار Anywhere را باز کنید تا راه‌اندازی کامل شود."
+            "value" : "پیکربندی VPN آماده نیست. یک بار AirX3 را باز کنید تا راه‌اندازی کامل شود."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Конфигурация VPN не готова. Откройте Anywhere один раз, чтобы завершить настройку."
+            "value" : "Конфигурация VPN не готова. Откройте AirX3 один раз, чтобы завершить настройку."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "VPN yapılandırması hazır değil. Kurulumu tamamlamak için Anywhere'i bir kez açın."
+            "value" : "VPN yapılandırması hazır değil. Kurulumu tamamlamak için AirX3'i bir kez açın."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cấu hình VPN chưa sẵn sàng. Hãy mở Anywhere một lần để hoàn tất thiết lập."
+            "value" : "Cấu hình VPN chưa sẵn sàng. Hãy mở AirX3 một lần để hoàn tất thiết lập."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "VPN 配置尚未就绪，请先打开一次 Anywhere 完成设置。"
+            "value" : "VPN 配置尚未就绪，请先打开一次 AirX3 完成设置。"
           }
         },
         "zh-HK" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "VPN 設定尚未準備就緒。請先打開 Anywhere 一次以完成設定。"
+            "value" : "VPN 設定尚未準備就緒。請先打開 AirX3 一次以完成設定。"
           }
         }
       }
@@ -29033,6 +29041,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Только ссылки на подписки CrackVPN и VPN-X3"
+          }
+        }
+      }
+    },
+    "Services" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Services"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервисы"
+          }
+        }
+      }
+    },
+    "AirX3 is based on Anywhere by NodePassProject and is distributed under the GPL-3.0 license." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirX3 is based on Anywhere by NodePassProject and is distributed under the GPL-3.0 license."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirX3 основан на Anywhere от NodePassProject и распространяется по лицензии GPL-3.0."
           }
         }
       }
