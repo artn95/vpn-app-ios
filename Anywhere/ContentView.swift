@@ -48,7 +48,7 @@ struct ContentView: View {
                 #if DEBUG
                 // Screenshot demo: a sample subscription with a few servers.
                 if UserDefaults.standard.bool(forKey: "AirX3Demo"), subscriptionStoreIsEmpty {
-                    let subscription = Subscription(name: "CrackVPN", url: "https://sub.cracknet.ru/sub/demo")
+                    let subscription = Subscription(name: "CrackVPN", url: "https://sub.cracknet.ru/sub/demo", upload: 12_000_000, download: 830_000_000, total: 0, expire: Calendar.current.date(byAdding: .day, value: 22, to: .now))
                     let names = ["🇪🇺 Автовыбор", "🇳🇱 Амстердам №1", "🇳🇱 Амстердам №2", "🇩🇪 Германия", "🇺🇸 США", "🇫🇮 Финляндия"]
                     let servers = names.enumerated().map { index, name in
                         ProxyConfiguration(name: name, serverAddress: "203.0.113.\(index + 1)", serverPort: 443, outbound: .socks5(SOCKS5Configuration()))
