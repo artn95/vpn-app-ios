@@ -20,10 +20,10 @@ extension ServiceProvider {
     }
 
     /// Where "Renew" leads when no subscription link is known.
-    var renewURL: URL { websiteURL }
+    nonisolated var renewURL: URL { websiteURL }
 
     /// Personal-account link that signs the client in by its subscription URL.
-    func autoLoginURL(subscriptionURL: String) -> URL? {
+    nonisolated func autoLoginURL(subscriptionURL: String) -> URL? {
         switch self {
         case .crackVPN:
             var components = URLComponents(string: "https://lk.cracknet.ru/api/auth/sub")
