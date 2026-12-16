@@ -46,7 +46,7 @@ struct ToolboxView: View {
                 .padding(.horizontal, Self.horizontalPadding)
             }
             .containerBackground(.clear, for: .navigation)
-            .navigationTitle("Toolbox")
+            .navigationTitle("Settings")
         }
         .background(
             BackgroundGradient()

@@ -18,7 +18,8 @@ struct ContentView: View {
     @Environment(ConfigurationStore.self) private var configurationStore
     @Environment(ChainStore.self) private var chainStore
     @Environment(DeepLinkManager.self) private var deepLinkManager
-    @State private var showingOnboarding = !AWCore.getOnboardingCompleted()
+    // The onboarding pages are skipped: defaults are applied on first launch.
+    @State private var showingOnboarding = false
     @State private var showingDeepLinkAddSheet = false
     @State private var showingManualAddSheet = false
     @State private var pendingDeepLinkURL: String?
@@ -37,6 +38,13 @@ struct ContentView: View {
     var body: some View {
         HomeView()
             .providerBranding()
+            .task {
+                guard !AWCore.getOnboardingCompleted() else { return }
+                if let country = CountryBypassCatalog.shared.suggestedCountryCode() {
+                    operations.routingRuleSets.setBypassCountryCode(country)
+                }
+                AWCore.setOnboardingCompleted(true)
+            }
             .sheet(isPresented: $showingOnboarding) {
                 OnboardingView()
                     .environment(settings)

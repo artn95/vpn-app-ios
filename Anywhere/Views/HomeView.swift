@@ -11,174 +11,21 @@ import AnywhereCore
 import AnywhereData
 
 struct HomeView: View {
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    private enum Tab: Hashable { case home, settings }
 
-    @State private var selectedPage: Page? = .launchpad
-    @State private var preferredColumn = NavigationSplitViewColumn.detail
+    @State private var selectedTab = Tab.home
 
+    // Two tabs only: the main screen and the settings (toolbox).
     var body: some View {
-        if horizontalSizeClass != .compact, UIDevice.current.userInterfaceIdiom == .phone {
-            // Workaround for buggy .sidebarAdaptable
-            // See https://developer.apple.com/forums/thread/848401
-            NavigationSplitView(preferredCompactColumn: $preferredColumn) {
-                List(selection: $selectedPage) {
-                    Section {
-                        Label(Page.launchpad.name, systemImage: Page.launchpad.symbol)
-                            .tag(Page.launchpad)
-                        Label(Page.dashboard.name, systemImage: Page.dashboard.symbol)
-                            .tag(Page.dashboard)
-                        Label(Page.toolbox.name, systemImage: Page.toolbox.symbol)
-                            .tag(Page.toolbox)
-                    }
-
-                    Section("App") {
-                        Label(Page.energy.name, systemImage: Page.energy.symbol)
-                            .tag(Page.energy)
-                        Label(Page.data.name, systemImage: Page.data.symbol)
-                            .tag(Page.data)
-                        Label(Page.personalization.name, systemImage: Page.personalization.symbol)
-                            .tag(Page.personalization)
-                    }
-
-                    Section("VPN") {
-                        Label(Page.tunnel.name, systemImage: Page.tunnel.symbol)
-                            .tag(Page.tunnel)
-                        Label(Page.purify.name, systemImage: Page.purify.symbol)
-                            .tag(Page.purify)
-                        Label(Page.routing.name, systemImage: Page.routing.symbol)
-                            .tag(Page.routing)
-                        Label(Page.mitm.name, systemImage: Page.mitm.symbol)
-                            .tag(Page.mitm)
-                        Label(Page.modules.name, systemImage: Page.modules.symbol)
-                            .tag(Page.modules)
-                    }
-
-                    Section("Security") {
-                        Label(Page.certificates.name, systemImage: Page.certificates.symbol)
-                            .tag(Page.certificates)
-                        Label(Page.scenes.name, systemImage: Page.scenes.symbol)
-                            .tag(Page.scenes)
-                    }
-
-                    Section("More") {
-                        Label(Page.diagnosis.name, systemImage: Page.diagnosis.symbol)
-                            .tag(Page.diagnosis)
-                        Label(Page.about.name, systemImage: Page.about.symbol)
-                            .tag(Page.about)
-                    }
-                }
-            } detail: {
-                switch selectedPage {
-                case .launchpad, nil:
-                    LaunchpadView()
-                case .dashboard:
-                    DashboardView()
-                case .toolbox:
-                    ToolboxView()
-                case .energy:
-                    EnergyView()
-                case .data:
-                    DataView()
-                case .personalization:
-                    PersonalizationView()
-                case .tunnel:
-                    TunnelView()
-                case .purify:
-                    PurifyView()
-                case .routing:
-                    RoutingView()
-                case .mitm:
-                    MITMView()
-                case .modules:
-                    ModulesView()
-                case .certificates:
-                    CertificatesView()
-                case .scenes:
-                    ScenesView()
-                case .diagnosis:
-                    DiagnosisView()
-                case .about:
-                    AboutView()
-                }
+        TabView(selection: $selectedTab) {
+            SwiftUI.Tab("Home", systemImage: "house.fill", value: Tab.home) {
+                LaunchpadView()
             }
-        } else {
-            TabView(selection: $selectedPage) {
-                Tab(Page.launchpad.name, systemImage: Page.launchpad.symbol, value: Page.launchpad) {
-                    LaunchpadView()
-                }
-                Tab(Page.dashboard.name, systemImage: Page.dashboard.symbol, value: Page.dashboard) {
-                    DashboardView()
-                }
-                Tab(Page.toolbox.name, systemImage: Page.toolbox.symbol, value: Page.toolbox) {
-                    ToolboxView()
-                }
-                
-                if horizontalSizeClass != .compact {
-                    TabSection {
-                        Tab(Page.energy.name, systemImage: Page.energy.symbol, value: Page.energy) {
-                            EnergyView()
-                        }
-                        Tab(Page.data.name, systemImage: Page.data.symbol, value: Page.data) {
-                            DataView()
-                        }
-                        Tab(Page.personalization.name, systemImage: Page.personalization.symbol, value: Page.personalization) {
-                            PersonalizationView()
-                        }
-                    } header: {
-                        Text("App")
-                    }
-                    .tabPlacement(.sidebarOnly)
-                    
-                    TabSection {
-                        Tab(Page.tunnel.name, systemImage: Page.tunnel.symbol, value: Page.tunnel) {
-                            TunnelView()
-                        }
-                        Tab(Page.purify.name, systemImage: Page.purify.symbol, value: Page.purify) {
-                            PurifyView()
-                        }
-                        Tab(Page.routing.name, systemImage: Page.routing.symbol, value: Page.routing) {
-                            RoutingView()
-                        }
-                        Tab(Page.mitm.name, systemImage: Page.mitm.symbol, value: Page.mitm) {
-                            MITMView()
-                        }
-                        Tab(Page.modules.name, systemImage: Page.modules.symbol, value: Page.modules) {
-                            ModulesView()
-                        }
-                    } header: {
-                        Text("VPN")
-                    }
-                    .tabPlacement(.sidebarOnly)
-                    
-                    TabSection {
-                        Tab(Page.certificates.name, systemImage: Page.certificates.symbol, value: Page.certificates) {
-                            CertificatesView()
-                        }
-                        Tab(Page.scenes.name, systemImage: Page.scenes.symbol, value: Page.scenes) {
-                            ScenesView()
-                        }
-                    } header: {
-                        Text("Security")
-                    }
-                    .tabPlacement(.sidebarOnly)
-                    
-                    TabSection {
-                        Tab(Page.diagnosis.name, systemImage: Page.diagnosis.symbol, value: Page.diagnosis) {
-                            DiagnosisView()
-                        }
-                        Tab(Page.about.name, systemImage: Page.about.symbol, value: Page.about) {
-                            AboutView()
-                        }
-                    } header: {
-                        Text("More")
-                    }
-                    .tabPlacement(.sidebarOnly)
-                }
+            SwiftUI.Tab("Settings", systemImage: "gearshape.fill", value: Tab.settings) {
+                ToolboxView()
             }
-            .tabViewStyle(.sidebarAdaptable)
         }
     }
-    
 }
 
 // MARK: - Previews
