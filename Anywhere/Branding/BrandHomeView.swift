@@ -372,8 +372,8 @@ private struct SubscriptionPanel: View {
                             Label("Renew", systemImage: "creditcard.fill")
                         }
                         .buttonStyle(SitePrimaryButtonStyle(tint: tint))
-                        Link(destination: subscription.accountURL ?? provider.websiteURL) {
-                            Label("Account", systemImage: "person.crop.circle")
+                        Link(destination: provider.telegramBotURL) {
+                            Label("Bot", systemImage: "paperplane.fill")
                         }
                         .buttonStyle(SiteOutlineButtonStyle())
                         Link(destination: subscription.supportURL.flatMap(URL.init(string:)) ?? provider.supportURL) {
