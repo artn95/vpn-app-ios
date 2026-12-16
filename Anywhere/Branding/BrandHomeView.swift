@@ -62,10 +62,9 @@ struct BrandHomeView: View {
             background
 
             ScrollView {
-                VStack(spacing: 24) {
+                VStack(spacing: 16) {
                     header
                     connectSection
-                        .padding(.top, 4)
                     if let subscription {
                         SubscriptionPanel(subscription: subscription, tint: tint)
                     } else {
@@ -97,6 +96,10 @@ struct BrandHomeView: View {
                     .environment(operations)
             }
         }
+        .onChange(of: tunnelController.rawStatus) { old, new in
+            guard new == .disconnected, old == .connecting || old == .reasserting else { return }
+            Task { await showLastDisconnectReason() }
+        }
         .alert("VPN Error", isPresented: Binding(
             get: { tunnelController.startError != nil },
             set: { if !$0 { tunnelController.startError = nil } }
@@ -104,6 +107,18 @@ struct BrandHomeView: View {
             Button("OK") { tunnelController.startError = nil }
         } message: {
             Text(tunnelController.startError ?? "")
+        }
+    }
+
+    /// Shows why the system stopped the tunnel while it was starting.
+    private func showLastDisconnectReason() async {
+        guard let managers = try? await NETunnelProviderManager.loadAllFromPreferences(),
+              let manager = managers.first else { return }
+        do {
+            try await manager.connection.fetchLastDisconnectError()
+        } catch {
+            let nsError = error as NSError
+            tunnelController.startError = "\(nsError.localizedDescription) (\(nsError.domain) \(nsError.code))"
         }
     }
 
@@ -128,11 +143,11 @@ struct BrandHomeView: View {
             Image(brand.logoImageName)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 44, height: 44)
-                .clipShape(.rect(cornerRadius: 12))
-                .overlay(RoundedRectangle(cornerRadius: 12).stroke(SiteTheme.border))
+                .frame(width: 36, height: 36)
+                .clipShape(.rect(cornerRadius: 10))
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(SiteTheme.border))
             Text(brand.name)
-                .font(.title2.weight(.bold))
+                .font(.title3.weight(.bold))
                 .foregroundStyle(.white)
             Spacer(minLength: 0)
             Button {
@@ -141,7 +156,7 @@ struct BrandHomeView: View {
                 Image(systemName: "plus")
                     .font(.headline.weight(.bold))
                     .foregroundStyle(tint)
-                    .frame(width: 44, height: 44)
+                    .frame(width: 38, height: 38)
                     .background(SiteTheme.card, in: .circle)
                     .overlay(Circle().stroke(SiteTheme.border))
             }
@@ -153,7 +168,7 @@ struct BrandHomeView: View {
     // MARK: - Connect
 
     private var connectSection: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 10) {
             ConnectButton(
                 isConnected: isConnected,
                 isTransitioning: isTransitioning,
@@ -169,7 +184,7 @@ struct BrandHomeView: View {
 
             VStack(spacing: 4) {
                 Text(hasServers ? tunnelController.status.localizedText : String(localized: "Add a subscription to connect"))
-                    .font(.title3.weight(.semibold))
+                    .font(.headline)
                     .foregroundStyle(.white)
                 if isConnected {
                     Text(proxySelection.selectedConfiguration.map { ServerName($0.name).title } ?? String(localized: "Your traffic is protected"))
@@ -264,35 +279,34 @@ private struct SubscriptionPanel: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 18) {
+            VStack(alignment: .leading, spacing: 12) {
                 titleRow
                 if subscription.expire != nil || used != nil {
                     statsRow
                 }
                 if let provider {
-                    VStack(spacing: 10) {
+                    HStack(spacing: 8) {
                         Link(destination: provider.telegramBotURL) {
                             Label("Renew", systemImage: "paperplane.fill")
                         }
                         .buttonStyle(SitePrimaryButtonStyle(tint: tint))
-                        HStack(spacing: 10) {
-                            Link(destination: provider.websiteURL) {
-                                Label("Account", systemImage: "person.crop.circle")
-                            }
-                            .buttonStyle(SiteOutlineButtonStyle())
-                            Link(destination: provider.telegramBotURL) {
-                                Label("Support", systemImage: "bubble.left.and.bubble.right")
-                            }
-                            .buttonStyle(SiteOutlineButtonStyle())
+                        Link(destination: provider.websiteURL) {
+                            Label("Account", systemImage: "person.crop.circle")
                         }
+                        .buttonStyle(SiteOutlineButtonStyle())
+                        Link(destination: provider.telegramBotURL) {
+                            Label("Support", systemImage: "bubble.left.and.bubble.right")
+                        }
+                        .buttonStyle(SiteOutlineButtonStyle())
                     }
+                    .labelStyle(CompactLabelStyle())
                 }
             }
-            .padding(20)
+            .padding(16)
 
             Rectangle().fill(SiteTheme.border).frame(height: 1)
 
-            VStack(spacing: 6) {
+            VStack(spacing: 2) {
                 HStack {
                     SiteSectionTitle(text: String(localized: "Servers"))
                     Button {
@@ -304,9 +318,9 @@ private struct SubscriptionPanel: View {
                     }
                     .accessibilityLabel(Text("Test Latency"))
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 16)
-                .padding(.bottom, 6)
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .padding(.bottom, 4)
 
                 ForEach(servers) { server in
                     ServerRow(
@@ -338,9 +352,9 @@ private struct SubscriptionPanel: View {
             Image(provider?.logoImageName ?? "Logo-AirX3")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 48, height: 48)
-                .clipShape(.rect(cornerRadius: 13))
-                .overlay(RoundedRectangle(cornerRadius: 13).stroke(SiteTheme.border))
+                .frame(width: 40, height: 40)
+                .clipShape(.rect(cornerRadius: 11))
+                .overlay(RoundedRectangle(cornerRadius: 11).stroke(SiteTheme.border))
             VStack(alignment: .leading, spacing: 3) {
                 Text(subscription.name)
                     .font(.headline)
@@ -357,7 +371,7 @@ private struct SubscriptionPanel: View {
                     .foregroundStyle(.white)
                     .rotationEffect(.degrees(isRefreshing ? 360 : 0))
                     .animation(isRefreshing ? .linear(duration: 0.8).repeatForever(autoreverses: false) : .default, value: isRefreshing)
-                    .frame(width: 42, height: 42)
+                    .frame(width: 36, height: 36)
                     .background(SiteTheme.cardRaised, in: .circle)
             }
             .disabled(isRefreshing)
@@ -417,16 +431,16 @@ private struct ServerRow: View {
             HStack(spacing: 14) {
                 Group {
                     if let flag = name.flag {
-                        Text(flag).font(.system(size: 30))
+                        Text(flag).font(.system(size: 24))
                     } else {
                         Image(systemName: "globe.europe.africa.fill")
                             .font(.title2)
                             .foregroundStyle(tint)
                     }
                 }
-                .frame(width: 40)
+                .frame(width: 32)
                 Text(name.title)
-                    .font(.body.weight(isSelected ? .semibold : .regular))
+                    .font(.subheadline.weight(isSelected ? .semibold : .regular))
                     .foregroundStyle(.white)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -435,12 +449,12 @@ private struct ServerRow: View {
                     LatencyLabel(latency: latency)
                 }
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .font(.title2)
+                    .font(.title3)
                     .foregroundStyle(isSelected ? tint : .white.opacity(0.3))
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 14)
-            .background(isSelected ? tint.opacity(0.14) : .clear, in: .rect(cornerRadius: 18))
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .background(isSelected ? tint.opacity(0.14) : .clear, in: .rect(cornerRadius: 14))
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -462,19 +476,19 @@ private struct ConnectButton: View {
             ZStack {
                 Circle()
                     .fill(tint.opacity(isConnected ? 0.18 : 0.06))
-                    .frame(width: 230, height: 230)
+                    .frame(width: 168, height: 168)
                 Circle()
                     .stroke(
                         AngularGradient(colors: [tint, tint.opacity(0.2), tint], center: .center),
                         lineWidth: 3
                     )
-                    .frame(width: 200, height: 200)
+                    .frame(width: 146, height: 146)
                     .opacity(isConnected ? 1 : 0.5)
                 if isTransitioning {
                     Circle()
                         .trim(from: 0, to: 0.25)
                         .stroke(tint, style: StrokeStyle(lineWidth: 5, lineCap: .round))
-                        .frame(width: 200, height: 200)
+                        .frame(width: 146, height: 146)
                         .rotationEffect(.degrees(spin ? 360 : 0))
                         .onAppear {
                             withAnimation(.linear(duration: 1).repeatForever(autoreverses: false)) { spin = true }
@@ -487,10 +501,10 @@ private struct ConnectButton: View {
                         ? AnyShapeStyle(LinearGradient(colors: [tint, tint.opacity(0.7)], startPoint: .top, endPoint: .bottom))
                         : AnyShapeStyle(Color.white.opacity(0.07))
                     )
-                    .frame(width: 168, height: 168)
+                    .frame(width: 122, height: 122)
                     .shadow(color: tint.opacity(isConnected ? 0.7 : 0), radius: 30)
                 Image(systemName: "power")
-                    .font(.system(size: 58, weight: .semibold))
+                    .font(.system(size: 42, weight: .semibold))
                     .foregroundStyle(isConnected ? .white : .white.opacity(0.85))
             }
             .contentShape(.circle)
@@ -498,5 +512,16 @@ private struct ConnectButton: View {
         .buttonStyle(.plain)
         .sensoryFeedback(.impact, trigger: isConnected)
         .accessibilityLabel(Text(isConnected ? "Disconnect" : "Connect"))
+    }
+}
+
+
+/// Icon above a short title, for three buttons in one row.
+private struct CompactLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 5) {
+            configuration.icon.font(.footnote)
+            configuration.title
+        }
     }
 }

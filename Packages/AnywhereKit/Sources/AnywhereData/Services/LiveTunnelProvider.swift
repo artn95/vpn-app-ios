@@ -11,7 +11,7 @@ import AnywhereCore
 
 @MainActor
 package final class LiveTunnelProvider: TunnelProviding {
-    package static let providerBundleIdentifier = "ru.cracknet.vpnapp.Network-Extension"
+    package static let providerBundleIdentifier = AWCore.Identifier.providerBundle
 
     private var manager: NETunnelProviderManager?
     private var loadedFromPreferences = false
@@ -54,7 +54,7 @@ package final class LiveTunnelProvider: TunnelProviding {
 
         let tunnelProtocol = NETunnelProviderProtocol()
         tunnelProtocol.providerBundleIdentifier = Self.providerBundleIdentifier
-        tunnelProtocol.serverAddress = "Anywhere"
+        tunnelProtocol.serverAddress = "AirX3"
         #if !os(tvOS)
         tunnelProtocol.includeAllNetworks = request.includeAllNetworks
         tunnelProtocol.excludeLocalNetworks = request.excludeLocalNetworks
@@ -64,7 +64,7 @@ package final class LiveTunnelProvider: TunnelProviding {
         #endif
 
         manager.protocolConfiguration = tunnelProtocol
-        manager.localizedDescription = "Anywhere"
+        manager.localizedDescription = "AirX3"
         manager.isEnabled = true
 
         if request.alwaysOn {

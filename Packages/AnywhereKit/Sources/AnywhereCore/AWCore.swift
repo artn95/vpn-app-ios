@@ -23,8 +23,12 @@ package nonisolated enum AWCore {
         package static let iCloudContainer = "iCloud.ru.cracknet.vpnapp"
         #else
         package static let bundle = "ru.cracknet.vpnapp"
-        package static let providerBundle = "\(bundle).Network-Extension"
-        package static let appGroupSuite = "group.\(bundle)"
+        /// The packet-tunnel extension's bundle id. Re-signing tools often
+        /// change bundle ids, so the id is read from the installed app.
+        package static let providerBundle = SigningInfo.packetTunnelBundleID ?? "\(bundle).Network-Extension"
+        /// The App Group shared by the app and the extension. Read from the
+        /// provisioning profile so that a re-signed copy uses its own group.
+        package static let appGroupSuite = SigningInfo.appGroup(preferred: "group.\(bundle)") ?? "group.\(bundle)"
         package static let iCloudContainer = "iCloud.\(bundle)"
         #endif
         package static let errorDomain = bundle
@@ -974,4 +978,47 @@ private enum HWIDKeychain {
         add[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
         SecItemAdd(add as CFDictionary, nil)
     }
+}
+
+
+// MARK: - Signing info (re-signed builds)
+
+nonisolated enum SigningInfo {
+    /// App Groups granted by the embedded provisioning profile, if any.
+    static let profileAppGroups: [String] = {
+        guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
+              let data = try? Data(contentsOf: url) else { return [] }
+        let start = Data("<?xml".utf8)
+        let end = Data("</plist>".utf8)
+        guard let lower = data.range(of: start),
+              let upper = data.range(of: end, in: lower.lowerBound..<data.endIndex) else { return [] }
+        let plistData = data.subdata(in: lower.lowerBound..<upper.upperBound)
+        guard let plist = try? PropertyListSerialization.propertyList(from: plistData, format: nil) as? [String: Any],
+              let entitlements = plist["Entitlements"] as? [String: Any],
+              let groups = entitlements["com.apple.security.application-groups"] as? [String] else { return [] }
+        return groups
+    }()
+
+    static func appGroup(preferred: String) -> String? {
+        let groups = profileAppGroups
+        if groups.isEmpty || groups.contains(preferred) { return preferred }
+        return groups.first(where: { $0.lowercased().contains("vpnapp") }) ?? groups.first
+    }
+
+    /// Bundle id of the packet-tunnel extension, found next to the app
+    /// (or this bundle itself when running inside the extension).
+    static let packetTunnelBundleID: String? = {
+        func isPacketTunnel(_ bundle: Bundle) -> Bool {
+            guard let ext = bundle.infoDictionary?["NSExtension"] as? [String: Any],
+                  let point = ext["NSExtensionPointIdentifier"] as? String else { return false }
+            return point == "com.apple.networkextension.packet-tunnel"
+        }
+        if isPacketTunnel(Bundle.main) { return Bundle.main.bundleIdentifier }
+        guard let plugIns = Bundle.main.builtInPlugInsURL,
+              let items = try? FileManager.default.contentsOfDirectory(at: plugIns, includingPropertiesForKeys: nil) else { return nil }
+        for item in items where item.pathExtension == "appex" {
+            if let bundle = Bundle(url: item), isPacketTunnel(bundle) { return bundle.bundleIdentifier }
+        }
+        return nil
+    }()
 }

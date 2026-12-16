@@ -51,11 +51,13 @@ struct SitePrimaryButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline)
+            .font(.subheadline.weight(.semibold))
             .foregroundStyle(Color.black.opacity(0.85))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity)
-            .frame(height: 54)
-            .background(tint, in: .rect(cornerRadius: 18))
+            .frame(height: 42)
+            .background(tint, in: .rect(cornerRadius: 14))
             .opacity(configuration.isPressed ? 0.85 : 1)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .animation(.snappy(duration: 0.15), value: configuration.isPressed)
@@ -70,10 +72,12 @@ struct SiteOutlineButtonStyle: ButtonStyle {
         configuration.label
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(tint)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
             .frame(maxWidth: .infinity)
-            .frame(height: 48)
-            .background(tint.opacity(0.12), in: .rect(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16).stroke(tint.opacity(0.45)))
+            .frame(height: 42)
+            .background(tint.opacity(0.12), in: .rect(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(tint.opacity(0.45)))
             .opacity(configuration.isPressed ? 0.8 : 1)
     }
 }
@@ -101,9 +105,9 @@ struct SiteStatChip: View {
     var tint: Color = SiteTheme.blue
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 2) {
             Text(value)
-                .font(.headline.monospacedDigit())
+                .font(.subheadline.weight(.semibold).monospacedDigit())
                 .foregroundStyle(.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
@@ -114,8 +118,8 @@ struct SiteStatChip: View {
                 .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 12)
-        .background(tint.opacity(0.10), in: .rect(cornerRadius: 16))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(tint.opacity(0.35)))
+        .padding(.vertical, 8)
+        .background(tint.opacity(0.10), in: .rect(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(tint.opacity(0.35)))
     }
 }
