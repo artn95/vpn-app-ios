@@ -53,7 +53,7 @@ enum Tool: String, CaseIterable, Identifiable {
         case .certificates: String(localized: "Trusted certificates")
         case .scenes: String(localized: "Automation by network")
         case .diagnosis: String(localized: "Logs and connection check")
-        case .about: String(localized: "Version, services and support")
+        case .about: String(localized: "App version")
         }
     }
 
