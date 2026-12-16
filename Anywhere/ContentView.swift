@@ -38,6 +38,7 @@ struct ContentView: View {
     var body: some View {
         HomeView()
             .providerBranding()
+            .preferredColorScheme(.dark)
             .task {
                 guard !AWCore.getOnboardingCompleted() else { return }
                 if let country = CountryBypassCatalog.shared.suggestedCountryCode() {

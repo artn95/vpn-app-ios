@@ -19,7 +19,7 @@ struct HomeView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             SwiftUI.Tab("Home", systemImage: "house.fill", value: Tab.home) {
-                LaunchpadView()
+                BrandHomeView()
             }
             SwiftUI.Tab("Settings", systemImage: "gearshape.fill", value: Tab.settings) {
                 ToolboxView()
