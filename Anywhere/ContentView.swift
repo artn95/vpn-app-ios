@@ -63,6 +63,13 @@ struct ContentView: View {
             }
             .providerBranding()
             .preferredColorScheme(.dark)
+            #if DEBUG
+            .overlay {
+                if UserDefaults.standard.bool(forKey: "CrackX3ControlPreview") {
+                    ControlPreviewView()
+                }
+            }
+            #endif
             .task {
                 #if DEBUG
                 // Screenshot demo: a sample subscription with a few servers.
