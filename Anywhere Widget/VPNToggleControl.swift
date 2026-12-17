@@ -22,10 +22,12 @@ struct VPNToggleControl: ControlWidget {
                 isOn: state.isOn,
                 action: ToggleVPNIntent()
             ) { isOn in
-                Label(
-                    isOn ? "Connected" : "Disconnected",
-                    image: "crackx3.shield"
-                )
+                Label {
+                    Text(isOn ? "Connected" : "Disconnected")
+                } icon: {
+                    Image("crackx3.shield")
+                        .symbolRenderingMode(.monochrome)
+                }
             }
             // When on: green for CrackVPN, blue for VPN-X3 (grey when off).
             .tint(state.provider == .crackVPN
