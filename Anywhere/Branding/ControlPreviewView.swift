@@ -32,7 +32,7 @@ struct ControlPreviewView: View {
                 .font(.system(size: 24))
                 .foregroundStyle(isOn ? tint : .white)
                 .frame(width: 84, height: 84)
-                .background(isOn ? Color.white : Color.white.opacity(0.16), in: .circle)
+                .background(Color.white.opacity(0.16), in: .circle)
             Text(verbatim: caption)
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.7))
