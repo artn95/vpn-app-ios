@@ -40,12 +40,16 @@ package nonisolated struct SubscriptionFetcher {
     }
 
     package static func fetch(url urlString: String) async throws -> Result {
+        // Auto-select (Happ format) first, the main request last: the panel
+        // shows the app name of the device's last request.
+        let autoSelect = ServiceProvider.match(subscriptionURL: urlString) != nil
+            ? await fetchAutoSelect(url: urlString) : nil
         let (result, response) = try await fetchRaw(url: urlString)
         var enriched = result
         enriched.announce = parseText(from: response, field: "announce")
         enriched.supportURL = parseLink(from: response, field: "support-url")
         enriched.webPageURL = parseLink(from: response, field: "profile-web-page-url")
-        enriched.autoSelect = await fetchAutoSelect(url: urlString)
+        enriched.autoSelect = autoSelect
         // Payment page that signs the client in by the subscription link (no login needed).
         enriched.renewURL = parseLink(from: response, field: "sub-expire-button-link")
         return enriched
@@ -61,7 +65,8 @@ package nonisolated struct SubscriptionFetcher {
         guard let url = URL(string: urlString) else { return nil }
         var request = URLRequest(url: url, timeoutInterval: 15)
         request.cachePolicy = .reloadIgnoringLocalCacheData
-        request.setValue("Happ/3.0 Anywhere/3.0", forHTTPHeaderField: "User-Agent")
+        // "Happ" first: the panel answers it with the Xray JSON format.
+        request.setValue("Happ/3.0 \(DeviceHeaders.appAgent)", forHTTPHeaderField: "User-Agent")
         request.setValue(AWCore.getRemnawaveHWID(), forHTTPHeaderField: "x-hwid")
         for (field, value) in DeviceHeaders.values {
             request.setValue(value, forHTTPHeaderField: field)
@@ -112,7 +117,8 @@ package nonisolated struct SubscriptionFetcher {
 
         var request = URLRequest(url: url)
         request.cachePolicy = .reloadIgnoringLocalCacheData
-        request.setValue("Anywhere/3.0 clash-verge/v2.6.0", forHTTPHeaderField: "User-Agent")
+        // The panel lists the device with this app name ("CrackX3/3.0").
+        request.setValue(DeviceHeaders.appAgent, forHTTPHeaderField: "User-Agent")
         request.setValue(AJSONParser.formatHeaderValue, forHTTPHeaderField: "X-Anywhere-Format")
         // Our panels are Remnawave with a device limit, so the HWID is always sent.
         request.setValue(AWCore.getRemnawaveHWID(), forHTTPHeaderField: "x-hwid")
@@ -306,6 +312,12 @@ nonisolated private final class InsecureSessionDelegate: NSObject, URLSessionDel
 // MARK: - Device headers (shown in the Remnawave device list)
 
 nonisolated private enum DeviceHeaders {
+    /// "CrackX3/3.0": the app name the panel shows for the device.
+    static var appAgent: String {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "3.0"
+        return "CrackX3/\(version)"
+    }
+
     static var values: [(String, String)] {
         let version = ProcessInfo.processInfo.operatingSystemVersion
         let osVersion = "\(version.majorVersion).\(version.minorVersion).\(version.patchVersion)"
@@ -319,8 +331,26 @@ nonisolated private enum DeviceHeaders {
         return [
             ("x-device-os", platform),
             ("x-ver-os", osVersion),
-            ("x-device-model", modelIdentifier),
+            ("x-device-model", modelName),
         ]
+    }
+
+    /// "iPhone 16 Pro Max" for known models, else the raw id ("iPhone17,2").
+    private static var modelName: String {
+        let id = modelIdentifier
+        let names: [String: String] = [
+            "iPhone12,1": "iPhone 11", "iPhone12,3": "iPhone 11 Pro", "iPhone12,5": "iPhone 11 Pro Max",
+            "iPhone12,8": "iPhone SE (2nd gen)",
+            "iPhone13,1": "iPhone 12 mini", "iPhone13,2": "iPhone 12", "iPhone13,3": "iPhone 12 Pro", "iPhone13,4": "iPhone 12 Pro Max",
+            "iPhone14,4": "iPhone 13 mini", "iPhone14,5": "iPhone 13", "iPhone14,2": "iPhone 13 Pro", "iPhone14,3": "iPhone 13 Pro Max",
+            "iPhone14,6": "iPhone SE (3rd gen)",
+            "iPhone14,7": "iPhone 14", "iPhone14,8": "iPhone 14 Plus", "iPhone15,2": "iPhone 14 Pro", "iPhone15,3": "iPhone 14 Pro Max",
+            "iPhone15,4": "iPhone 15", "iPhone15,5": "iPhone 15 Plus", "iPhone16,1": "iPhone 15 Pro", "iPhone16,2": "iPhone 15 Pro Max",
+            "iPhone17,3": "iPhone 16", "iPhone17,4": "iPhone 16 Plus", "iPhone17,1": "iPhone 16 Pro", "iPhone17,2": "iPhone 16 Pro Max",
+            "iPhone17,5": "iPhone 16e",
+            "iPhone18,3": "iPhone 17", "iPhone18,1": "iPhone 17 Pro", "iPhone18,2": "iPhone 17 Pro Max", "iPhone18,4": "iPhone Air",
+        ]
+        return names[id] ?? id
     }
 
     private static var modelIdentifier: String {
