@@ -12,8 +12,7 @@ import AnywhereCore
 @main
 struct AnywhereWidgetBundle: WidgetBundle {
     var body: some Widget {
+        // Only the VPN switch: routing modes are set on the server.
         VPNToggleControl()
-        GlobalModeToggleControl()
-        DirectModeToggleControl()
     }
 }

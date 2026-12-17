@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3300" height="2200">
+ <g id="Notes">
+  <text id="template-version" style="stroke:none;fill:black;font-family:sans-serif;font-size:13;" transform="matrix(1 0 0 1 3036 1933)">Template v.3.0</text>
+  <text id="descriptive-name" style="stroke:none;fill:black;font-family:sans-serif;font-size:13;" transform="matrix(1 0 0 1 263 322)">crackx3.shield</text>
+ </g>
+ <g id="Guides">
+  <line id="Baseline-S" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="696" y2="696"/>
+  <line id="Capline-S" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="625.541" y2="625.541"/>
+  <line id="Baseline-M" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1126" y2="1126"/>
+  <line id="Capline-M" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1055.54" y2="1055.54"/>
+  <line id="Baseline-L" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1556" y2="1556"/>
+  <line id="Capline-L" style="fill:none;stroke:#27AAE1;opacity:1;stroke-width:0.5;" x1="263" x2="3036" y1="1485.54" y2="1485.54"/>
+  <line id="left-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5;opacity:1.0;" x1="1391.3" x2="1391.3" y1="1030.79" y2="1150.12"/>
+  <line id="right-margin-Regular-M" style="fill:none;stroke:#00AEEF;stroke-width:0.5;opacity:1.0;" x1="1457.3" x2="1457.3" y1="1030.79" y2="1150.12"/>
+ </g>
+ <g id="Symbols">
+  <g id="Regular-M" transform="matrix(1 0 0 1 1391.3 1126)">
+   <path d="M33,-76 L66,-63 C66,-30 56,-6 33,8 C10,-6 0,-30 0,-63 Z M15.70,-38.00 L8.00,-25.00 L14.50,-25.00 L19.00,-32.50 L23.50,-25.00 L30.00,-25.00 L22.30,-38.00 L30.00,-51.00 L23.50,-51.00 L19.00,-43.50 L14.50,-51.00 L8.00,-51.00 Z M33.00,-45.50 L49.50,-45.50 L49.89,-45.45 L50.25,-45.30 L50.56,-45.06 L50.80,-44.75 L50.95,-44.39 L51.00,-44.00 L51.00,-42.50 L50.95,-42.11 L50.80,-41.75 L50.56,-41.44 L50.25,-41.20 L49.89,-41.05 L49.50,-41.00 L39.00,-41.00 L39.00,-35.00 L49.50,-35.00 L49.89,-34.95 L50.25,-34.80 L50.56,-34.56 L50.80,-34.25 L50.95,-33.89 L51.00,-33.50 L51.00,-32.00 L50.95,-31.61 L50.80,-31.25 L50.56,-30.94 L50.25,-30.70 L49.89,-30.55 L49.50,-30.50 L33.00,-30.50 L33.00,-25.00 L50.00,-25.00 L51.81,-25.24 L53.50,-25.94 L54.95,-27.05 L56.06,-28.50 L56.76,-30.19 L57.00,-32.00 L57.00,-34.00 L56.86,-35.04 L56.46,-36.00 L55.83,-36.83 L55.00,-37.46 L54.04,-37.86 L53.00,-38.00 L54.04,-38.14 L55.00,-38.54 L55.83,-39.17 L56.46,-40.00 L56.86,-40.96 L57.00,-42.00 L57.00,-44.00 L56.76,-45.81 L56.06,-47.50 L54.95,-48.95 L53.50,-50.06 L51.81,-50.76 L50.00,-51.00 L33.00,-51.00 Z"/>
+  </g>
+ </g>
+</svg>

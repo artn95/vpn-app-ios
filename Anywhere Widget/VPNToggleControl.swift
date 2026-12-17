@@ -18,28 +18,25 @@ struct VPNToggleControl: ControlWidget {
             provider: VPNStatusProvider()
         ) { isOn in
             ControlWidgetToggle(
-                "VPN",
+                "CrackX3",
                 isOn: isOn,
                 action: ToggleVPNIntent()
             ) { isOn in
                 Label(
                     isOn ? "Connected" : "Disconnected",
-                    image: "anywhere.fill"
+                    image: "crackx3.shield"
                 )
             }
         }
-        .displayName("Toggle VPN")
+        .displayName("CrackX3 VPN")
         .description("Toggle VPN connection on or off.")
     }
 }
 
-private let anywhereNEBundleIdentifier = "ru.cracknet.vpnapp.Network-Extension"
-
+/// The app's VPN profile. iOS lists only this app's own profiles, and a
+/// re-signed copy has other bundle ids, so the first one is taken.
 private func loadManager() async throws -> NETunnelProviderManager? {
-    let managers = try await NETunnelProviderManager.loadAllFromPreferences()
-    return managers.first {
-        ($0.protocolConfiguration as? NETunnelProviderProtocol)?.providerBundleIdentifier == anywhereNEBundleIdentifier
-    }
+    try await NETunnelProviderManager.loadAllFromPreferences().first
 }
 
 struct VPNStatusProvider: ControlValueProvider {
@@ -78,7 +75,13 @@ struct ToggleVPNIntent: SetValueIntent {
                 try await manager.saveToPreferences()
                 try await manager.loadFromPreferences()
             }
-            try manager.connection.startVPNTunnel()
+            // The app passes the chosen server along, as the extension may not
+            // read the shared storage in a re-signed copy.
+            if let data = AWCore.getActiveConfigurationData() {
+                try manager.connection.startVPNTunnel(options: ["AirX3ActiveConfiguration": data as NSData])
+            } else {
+                try manager.connection.startVPNTunnel()
+            }
         } else {
             if manager.isOnDemandEnabled {
                 manager.isOnDemandEnabled = false
