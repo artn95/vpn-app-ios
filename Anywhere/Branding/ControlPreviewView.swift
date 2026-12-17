@@ -29,7 +29,7 @@ struct ControlPreviewView: View {
     private func item(caption: String, isOn: Bool, tint: Color) -> some View {
         VStack(spacing: 10) {
             Image("crackx3.shield")
-                .font(.system(size: 34))
+                .font(.system(size: 24))
                 .foregroundStyle(isOn ? tint : .white)
                 .frame(width: 84, height: 84)
                 .background(isOn ? Color.white : Color.white.opacity(0.16), in: .circle)
