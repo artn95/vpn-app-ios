@@ -27,6 +27,8 @@ struct VPNToggleControl: ControlWidget {
                     image: "crackx3.shield"
                 )
             }
+            // Blue (as the logo) when connected; iOS shows it grey when off.
+            .tint(Color(red: 0.16, green: 0.52, blue: 0.98))
         }
         .displayName("CrackX3 VPN")
         .description("Toggle VPN connection on or off.")
