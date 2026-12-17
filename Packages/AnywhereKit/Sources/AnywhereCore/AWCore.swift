@@ -194,6 +194,19 @@ package nonisolated enum AWCore {
     }
 
     // MARK: - Typed Accessors
+
+    /// Service of the active subscription, for the Control Center button color.
+    package static func getControlProvider() -> ServiceProvider? {
+        UserDefaults(suiteName: Identifier.appGroupSuite)?
+            .string(forKey: "crackx3.controlProvider")
+            .flatMap(ServiceProvider.init(rawValue:))
+    }
+
+    package static func setControlProvider(_ provider: ServiceProvider?) {
+        UserDefaults(suiteName: Identifier.appGroupSuite)?
+            .set(provider?.rawValue, forKey: "crackx3.controlProvider")
+    }
+
     
     // App
     package static func getOnboardingCompleted() -> Bool {

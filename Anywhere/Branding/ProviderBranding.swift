@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import WidgetKit
 import AnywhereCore
 import AnywhereData
 
@@ -120,6 +121,12 @@ struct ProviderBrandingModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .tint(provider?.tintColor)
+            .onChange(of: provider, initial: true) { _, newValue in
+                // Control Center button: green for CrackVPN, blue for VPN-X3.
+                guard AWCore.getControlProvider() != newValue else { return }
+                AWCore.setControlProvider(newValue)
+                ControlCenter.shared.reloadAllControls()
+            }
             .onChange(of: iconProvider, initial: true) { _, newValue in
                 ProviderBranding.applyIcon(for: newValue)
             }

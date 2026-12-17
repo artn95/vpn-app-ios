@@ -16,10 +16,10 @@ struct VPNToggleControl: ControlWidget {
         StaticControlConfiguration(
             kind: "ru.cracknet.vpnapp.Widget.VPNToggle",
             provider: VPNStatusProvider()
-        ) { isOn in
+        ) { state in
             ControlWidgetToggle(
                 "CrackX3",
-                isOn: isOn,
+                isOn: state.isOn,
                 action: ToggleVPNIntent()
             ) { isOn in
                 Label(
@@ -27,8 +27,10 @@ struct VPNToggleControl: ControlWidget {
                     image: "crackx3.shield"
                 )
             }
-            // Blue (as the logo) when connected; iOS shows it grey when off.
-            .tint(Color(red: 0.16, green: 0.52, blue: 0.98))
+            // When on: green for CrackVPN, blue for VPN-X3 (grey when off).
+            .tint(state.provider == .crackVPN
+                  ? Color(red: 0.0, green: 0.9, blue: 0.0)
+                  : Color(red: 0.12, green: 0.53, blue: 0.95))
         }
         .displayName("CrackX3 VPN")
         .description("Toggle VPN connection on or off.")
@@ -41,13 +43,21 @@ private func loadManager() async throws -> NETunnelProviderManager? {
     try await NETunnelProviderManager.loadAllFromPreferences().first
 }
 
-struct VPNStatusProvider: ControlValueProvider {
-    var previewValue: Bool { false }
+struct VPNControlState {
+    var isOn: Bool
+    var provider: ServiceProvider?
+}
 
-    func currentValue() async throws -> Bool {
-        guard let manager = try await loadManager() else { return false }
+struct VPNStatusProvider: ControlValueProvider {
+    var previewValue: VPNControlState { VPNControlState(isOn: false, provider: nil) }
+
+    func currentValue() async throws -> VPNControlState {
+        let provider = AWCore.getControlProvider()
+        guard let manager = try await loadManager() else {
+            return VPNControlState(isOn: false, provider: provider)
+        }
         let status = manager.connection.status
-        return status == .connected || status == .connecting
+        return VPNControlState(isOn: status == .connected || status == .connecting, provider: provider)
     }
 }
 
